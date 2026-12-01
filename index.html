@@ -294,7 +294,7 @@ section {
   background: var(--text); border-color: var(--text); color: var(--bg);
 }
 .app-plats {
-  display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 8px; vertical-align: middle;
+  display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px;
 }
 .app-plat {
   font: 500 10px/1 var(--mono); letter-spacing: 0.02em;
@@ -304,40 +304,50 @@ section {
 .app-row.active .app-plat { border-color: var(--accent); color: var(--accent); }
 .apps-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 44px;
   align-items: start;
 }
-.app-index { list-style: none; margin: 0; padding: 0; }
-.app-row {
-  border-bottom: 1px solid var(--line);
-  transition: background-color 0.16s ease;
+.app-index {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
-.app-row:first-child { border-top: 1px solid var(--line); }
+.app-row {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.app-row:hover { background: var(--bg-hover); border-color: var(--line-strong); }
+.app-row.active {
+  background: var(--bg-elev);
+  border-color: var(--accent);
+}
 .app-row-btn {
   width: 100%; appearance: none; background: transparent; border: 0;
   text-align: left; color: inherit; cursor: pointer;
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1.05fr) minmax(0, 1.35fr) auto;
-  align-items: baseline; gap: 14px;
-  padding: 18px 10px;
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px;
   font: inherit;
-  transition: background-color 0.16s ease, padding-left 0.16s ease;
 }
-.app-row-btn:hover { background: var(--bg-hover); }
-.app-row.active .app-row-btn {
-  background: var(--bg-hover);
-  padding-left: 14px;
+.app-icon {
+  width: 52px; height: 52px; flex: 0 0 52px;
+  display: block; object-fit: contain;
 }
-.app-num { font: 500 12px/1 var(--mono); color: var(--muted); }
-.app-row.active .app-num { color: var(--accent); font-weight: 600; }
-.app-name { font-weight: 600; font-size: 15.5px; letter-spacing: -0.01em; color: var(--text); }
-.app-tag { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
-.app-yr { font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.app-cell-body { min-width: 0; flex: 1; }
+.app-cell-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.app-name { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; color: var(--text); }
+.app-tag {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-top: 3px;
+}
+.app-yr { font: 500 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
 .app-row.active .app-yr { color: var(--accent); }
 
 /* Mobile-only inline drawer (hidden on desktop where right stage shows) */
-.app-inline-mobile { display: none; padding: 0 10px 22px 48px; }
+.app-inline-mobile { display: none; padding: 0 14px 16px; }
 
 /* Sticky Right Preview Stage */
 .preview-sticky { position: sticky; top: 82px; }
@@ -615,9 +625,8 @@ footer p { margin: 0; }
   .metrics li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .metrics li:nth-child(n+3) { border-top: 1px solid var(--line); }
   section { padding-top: 64px; }
-  .app-row-btn { grid-template-columns: 28px 1fr auto; }
-  .app-tag { grid-column: 2 / -1; margin-top: 2px; }
-  .app-inline-mobile { padding: 4px 4px 20px 32px; }
+  .app-index { grid-template-columns: 1fr; }
+  .app-inline-mobile { padding: 0 14px 16px; }
   .posts-grid, .oss-grid { grid-template-columns: 1fr; }
   .oss-item, .oss-item:nth-child(even) { padding: 24px 0; border-left: 0; border-top: 1px solid var(--line); }
   .oss-item:first-child { border-top: 0; }
@@ -713,8 +722,8 @@ footer p { margin: 0; }
   <div class="sec-head">
     <div class="sec-kicker"><i>01</i><span data-en="Shipped Software" data-zh="独立作品">Shipped Software</span></div>
     <div class="sec-head-right">
-      <h2 data-en="Eight native Apple apps" data-zh="八款原生 Apple 全平台应用">Eight native Apple apps</h2>
-      <p class="sec-note" data-en="Built and maintained independently across macOS, iOS, and watchOS. Seven are live on the App Store; Linger ships as a notarized direct download. Filter by platform or select any row to inspect." data-zh="独立开发并长期维护的 8 款原生 Apple 生态全平台应用（macOS / iOS / watchOS）。其中 7 款已上架 App Store，Linger 提供已公证的官网直装下载。支持按平台筛选，悬停或点击任意一行可切换实景预览。">Built and maintained independently across macOS, iOS, and watchOS. Seven are live on the App Store; Linger ships as a notarized direct download. Filter by platform or select any row to inspect.</p>
+      <h2 data-en="Shipped apps" data-zh="已发布应用">Shipped apps</h2>
+      <p class="sec-note" data-en="Eight apps built and maintained independently across macOS, iOS, and watchOS. Seven are live on the App Store; Linger ships as a notarized direct download. Hover or select any icon to preview." data-zh="独立开发并长期维护的 8 款 Apple 全平台应用（macOS / iOS / watchOS）。其中 7 款已上架 App Store，Linger 提供已公证的官网直装下载。鼠标悬停或点击任意图标即可切换官网实景预览。">Eight apps built and maintained independently across macOS, iOS, and watchOS. Seven are live on the App Store; Linger ships as a notarized direct download. Hover or select any icon to preview.</p>
     </div>
   </div>
 
@@ -1207,6 +1216,7 @@ var APPS_DATA = [
       "en": "v1.0.4 · macOS 14+ · Apple Silicon & Intel · 14-day trial / $4.99 one-time",
       "zh": "v1.0.4 · macOS 14+ · Apple 芯片与 Intel · 14 天试用 / $4.99 买断"
     },
+    "icon": "assets/icons/linger.png",
     "img": "assets/linger.jpg",
     "alt": {
       "en": "Linger floating lyrics window",
@@ -1293,6 +1303,7 @@ var APPS_DATA = [
       "en": "iOS & watchOS v1.3 (App Store) · macOS v2.0 (in review)",
       "zh": "iOS & watchOS v1.3（App Store 已上架）· macOS v2.0（审核中）"
     },
+    "icon": "assets/icons/sugarwatt.png",
     "img": "assets/sugarwatt.jpg",
     "alt": {
       "en": "SugarWatt live telemetry dashboard",
@@ -1368,6 +1379,7 @@ var APPS_DATA = [
       "en": "v1.0 · iOS & watchOS · App Store · On-device Apple Health",
       "zh": "v1.0 · iOS & watchOS · App Store · 纯本地 Apple Health 同步"
     },
+    "icon": "assets/icons/moontide.png",
     "img": "assets/moontide.jpg",
     "alt": {
       "en": "Moontide iPhone check-in, cycle insights, and Apple Watch screens",
@@ -1436,6 +1448,7 @@ var APPS_DATA = [
       "en": "v2.1 · macOS 14+ · Apple Silicon MacBooks · Mac App Store",
       "zh": "v2.1 · macOS 14+ · Apple Silicon MacBook · Mac App Store"
     },
+    "icon": "assets/icons/voltyn.png",
     "img": "assets/voltyn.jpg",
     "alt": {
       "en": "Voltyn screenshot from the Mac App Store",
@@ -1501,6 +1514,7 @@ var APPS_DATA = [
       "en": "v1.1 · macOS 26+ · Mac App Store",
       "zh": "v1.1 · macOS 26+ · Mac App Store"
     },
+    "icon": "assets/icons/glasswitch.png",
     "img": "assets/glasswitch.jpg",
     "alt": {
       "en": "Glasswitch screenshot from the Mac App Store",
@@ -1565,6 +1579,7 @@ var APPS_DATA = [
       "en": "v1.0 · macOS 26+ · Mac App Store · MIT source",
       "zh": "v1.0 · macOS 26+ · Mac App Store · MIT 开源"
     },
+    "icon": "assets/icons/codex-viewer.png",
     "img": "assets/codex-viewer.jpg",
     "alt": {
       "en": "Codex Session Viewer screenshot",
@@ -1628,6 +1643,7 @@ var APPS_DATA = [
       "en": "v1.0 · macOS 15+ · Mac App Store",
       "zh": "v1.0 · macOS 15+ · Mac App Store"
     },
+    "icon": "assets/icons/mindnotes.png",
     "img": "assets/mindnotes.jpg",
     "alt": {
       "en": "MindNotes screenshot from the Mac App Store",
@@ -1685,6 +1701,7 @@ var APPS_DATA = [
       "en": "v1.0 · macOS 15.5+ · Mac App Store · MIT source",
       "zh": "v1.0 · macOS 15.5+ · Mac App Store · MIT 开源"
     },
+    "icon": "assets/icons/utc-time-looker.png",
     "img": "assets/utc-time-looker.jpg",
     "alt": {
       "en": "UTC Time Looker screenshot",
@@ -1860,10 +1877,15 @@ var APPS_DATA = [
       return (
         '<li class="app-row' + active + '" data-app-id="' + app.id + '">' +
           '<button type="button" class="app-row-btn" aria-pressed="' + (active ? "true" : "false") + '">' +
-            '<span class="app-num">' + app.num + '</span>' +
-            '<span class="app-name">' + app.name[lang] + platsHtml + '</span>' +
-            '<span class="app-tag">' + app.tag[lang] + '</span>' +
-            '<span class="app-yr">' + app.year + (active ? " ↗" : "") + '</span>' +
+            (app.icon ? '<img class="app-icon" src="' + app.icon + '" alt="" width="52" height="52">' : '') +
+            '<div class="app-cell-body">' +
+              '<div class="app-cell-top">' +
+                '<span class="app-name">' + app.name[lang] + '</span>' +
+                '<span class="app-yr">' + app.year + (active ? " ↗" : "") + '</span>' +
+              '</div>' +
+              '<span class="app-tag">' + app.tag[lang] + '</span>' +
+              platsHtml +
+            '</div>' +
           '</button>' +
           '<div class="app-inline-mobile">' +
             '<div class="shot-frame" style="margin-bottom:14px;"><img src="' + app.img + '" alt="' + app.alt[lang] + '" loading="lazy"></div>' +

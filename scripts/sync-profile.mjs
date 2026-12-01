@@ -2,11 +2,13 @@
 /**
  * Unified Profile & Portfolio Sync
  *
- * Single source of truth: ./apps.json (also served at https://leizikang.github.io/portfolio/apps.json)
+ * Reads ./apps.json (derived from L0 master catalog) and syncs:
+ *   1. ./index.html (APPS_DATA & OSS_GRID)
+ *   2. github.com/LeiZiKang/LeiZiKang/README.md (4x2 App Icon Collection View + preview gallery + OSS tools)
  *
  * Usage:
- *   node scripts/sync-profile.mjs                      # sync index.html from apps.json
- *   node scripts/sync-profile.mjs --push-github-profile # also update github.com/LeiZiKang README.md
+ *   node scripts/sync-profile.mjs
+ *   node scripts/sync-profile.mjs --push-github-profile
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -18,6 +20,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
 const catalogPath = resolve(rootDir, "apps.json");
 const htmlPath = resolve(rootDir, "index.html");
+const siteBase = "https://leizikang.github.io/portfolio";
 
 const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
 const pushGithubProfile = process.argv.includes("--push-github-profile");
@@ -55,6 +58,7 @@ const portfolioApps = catalog.apps.map((app) => ({
   tag: app.tag,
   year: app.year,
   meta: app.meta,
+  icon: app.icon,
   img: app.img,
   alt: app.alt,
   desc: app.desc,
@@ -96,14 +100,65 @@ html = replaceBlock(html, "<!-- OSS_GRID:START -->", "<!-- OSS_GRID:END -->", os
 writeFileSync(htmlPath, html, "utf8");
 console.log(`Synced index.html: ${portfolioApps.length} apps, ${catalog.ossTools.length} OSS tools.`);
 
-// 2. Build GitHub Profile markdown blocks
-const appsMd = [
-  ...catalog.apps.map(
-    (app) =>
-      `- [**${app.name.en}**](${app.primaryUrl}) — ${app.profileSummary} <sub>(${app.profileSub})</sub>`
-  ),
+// 2. Build GitHub Profile 4x2 Collection View + collapsible website preview gallery
+function chunk(arr, size) {
+  const out = [];
+  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+  return out;
+}
+
+const iconRows = chunk(catalog.apps, 4)
+  .map((row) => {
+    const cells = row
+      .map((app) => {
+        const iconUrl = `${siteBase}/${app.icon}`;
+        const plat = (app.platforms || []).join(" · ");
+        const shortName = app.name.en.replace(" – Quick Capture", "");
+        const tip = escapeHtml(`${app.name.en} — ${app.profileSummary} (${plat})`);
+        return `    <td align="center" width="25%" valign="top">
+      <a href="${escapeHtml(app.primaryUrl)}" title="${tip}">
+        <img src="${iconUrl}" width="64" height="64" alt="${escapeHtml(app.name.en)}"><br>
+        <b>${escapeHtml(shortName)}</b>
+      </a><br>
+      <sub>${escapeHtml(plat)}</sub>
+    </td>`;
+      })
+      .join("\n");
+    return `  <tr>\n${cells}\n  </tr>`;
+  })
+  .join("\n");
+
+const previewRows = chunk(catalog.apps, 2)
+  .map((row) => {
+    const cells = row
+      .map((app) => {
+        const imgUrl = `${siteBase}/${app.img}`;
+        const plat = (app.platforms || []).join(" · ");
+        return `    <td align="center" width="50%" valign="top">
+      <a href="${escapeHtml(app.primaryUrl)}">
+        <img src="${imgUrl}" width="100%" alt="${escapeHtml(app.alt.en)}"><br>
+        <b>${escapeHtml(app.name.en)}</b>
+      </a><br>
+      <sub>${escapeHtml(plat)} · ${escapeHtml(app.profileSummary)}</sub>
+    </td>`;
+      })
+      .join("\n");
+    return `  <tr>\n${cells}\n  </tr>`;
+  })
+  .join("\n");
+
+const appsCollectionMd = [
+  "<table>",
+  iconRows,
+  "</table>",
   "",
-  `<sub>[All ${catalog.apps.length} apps across macOS, iOS & watchOS →](${catalog.hubUrl})</sub>`,
+  "<details>",
+  `<summary>🖼️ Website &amp; App Previews — click to expand (or <a href="${catalog.hubUrl}">hover interactively on Portfolio ↗</a>)</summary>`,
+  "<br>",
+  "<table>",
+  previewRows,
+  "</table>",
+  "</details>",
 ].join("\n");
 
 const ossMd = catalog.ossTools
@@ -118,33 +173,36 @@ if (pushGithubProfile) {
   );
   let readme = Buffer.from(remoteJson.content, "base64").toString("utf8");
 
-  // Update experience subtitle to reflect all Apple platforms
-  readme = readme.replace(
-    "**Indie Developer** — macOS & Apple Ecosystem · `2026.06 – now`",
-    "**Indie Developer** — macOS, iOS & watchOS · `2026.06 – now`"
-  );
+  const shippedSection = `### 🚀 Shipped Apps\n\n<!-- APPS:START -->\n${appsCollectionMd}\n<!-- APPS:END -->`;
+  const expSection = [
+    "### 💼 Experience",
+    "",
+    "**Indie Developer** — macOS, iOS & watchOS · `2026.06 – now`",
+    "",
+    "**ESD Services Limited (Hong Kong)** — Mobile & Full-Stack Developer · `2024.12 – 2026.06`<br>",
+    "<sub>Delivered banking & retail iOS apps (UIKit / Swift / OC interop), a pnpm/Turborepo e-commerce backend + Clean-Architecture push microservice (49× spike recovery), a React/dnd-kit drag-and-drop CMS form builder, and Next.js enterprise platforms.</sub>",
+    "",
+    "**Early iOS Roles, Shenzhen** · `2023.07 – 2024.10`<br>",
+    "<sub>Health app client UI, wearable-device iOS SDK delivery, and a social video feed app.</sub>",
+  ].join("\n");
 
-  // Ensure markers exist on first run, otherwise replace between markers
-  if (!readme.includes("<!-- APPS:START -->")) {
+  // Upgrade old 2-column Experience/Apps table into full-width Shipped Apps Collection View + Experience
+  if (/<table>[\s\S]*?### 💼 Experience[\s\S]*?### 🚀 Shipped[\s\S]*?<\/table>/.test(readme)) {
     readme = readme.replace(
-      /### 🚀 Shipped Native Apps\r?\n[\s\S]*?(?=\r?\n<\/td>)/,
-      `### 🚀 Shipped Native Apps\n\n<!-- APPS:START -->\n${appsMd}\n<!-- APPS:END -->\n`
+      /<table>[\s\S]*?### 💼 Experience[\s\S]*?### 🚀 Shipped[\s\S]*?<\/table>/,
+      `${shippedSection}\n\n${expSection}`
     );
-  } else {
-    readme = replaceBlock(readme, "<!-- APPS:START -->", "<!-- APPS:END -->", appsMd);
+  } else if (readme.includes("<!-- APPS:START -->")) {
+    readme = readme.replace(/### 🚀 Shipped Native Apps/, "### 🚀 Shipped Apps");
+    readme = replaceBlock(readme, "<!-- APPS:START -->", "<!-- APPS:END -->", appsCollectionMd);
   }
 
-  if (!readme.includes("<!-- OSS:START -->")) {
-    readme = readme.replace(
-      /### 🛠️ Open-source developer tools\r?\n[\s\S]*?(?=\r?\n### 🧰 Stack)/,
-      `### 🛠️ Open-source developer tools\n\n<!-- OSS:START -->\n${ossMd}\n<!-- OSS:END -->\n`
-    );
-  } else {
+  if (readme.includes("<!-- OSS:START -->")) {
     readme = replaceBlock(readme, "<!-- OSS:START -->", "<!-- OSS:END -->", ossMd);
   }
 
   const payload = JSON.stringify({
-    message: `chore: sync all-platform apps (${catalog.apps.length}) & tools from portfolio/apps.json`,
+    message: `feat: redesign Shipped Apps as 4x2 App Icon Collection View (${catalog.apps.length} apps)`,
     content: Buffer.from(readme, "utf8").toString("base64"),
     sha: remoteJson.sha,
   });

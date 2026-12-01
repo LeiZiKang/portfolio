@@ -30,6 +30,7 @@
       "profileSummary": "floating desktop lyrics with Metal aurora & XDR HDR",
       "profileSub": "macOS · v1.0.4 · Swift 6 + Metal · notarized download",
       "primaryUrl": "https://linger.levicraft.app/",
+      "icon": "assets/icons/linger.png",
       "img": "assets/linger.jpg",
       "alt": {
         "en": "Linger floating lyrics window",
@@ -120,6 +121,7 @@
       "profileSummary": "smart charger telemetry & port control across Apple devices",
       "profileSub": "iOS & watchOS v1.3 on [App Store](https://apps.apple.com/app/id6838418277) · macOS v2.0 in review",
       "primaryUrl": "https://sugarwatt.levicraft.app/",
+      "icon": "assets/icons/sugarwatt.png",
       "img": "assets/sugarwatt.jpg",
       "alt": {
         "en": "SugarWatt live telemetry dashboard",
@@ -199,6 +201,7 @@
       "profileSummary": "warm, privacy-first cycle companion with Live Activities & Apple Watch check-ins",
       "profileSub": "iOS & watchOS v1.0 · [App Store](https://apps.apple.com/app/id6813858427) · HealthKit + Live Activities",
       "primaryUrl": "https://apps.apple.com/app/id6813858427",
+      "icon": "assets/icons/moontide.png",
       "img": "assets/moontide.jpg",
       "alt": {
         "en": "Moontide iPhone check-in, cycle insights, and Apple Watch screens",
@@ -271,6 +274,7 @@
       "profileSummary": "Apple Silicon power & battery monitor",
       "profileSub": "macOS · v2.1 · [Mac App Store](https://apps.apple.com/app/id6804302267) · WidgetKit + IOKit",
       "primaryUrl": "https://voltyn.pages.dev/en/",
+      "icon": "assets/icons/voltyn.png",
       "img": "assets/voltyn.jpg",
       "alt": {
         "en": "Voltyn screenshot from the Mac App Store",
@@ -340,6 +344,7 @@
       "profileSummary": "default browser switcher",
       "profileSub": "macOS · v1.1 · [Mac App Store](https://apps.apple.com/app/id6809678536) · Liquid Glass + Sandbox",
       "primaryUrl": "https://glasswitch.pages.dev/",
+      "icon": "assets/icons/glasswitch.png",
       "img": "assets/glasswitch.jpg",
       "alt": {
         "en": "Glasswitch screenshot from the Mac App Store",
@@ -408,6 +413,7 @@
       "profileSummary": "native GUI for local Codex / Claude Code logs",
       "profileSub": "macOS · [Mac App Store](https://apps.apple.com/app/id6755619332) · MIT open source",
       "primaryUrl": "https://github.com/LeiZiKang/CodexSessionViewer",
+      "icon": "assets/icons/codex-viewer.png",
       "img": "assets/codex-viewer.jpg",
       "alt": {
         "en": "Codex Session Viewer screenshot",
@@ -475,6 +481,7 @@
       "profileSummary": "floating Markdown quick-capture",
       "profileSub": "macOS · [Mac App Store](https://apps.apple.com/app/id6819075811)",
       "primaryUrl": "https://apps.apple.com/app/id6819075811",
+      "icon": "assets/icons/mindnotes.png",
       "img": "assets/mindnotes.jpg",
       "alt": {
         "en": "MindNotes screenshot from the Mac App Store",
@@ -536,6 +543,7 @@
       "profileSummary": "instant UTC timestamp converter",
       "profileSub": "macOS · [Mac App Store](https://apps.apple.com/app/id6755833650) · MIT open source",
       "primaryUrl": "https://github.com/LeiZiKang/UTCTimeLooker",
+      "icon": "assets/icons/utc-time-looker.png",
       "img": "assets/utc-time-looker.jpg",
       "alt": {
         "en": "UTC Time Looker screenshot",
