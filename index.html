@@ -690,7 +690,7 @@ footer p { margin: 0; }
     <div class="sec-kicker"><i>01</i><span data-en="Shipped Software" data-zh="独立作品">Shipped Software</span></div>
     <div class="sec-head-right">
       <h2 data-en="Six native Mac apps" data-zh="六款原生 Mac App">Six native Mac apps</h2>
-      <p class="sec-note" data-en="Built and maintained independently. Five are live on the Mac App Store; Linger ships as a notarized direct download. Hover or select any row to inspect." data-zh="独立开发并长期维护的 6 款原生 Mac App。其中 5 款已上架 Mac App Store，Linger 提供已公证的官网直装下载。悬停或点击任意一行可切换实景预览。">Built and maintained independently. Five are live on the Mac App Store; Linger ships as a notarized direct download. Hover or select any row to inspect.</p>
+      <p class="sec-note" data-en="Built and maintained independently. Six are live on the App Store; Linger ships as a notarized direct download. Hover or select any row to inspect." data-zh="独立开发并长期维护的 7 款原生 Apple 生态应用。其中 6 款已上架 App Store，Linger 提供已公证的官网直装下载。悬停或点击任意一行可切换实景预览。">Built and maintained independently. Six are live on the App Store; Linger ships as a notarized direct download. Hover or select any row to inspect.</p>
     </div>
   </div>
 
@@ -726,6 +726,7 @@ footer p { margin: 0; }
       <summary data-en="Ship log · launches, newest first (2025–2026)" data-zh="发布记录 · 按时间倒序（2025–2026）">Ship log · launches, newest first (2025–2026)</summary>
       <ol class="shiplog">
         <li><time datetime="2026-11-30" data-en="Nov 30, 2026" data-zh="2026.11.30">Nov 30, 2026</time><div><b>Linger 1.0.4</b> <span data-en="— unified levicraft.app distribution, 30-day offline license grace period &amp; release cadence page" data-zh="— 统一 levicraft.app 分发与更新通道、30 天离线许可宽限期与更新日志页">— unified levicraft.app distribution, 30-day offline license grace period &amp; release cadence page</span></div></li>
+        <li><time datetime="2026-11-29" data-en="Nov 29, 2026" data-zh="2026.11.29">Nov 29, 2026</time><div><b>SugarWatt 1.1</b> <span data-en="— iOS &amp; watchOS live on App Store (macOS 2.0 in review), succeeding archived KangCharge" data-zh="— iOS 与 watchOS 上架 App Store（macOS 2.0 审核中），接替已归档的 KangCharge">— iOS &amp; watchOS live on App Store (macOS 2.0 in review), succeeding archived KangCharge</span></div></li>
         <li><time datetime="2026-11-26" data-en="Nov 26, 2026" data-zh="2026.11.26">Nov 26, 2026</time><div><b>Linger 1.0</b> <span data-en="— floating desktop lyrics with Metal aurora &amp; XDR HDR glow (public beta Nov 2, direct download)" data-zh="— 原生 Swift 6 + Metal 流光与 XDR HDR 桌面悬浮歌词（11 月 2 日公测，官网直装）">— floating desktop lyrics with Metal aurora &amp; XDR HDR glow (public beta Nov 2, direct download)</span></div></li>
         <li><time datetime="2026-11-14" data-en="Nov 14, 2026" data-zh="2026.11.14">Nov 14, 2026</time><div><b>Voltyn 2.1</b> <span data-en="— color menu bar icons, top power-consuming apps &amp; system uptime" data-zh="— 菜单栏彩色图标、高功耗 App 排行与系统开机时长">— color menu bar icons, top power-consuming apps &amp; system uptime</span></div></li>
         <li><time datetime="2026-10-15" data-en="Oct 15, 2026" data-zh="2026.10.15">Oct 15, 2026</time><div><b>MindNotes – Quick Capture 1.0</b> <span data-en="— floating quick-capture Markdown notes" data-zh="— 悬浮速记工具（本地 Markdown）">— floating quick-capture Markdown notes</span></div></li>
@@ -1035,20 +1036,6 @@ footer p { margin: 0; }
   <div class="oss-grid">
     <article class="oss-item">
       <div class="oss-head">
-        <h3><a href="https://github.com/LeiZiKang/KangCharge" rel="noopener">KangCharge</a></h3>
-        <span class="oss-lang">Swift · macOS / iOS / watchOS</span>
-      </div>
-      <p data-en="Native cross-platform Apple app &amp; widgets controlling CandySign smart chargers over their MCP endpoint." data-zh="跨 macOS / iOS / watchOS 的原生苹果生态应用与小组件，通过 MCP 协议实时监测并控制制糖工厂小电拼充电器。">Native cross-platform Apple app &amp; widgets controlling CandySign smart chargers over their MCP endpoint.</p>
-      <ul class="oss-points">
-        <li data-en="Shared Core monorepo with XcodeGen across macOS, iOS &amp; watchOS" data-zh="基于 XcodeGen 的共享 Core Monorepo，覆盖三端">Shared Core monorepo with XcodeGen across macOS, iOS &amp; watchOS</li>
-        <li data-en="Real-time port power telemetry &amp; WidgetKit extensions" data-zh="各接口实时功耗监测与 WidgetKit 桌面小组件">Real-time port power telemetry &amp; WidgetKit extensions</li>
-        <li data-en="MCP protocol hardware integration" data-zh="基于 MCP 协议的硬件通信集成">MCP protocol hardware integration</li>
-      </ul>
-      <div class="oss-link"><a href="https://github.com/LeiZiKang/KangCharge" rel="noopener">github.com/LeiZiKang/KangCharge ↗</a></div>
-    </article>
-
-    <article class="oss-item">
-      <div class="oss-head">
         <h3><a href="https://github.com/LeiZiKang/agent-memory" rel="noopener">agent-memory</a></h3>
         <span class="oss-lang">Shell</span>
       </div>
@@ -1319,6 +1306,33 @@ var APPS_DATA = [
     },
     links: [
       { label: { en: "Mac App Store ↗", zh: "Mac App Store ↗" }, href: "https://apps.apple.com/app/id6819075811", primary: true }
+    ]
+  },
+  {
+    id: "sugarwatt",
+    num: "07",
+    name: { en: "SugarWatt", zh: "SugarWatt" },
+    cat: { en: "Cross-platform", zh: "三端硬件监测" },
+    tag: { en: "Smart charger telemetry & control · macOS / iOS / watchOS", zh: "智能充电器三端功耗监测与控制 · macOS / iOS / watchOS" },
+    year: "2026",
+    meta: { en: "iOS & watchOS v1.1 (App Store) · macOS v2.0 (in review)", zh: "iOS & watchOS v1.1（已上架）· macOS v2.0（审核中）" },
+    img: "assets/sugarwatt.jpg",
+    alt: { en: "SugarWatt macOS live telemetry hero", zh: "SugarWatt macOS 实时功耗监测界面" },
+    desc: {
+      en: "Cross-platform Apple ecosystem app for CandySign smart chargers—real-time per-port wattage telemetry, port controls, and WidgetKit extensions across macOS, iOS, and watchOS (succeeding archived open-source KangCharge).",
+      zh: "面向制糖工厂智能充电器的跨苹果三端原生应用：实时分口功耗遥测、端口控制与 WidgetKit 小组件，覆盖 macOS、iOS 与 watchOS（接替已归档的开源项目 KangCharge）。"
+    },
+    tech: ["SwiftUI", "AppKit", "WidgetKit", "watchOS", "MCP", "XcodeGen"],
+    notes: {
+      en: [
+        "Built on a shared Swift Core monorepo targeting macOS, iOS, and watchOS with real-time per-port power telemetry and hardware control over MCP."
+      ],
+      zh: [
+        "基于共享 Swift Core Monorepo 同步覆盖 macOS、iOS 与 watchOS，通过 MCP 协议实现分口实时功耗遥测与硬件控制。"
+      ]
+    },
+    links: [
+      { label: { en: "Website ↗", zh: "官网 ↗" }, href: "https://sugarwatt.levicraft.app/", primary: true }
     ]
   }
 ];
