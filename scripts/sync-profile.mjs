@@ -4,7 +4,10 @@
  *
  * Reads ./apps.json (derived from L0 master catalog) and syncs:
  *   1. ./index.html (APPS_DATA & OSS_GRID)
- *   2. github.com/LeiZiKang/LeiZiKang/README.md (4x2 App Icon Collection View + preview gallery + OSS tools)
+ *   2. github.com/LeiZiKang/LeiZiKang in ONE atomic commit:
+ *      - assets/cards/<id>-{dark,light}.svg (self-contained Retina App Icon Bento Cards)
+ *      - assets/divider-{dark,light}.svg (clean dashed section dividers)
+ *      - README.md (borderless 4x2 Collection View + collapsible preview gallery + clear section dividers)
  *
  * Usage:
  *   node scripts/sync-profile.mjs
@@ -20,7 +23,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
 const catalogPath = resolve(rootDir, "apps.json");
 const htmlPath = resolve(rootDir, "index.html");
-const siteBase = "https://leizikang.github.io/portfolio";
+const rawPortfolioBase = "https://raw.githubusercontent.com/LeiZiKang/portfolio/main";
 
 const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
 const pushGithubProfile = process.argv.includes("--push-github-profile");
@@ -100,31 +103,84 @@ html = replaceBlock(html, "<!-- OSS_GRID:START -->", "<!-- OSS_GRID:END -->", os
 writeFileSync(htmlPath, html, "utf8");
 console.log(`Synced index.html: ${portfolioApps.length} apps, ${catalog.ossTools.length} OSS tools.`);
 
-// 2. Build GitHub Profile 4x2 Collection View + collapsible website preview gallery
+// 2. Build self-contained Dark/Light Apple Bento Card SVGs + Dashed Section Dividers
+const SHORT_SUBS = {
+  linger: "Metal HDR desktop lyrics",
+  sugarwatt: "Smart charger telemetry",
+  moontide: "Cycle & Watch companion",
+  voltyn: "Apple Silicon power",
+  glasswitch: "Default browser switcher",
+  "codex-viewer": "Codex / Claude log GUI",
+  mindnotes: "Floating Markdown notes",
+  "utc-time-looker": "Instant UTC converter",
+};
+
+function makeCardSvg(app, theme) {
+  const isDark = theme === "dark";
+  const bg = isDark ? "#161b22" : "#ffffff";
+  const bgGradEnd = isDark ? "#131820" : "#f6f8fa";
+  const border = isDark ? "#30363d" : "#d0d7de";
+  const titleColor = isDark ? "#f0f6fc" : "#1f2328";
+  const subColor = isDark ? "#8b949e" : "#656d76";
+  const pillBg = isDark ? "#21262d" : "#f3f4f6";
+  const pillBorder = isDark ? "#30363d" : "#d8dee4";
+  const pillText = isDark ? "#c9d1d9" : "#424a53";
+  const accentPillBg = isDark ? "rgba(56,139,253,0.16)" : "rgba(9,105,218,0.09)";
+  const accentPillBorder = isDark ? "rgba(88,166,255,0.35)" : "rgba(9,105,218,0.28)";
+  const accentPillText = isDark ? "#79c0ff" : "#0969da";
+
+  const iconB64 = readFileSync(resolve(rootDir, app.icon)).toString("base64");
+  const shortName = app.name.en
+    .replace(" – Quick Capture", "")
+    .replace("Codex Session Viewer", "Codex Viewer");
+  const isMultiOrIOS = (app.platforms || []).some((p) => p === "iOS" || p === "watchOS");
+  const platText = (app.platforms || []).join(" · ");
+  const sub = SHORT_SUBS[app.id] || app.profileSummary.slice(0, 26);
+
+  const pillW = Math.min(172, Math.max(58, platText.length * 6.4 + 18));
+  const pillX = (200 - pillW) / 2;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="172" viewBox="0 0 200 172" role="img" aria-label="${escapeHtml(app.name.en)}">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${bg}"/>
+      <stop offset="100%" stop-color="${bgGradEnd}"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="198.5" height="170.5" rx="16" fill="url(#bg)" stroke="${border}" stroke-width="1.2"/>
+  <image href="data:image/png;base64,${iconB64}" x="66" y="16" width="68" height="68"/>
+  <text x="100" y="106" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="650" fill="${titleColor}">${escapeHtml(shortName)}</text>
+  <text x="100" y="125" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="${subColor}">${escapeHtml(sub)}</text>
+  <rect x="${pillX.toFixed(1)}" y="138" width="${pillW.toFixed(1)}" height="20" rx="10" fill="${isMultiOrIOS ? accentPillBg : pillBg}" stroke="${isMultiOrIOS ? accentPillBorder : pillBorder}" stroke-width="0.9"/>
+  <text x="100" y="151.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="${isMultiOrIOS ? accentPillText : pillText}">${escapeHtml(platText)}</text>
+</svg>\n`;
+}
+
+function makeDividerSvg(theme) {
+  const stroke = theme === "dark" ? "#30363d" : "#d0d7de";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="12" viewBox="0 0 840 12" role="presentation">
+  <line x1="0" y1="6" x2="840" y2="6" stroke="${stroke}" stroke-width="1.2" stroke-dasharray="5 5"/>
+</svg>\n`;
+}
+
+const DIVIDER_MD = `<p align="center">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">\n    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg">\n    <img src="assets/divider-dark.svg" width="100%" alt="">\n  </picture>\n</p>`;
+
 function chunk(arr, size) {
   const out = [];
   for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
   return out;
 }
 
-const iconRows = chunk(catalog.apps, 4)
+const cardRowsMd = chunk(catalog.apps, 4)
   .map((row) => {
-    const cells = row
+    const items = row
       .map((app) => {
-        const iconUrl = `${siteBase}/${app.icon}`;
         const plat = (app.platforms || []).join(" · ");
-        const shortName = app.name.en.replace(" – Quick Capture", "");
         const tip = escapeHtml(`${app.name.en} — ${app.profileSummary} (${plat})`);
-        return `    <td align="center" width="25%" valign="top">
-      <a href="${escapeHtml(app.primaryUrl)}" title="${tip}">
-        <img src="${iconUrl}" width="64" height="64" alt="${escapeHtml(app.name.en)}"><br>
-        <b>${escapeHtml(shortName)}</b>
-      </a><br>
-      <sub>${escapeHtml(plat)}</sub>
-    </td>`;
+        return `<a href="${escapeHtml(app.primaryUrl)}" title="${tip}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/${app.id}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/cards/${app.id}-light.svg"><img src="assets/cards/${app.id}-dark.svg" width="196" alt="${escapeHtml(app.name.en)}"></picture></a>`;
       })
-      .join("\n");
-    return `  <tr>\n${cells}\n  </tr>`;
+      .join("&nbsp;&nbsp;");
+    return `<p align="center">\n${items}\n</p>`;
   })
   .join("\n");
 
@@ -132,7 +188,7 @@ const previewRows = chunk(catalog.apps, 2)
   .map((row) => {
     const cells = row
       .map((app) => {
-        const imgUrl = `${siteBase}/${app.img}`;
+        const imgUrl = `${rawPortfolioBase}/${app.img}`;
         const plat = (app.platforms || []).join(" · ");
         return `    <td align="center" width="50%" valign="top">
       <a href="${escapeHtml(app.primaryUrl)}">
@@ -148,9 +204,7 @@ const previewRows = chunk(catalog.apps, 2)
   .join("\n");
 
 const appsCollectionMd = [
-  "<table>",
-  iconRows,
-  "</table>",
+  cardRowsMd,
   "",
   "<details>",
   `<summary>🖼️ Website &amp; App Previews — click to expand (or <a href="${catalog.hubUrl}">hover interactively on Portfolio ↗</a>)</summary>`,
@@ -165,15 +219,33 @@ const ossMd = catalog.ossTools
   .map((t) => `- [**${t.name}**](${t.url}) — ${t.profileSummary}`)
   .join("\n");
 
-if (pushGithubProfile) {
-  const remoteJson = JSON.parse(
-    execFileSync("gh", ["api", "repos/LeiZiKang/LeiZiKang/contents/README.md"], {
-      encoding: "utf8",
-    })
-  );
-  let readme = Buffer.from(remoteJson.content, "base64").toString("utf8");
+function ghApi(endpoint, method = "GET", bodyObj = null) {
+  const args = ["api"];
+  if (method !== "GET") args.push("-X", method);
+  args.push(endpoint);
+  if (bodyObj !== null) {
+    args.push("--input", "-");
+    return JSON.parse(
+      execFileSync("gh", args, { input: JSON.stringify(bodyObj), encoding: "utf8" })
+    );
+  }
+  return JSON.parse(execFileSync("gh", args, { encoding: "utf8" }));
+}
 
-  const shippedSection = `### 🚀 Shipped Apps\n\n<!-- APPS:START -->\n${appsCollectionMd}\n<!-- APPS:END -->`;
+if (pushGithubProfile) {
+  const repo = "LeiZiKang/LeiZiKang";
+  const remoteReadme = ghApi(`repos/${repo}/contents/README.md`);
+  let readme = Buffer.from(remoteReadme.content, "base64").toString("utf8");
+
+  // Preserve hero header (top) and writing + stack sections cleanly, insert dashed section dividers
+  const headerMatch = readme.match(/^[\s\S]*?<\/div>/);
+  const writingMatch = readme.match(/(### ✍️ Engineering write-ups[\s\S]*?)(?=\r?\n(?:<p align="center">[\s\S]*?divider|\r?\n)?### 🛠️ Open-source developer tools)/);
+  const stackMatch = readme.match(/(### 🧰 Stack[\s\S]*)$/);
+
+  if (!headerMatch || !writingMatch || !stackMatch) {
+    throw new Error("Unexpected GitHub Profile README structure; aborting safe sync.");
+  }
+
   const expSection = [
     "### 💼 Experience",
     "",
@@ -186,33 +258,86 @@ if (pushGithubProfile) {
     "<sub>Health app client UI, wearable-device iOS SDK delivery, and a social video feed app.</sub>",
   ].join("\n");
 
-  // Upgrade old 2-column Experience/Apps table into full-width Shipped Apps Collection View + Experience
-  if (/<table>[\s\S]*?### 💼 Experience[\s\S]*?### 🚀 Shipped[\s\S]*?<\/table>/.test(readme)) {
-    readme = readme.replace(
-      /<table>[\s\S]*?### 💼 Experience[\s\S]*?### 🚀 Shipped[\s\S]*?<\/table>/,
-      `${shippedSection}\n\n${expSection}`
-    );
-  } else if (readme.includes("<!-- APPS:START -->")) {
-    readme = readme.replace(/### 🚀 Shipped Native Apps/, "### 🚀 Shipped Apps");
-    readme = replaceBlock(readme, "<!-- APPS:START -->", "<!-- APPS:END -->", appsCollectionMd);
+  const nextReadme = [
+    headerMatch[0].trim(),
+    "",
+    DIVIDER_MD,
+    "",
+    "### 🚀 Shipped Apps",
+    "",
+    "<!-- APPS:START -->",
+    appsCollectionMd,
+    "<!-- APPS:END -->",
+    "",
+    DIVIDER_MD,
+    "",
+    expSection,
+    "",
+    DIVIDER_MD,
+    "",
+    writingMatch[1].trim(),
+    "",
+    DIVIDER_MD,
+    "",
+    "### 🛠️ Open-source developer tools",
+    "",
+    "<!-- OSS:START -->",
+    ossMd,
+    "<!-- OSS:END -->",
+    "",
+    DIVIDER_MD,
+    "",
+    stackMatch[1].trim(),
+    "",
+  ].join("\n");
+
+  // Atomic Git Data API commit (1 commit for README + all 16 SVG cards + 2 dashed dividers)
+  const ref = ghApi(`repos/${repo}/git/ref/heads/main`);
+  const parentSha = ref.object.sha;
+  const parentCommit = ghApi(`repos/${repo}/git/commits/${parentSha}`);
+  const baseTreeSha = parentCommit.tree.sha;
+
+  const filesToCommit = [
+    { path: "README.md", content: nextReadme },
+    { path: "assets/divider-dark.svg", content: makeDividerSvg("dark") },
+    { path: "assets/divider-light.svg", content: makeDividerSvg("light") },
+  ];
+  for (const app of catalog.apps) {
+    filesToCommit.push({
+      path: `assets/cards/${app.id}-dark.svg`,
+      content: makeCardSvg(app, "dark"),
+    });
+    filesToCommit.push({
+      path: `assets/cards/${app.id}-light.svg`,
+      content: makeCardSvg(app, "light"),
+    });
   }
 
-  if (readme.includes("<!-- OSS:START -->")) {
-    readme = replaceBlock(readme, "<!-- OSS:START -->", "<!-- OSS:END -->", ossMd);
-  }
-
-  const payload = JSON.stringify({
-    message: `feat: redesign Shipped Apps as 4x2 App Icon Collection View (${catalog.apps.length} apps)`,
-    content: Buffer.from(readme, "utf8").toString("base64"),
-    sha: remoteJson.sha,
+  const treeEntries = filesToCommit.map((f) => {
+    const blob = ghApi(`repos/${repo}/git/blobs`, "POST", {
+      content: Buffer.from(f.content, "utf8").toString("base64"),
+      encoding: "base64",
+    });
+    return { path: f.path, mode: "100644", type: "blob", sha: blob.sha };
   });
 
-  const resp = JSON.parse(
-    execFileSync(
-      "gh",
-      ["api", "-X", "PUT", "repos/LeiZiKang/LeiZiKang/contents/README.md", "--input", "-"],
-      { input: payload, encoding: "utf8" }
-    )
+  const newTree = ghApi(`repos/${repo}/git/trees`, "POST", {
+    base_tree: baseTreeSha,
+    tree: treeEntries,
+  });
+
+  const newCommit = ghApi(`repos/${repo}/git/commits`, "POST", {
+    message: `feat: redesign profile with 4x2 Bento App Cards and dashed section dividers`,
+    tree: newTree.sha,
+    parents: [parentSha],
+  });
+
+  ghApi(`repos/${repo}/git/refs/heads/main`, "PATCH", {
+    sha: newCommit.sha,
+    force: false,
+  });
+
+  console.log(
+    `Atomically synced GitHub Profile (${filesToCommit.length} files) -> commit ${newCommit.sha.slice(0, 8)}`
   );
-  console.log(`Synced GitHub Profile README.md -> commit ${resp.commit?.sha?.slice(0, 8)}`);
 }
