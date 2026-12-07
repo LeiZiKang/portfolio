@@ -653,17 +653,23 @@ footer p { margin: 0; }
   details.editorial-more > :not(summary) { display: block !important; }
 }
 
-/* ---------- PREVIEW: Better Call Saul style ad ---------- */
+/* ---------- Better Call Saul interactive card ---------- */
+.saul-stage { perspective: 1100px; margin: 8px 0 44px; }
 .saul-ad {
-  position: relative; margin: 8px 0 44px; padding: 34px 34px 26px; overflow: hidden;
-  color: #fff; text-align: center; border: 4px solid #f6c52b; border-radius: 6px;
+  position: relative; padding: 34px 34px 26px; overflow: hidden;
+  color: #fff; text-align: center; border: 4px solid #f6c52b; border-radius: 8px;
   background:
+    radial-gradient(520px circle at var(--mx, 50%) var(--my, 20%), rgba(246, 197, 43, .16), transparent 58%),
     repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 22px, rgba(255,255,255,0) 22px 44px),
     radial-gradient(120% 90% at 50% 0%, #2b55c7 0%, #17358f 55%, #0e2260 100%);
   box-shadow: 0 0 0 2px #0e2260, 0 22px 50px rgba(14, 34, 96, .35);
+  transform-style: preserve-3d;
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), box-shadow .25s ease;
+  will-change: transform;
 }
+.saul-ad:hover { box-shadow: 0 0 0 2px #0e2260, 0 28px 64px rgba(14, 34, 96, .48); }
 .saul-ad::before, .saul-ad::after {
-  content: "★ ★ ★"; position: absolute; top: 12px; font-size: 13px; letter-spacing: 6px; color: #f6c52b;
+  content: "★ ★ ★"; position: absolute; top: 12px; font-size: 13px; letter-spacing: 6px; color: #f6c52b; pointer-events: none;
 }
 .saul-ad::before { left: 22px; } .saul-ad::after { right: 16px; }
 .saul-q {
@@ -678,24 +684,52 @@ footer p { margin: 0; }
 .saul-title span { color: #fff; text-shadow: 3px 3px 0 #c8102e, 6px 6px 0 rgba(0,0,0,.28); }
 .saul-sub { margin: 14px 0 18px; font: 600 clamp(14px, 1.7vw, 18px)/1.4 var(--sans); color: #dbe4ff; }
 .saul-list {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; max-width: 760px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; max-width: 780px;
   margin: 0 auto 22px; padding: 0; list-style: none; text-align: left;
 }
-.saul-list li {
-  padding: 9px 12px 9px 34px; position: relative; border-radius: 3px;
-  background: rgba(255,255,255,.09); font: 600 14px/1.35 var(--sans);
+.saul-list li a {
+  display: flex; align-items: center; height: 100%; padding: 10px 14px 10px 34px; position: relative; border-radius: 4px;
+  background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12);
+  font: 600 14px/1.35 var(--sans); color: #fff; text-decoration: none;
+  transition: transform .16s ease, background .16s ease, border-color .16s ease;
 }
-.saul-list li::before { content: "\2714"; position: absolute; left: 12px; top: 9px; color: #f6c52b; }
+.saul-list li a::before { content: "\2714"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #f6c52b; }
+.saul-list li a:hover { background: rgba(255,255,255,.16); border-color: rgba(246,197,43,.7); transform: translateY(-1px); }
 .saul-cta {
-  display: inline-flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: center;
-  padding: 12px 22px; border-radius: 4px; background: #c8102e; border: 2px solid #f6c52b;
-  font: 800 clamp(14px, 1.9vw, 19px)/1.2 var(--sans); letter-spacing: .02em; text-transform: uppercase; color: #fff;
+  display: inline-flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center;
+  padding: 11px 20px; border-radius: 4px; background: #c8102e; border: 2px solid #f6c52b;
+  font: 800 clamp(14px, 1.8vw, 18px)/1.2 var(--sans); letter-spacing: .02em; text-transform: uppercase; color: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,.22);
 }
 .saul-cta a { color: #f6c52b; text-decoration: none; text-transform: none; font-family: var(--mono); }
+.saul-cta a:hover { text-decoration: underline; }
+.saul-copy {
+  padding: 4px 10px; border-radius: 3px; border: 1px solid rgba(246,197,43,.7);
+  background: rgba(14,34,96,.35); color: #fff; cursor: pointer;
+  font: 700 12px/1.2 var(--mono); text-transform: none; letter-spacing: 0;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.saul-copy:hover { background: #f6c52b; color: #0e2260; border-color: #f6c52b; }
+.saul-socials {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px;
+}
+.saul-social {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px;
+  background: rgba(10, 22, 66, .52); border: 1.5px solid rgba(246, 197, 43, .45);
+  color: #fff; text-decoration: none; font: 700 13px/1 var(--sans); letter-spacing: .01em;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.saul-social svg { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; transition: color .16s ease; }
+.saul-social:hover {
+  transform: translateY(-2px); border-color: #f6c52b; background: rgba(246, 197, 43, .16);
+  color: #f6c52b; box-shadow: 0 8px 18px rgba(0, 0, 0, .24);
+}
 .saul-fine { display: block; margin-top: 16px; font: 500 11px/1.4 var(--sans); color: #9fb2ea; letter-spacing: .03em; }
 @media (max-width: 640px) {
   .saul-ad { padding: 30px 18px 22px; }
   .saul-list { grid-template-columns: 1fr; }
+  .saul-socials { gap: 8px; }
+  .saul-social { padding: 7px 12px; font-size: 12px; }
 }
 </style>
 </head>
@@ -739,22 +773,43 @@ footer p { margin: 0; }
   </p>
 
   
-<section class="saul-ad" aria-label="Better Hire Levi">
+<div class="saul-stage">
+<section class="saul-ad" id="saul-card" aria-label="Better Hire Levi">
   <p class="saul-q"><span data-en="Production on fire? Legacy code haunting you?" data-zh="线上着火了？祖传代码没人敢动？">Production on fire? Legacy code haunting you?</span></p>
   <h2 class="saul-title"><span data-en="Better Hire" data-zh="Better Hire">Better Hire</span> <span>Levi!</span></h2>
   <p class="saul-sub" data-en="iOS &amp; macOS engineer · full-stack TypeScript developer" data-zh="iOS / macOS 工程师 · TypeScript 全栈开发者">iOS &amp; macOS engineer · full-stack TypeScript developer</p>
   <ul class="saul-list">
-    <li data-en="8 native Apple apps shipped on macOS, iOS and watchOS" data-zh="独立发布 8 款 macOS / iOS / watchOS 原生应用">8 native Apple apps shipped on macOS, iOS and watchOS</li>
-    <li data-en="3 years of commercial iOS &amp; full-stack delivery" data-zh="3 年商业 iOS 与全栈项目交付">3 years of commercial iOS &amp; full-stack delivery</li>
-    <li data-en="49× traffic-spike 5xx outage fixed the same day" data-zh="49 倍突发流量 5xx 事故当天修复">49× traffic-spike 5xx outage fixed the same day</li>
-    <li data-en="Daily English with Hong Kong banking and retail clients" data-zh="日常以英文对接香港银行与零售客户">Daily English with Hong Kong banking and retail clients</li>
+    <li><a href="#apps" data-en="8 native Apple apps shipped on macOS, iOS and watchOS" data-zh="独立发布 8 款 macOS / iOS / watchOS 原生应用">8 native Apple apps shipped on macOS, iOS and watchOS</a></li>
+    <li><a href="#career" data-en="3 years of commercial iOS &amp; full-stack delivery" data-zh="3 年商业 iOS 与全栈项目交付">3 years of commercial iOS &amp; full-stack delivery</a></li>
+    <li><a href="#push-service" data-en="49× traffic-spike 5xx outage fixed the same day" data-zh="49 倍突发流量 5xx 事故当天修复">49× traffic-spike 5xx outage fixed the same day</a></li>
+    <li><a href="#career" data-en="Daily English with Hong Kong banking and retail clients" data-zh="日常以英文对接香港银行与零售客户">Daily English with Hong Kong banking and retail clients</a></li>
   </ul>
   <div class="saul-cta">
     <span data-en="Call now — résumé is free" data-zh="立即联系 — 简历免费">Call now — résumé is free</span>
     <a href="mailto:levileiwork@outlook.com?subject=Resume%20request">levileiwork@outlook.com</a>
+    <button type="button" class="saul-copy" id="saul-copy-email" data-email="levileiwork@outlook.com" data-en="Copy" data-zh="复制">Copy</button>
   </div>
+  <nav class="saul-socials" aria-label="Links" data-aria-label-en="Links" data-aria-label-zh="外部链接">
+    <a class="saul-social" href="https://github.com/LeiZiKang" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <a class="saul-social" href="https://www.linkedin.com/in/levi-lei-mobile" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+      <span>LinkedIn</span>
+    </a>
+    <a class="saul-social" href="https://x.com/LeviLeiDev" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      <span>X</span>
+    </a>
+    <a class="saul-social" href="https://levi-blog.pages.dev/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4Zm2 4h5v2H6V8Zm0 4h12v2H6v-2Zm0 4h8v2H6v-2Z"/></svg>
+      <span data-en="Blog" data-zh="技术博客">Blog</span>
+    </a>
+  </nav>
   <small class="saul-fine" data-en="*Results may vary. Levi is not a lawyer, but he does read the fine print (and the stack traces)." data-zh="*效果因项目而异。Levi 不是律师，但会认真读合同细则（和崩溃堆栈）。">*Results may vary. Levi is not a lawyer, but he does read the fine print (and the stack traces).</small>
 </section>
+</div>
 
   <div class="hero-grid">
     <h1 class="editorial" data-html-en="Building quiet, <em>reliable</em> software for Apple platforms and the web." data-html-zh="为苹果生态与 Web 构建<em>安静、可靠</em>的软件。">Building quiet, <em>reliable</em> software for Apple platforms and the web.</h1>
@@ -2029,7 +2084,7 @@ var APPS_DATA = [
     } catch (_) {}
   });
 
-  // ---------- 4. Copy email micro-interaction ----------
+  // ---------- 4. Copy email micro-interaction & Saul card tilt ----------
   var copyBtn = document.getElementById("copy-email");
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
@@ -2040,6 +2095,39 @@ var APPS_DATA = [
       var orig = email;
       copyBtn.textContent = state.lang === "zh" ? "已复制邮箱 ✓" : "Copied ✓";
       setTimeout(function () { copyBtn.textContent = orig; }, 1600);
+    });
+  }
+
+  var saulCopy = document.getElementById("saul-copy-email");
+  if (saulCopy) {
+    saulCopy.addEventListener("click", function () {
+      var email = saulCopy.getAttribute("data-email");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(function () {});
+      }
+      saulCopy.textContent = state.lang === "zh" ? "已复制 ✓" : "Copied ✓";
+      setTimeout(function () {
+        saulCopy.textContent = saulCopy.getAttribute("data-" + state.lang) || "Copy";
+      }, 1600);
+    });
+  }
+
+  var saulCard = document.getElementById("saul-card");
+  if (saulCard && window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    saulCard.addEventListener("pointermove", function (e) {
+      var rect = saulCard.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width;
+      var y = (e.clientY - rect.top) / rect.height;
+      var rx = (0.5 - y) * 5;
+      var ry = (x - 0.5) * 6;
+      saulCard.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+      saulCard.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      saulCard.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+    });
+    saulCard.addEventListener("pointerleave", function () {
+      saulCard.style.transform = "";
+      saulCard.style.setProperty("--mx", "50%");
+      saulCard.style.setProperty("--my", "20%");
     });
   }
 
