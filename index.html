@@ -652,6 +652,51 @@ footer p { margin: 0; }
   .preview-sticky { display: none !important; }
   details.editorial-more > :not(summary) { display: block !important; }
 }
+
+/* ---------- PREVIEW: Better Call Saul style ad ---------- */
+.saul-ad {
+  position: relative; margin: 8px 0 44px; padding: 34px 34px 26px; overflow: hidden;
+  color: #fff; text-align: center; border: 4px solid #f6c52b; border-radius: 6px;
+  background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 22px, rgba(255,255,255,0) 22px 44px),
+    radial-gradient(120% 90% at 50% 0%, #2b55c7 0%, #17358f 55%, #0e2260 100%);
+  box-shadow: 0 0 0 2px #0e2260, 0 22px 50px rgba(14, 34, 96, .35);
+}
+.saul-ad::before, .saul-ad::after {
+  content: "★ ★ ★"; position: absolute; top: 12px; font-size: 13px; letter-spacing: 6px; color: #f6c52b;
+}
+.saul-ad::before { left: 22px; } .saul-ad::after { right: 16px; }
+.saul-q {
+  margin: 14px 0 6px; font: 800 clamp(15px, 2.2vw, 22px)/1.2 var(--sans); letter-spacing: .02em;
+  text-transform: uppercase; color: #fff;
+}
+.saul-title {
+  margin: 0; font: 900 italic clamp(44px, 9vw, 104px)/.95 "Impact", "Arial Black", var(--sans);
+  letter-spacing: -.01em; text-transform: uppercase; color: #f6c52b;
+  text-shadow: 3px 3px 0 #c8102e, 6px 6px 0 rgba(0,0,0,.28);
+}
+.saul-title span { color: #fff; text-shadow: 3px 3px 0 #c8102e, 6px 6px 0 rgba(0,0,0,.28); }
+.saul-sub { margin: 14px 0 18px; font: 600 clamp(14px, 1.7vw, 18px)/1.4 var(--sans); color: #dbe4ff; }
+.saul-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; max-width: 760px;
+  margin: 0 auto 22px; padding: 0; list-style: none; text-align: left;
+}
+.saul-list li {
+  padding: 9px 12px 9px 34px; position: relative; border-radius: 3px;
+  background: rgba(255,255,255,.09); font: 600 14px/1.35 var(--sans);
+}
+.saul-list li::before { content: "\2714"; position: absolute; left: 12px; top: 9px; color: #f6c52b; }
+.saul-cta {
+  display: inline-flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: center;
+  padding: 12px 22px; border-radius: 4px; background: #c8102e; border: 2px solid #f6c52b;
+  font: 800 clamp(14px, 1.9vw, 19px)/1.2 var(--sans); letter-spacing: .02em; text-transform: uppercase; color: #fff;
+}
+.saul-cta a { color: #f6c52b; text-decoration: none; text-transform: none; font-family: var(--mono); }
+.saul-fine { display: block; margin-top: 16px; font: 500 11px/1.4 var(--sans); color: #9fb2ea; letter-spacing: .03em; }
+@media (max-width: 640px) {
+  .saul-ad { padding: 30px 18px 22px; }
+  .saul-list { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -692,6 +737,24 @@ footer p { margin: 0; }
     <span class="status-dot" aria-hidden="true"></span>
     <span data-en="Open to roles · Shanghai / Hangzhou / Suzhou / Remote in China" data-zh="求职中 · 上海 / 杭州 / 苏州 / 国内远程">Open to roles · Shanghai / Hangzhou / Suzhou / Remote in China</span>
   </p>
+
+  
+<section class="saul-ad" aria-label="Better Hire Levi">
+  <p class="saul-q"><span data-en="Production on fire? Legacy code haunting you?" data-zh="线上着火了？祖传代码没人敢动？">Production on fire? Legacy code haunting you?</span></p>
+  <h2 class="saul-title"><span data-en="Better Hire" data-zh="Better Hire">Better Hire</span> <span>Levi!</span></h2>
+  <p class="saul-sub" data-en="iOS &amp; macOS engineer · full-stack TypeScript developer" data-zh="iOS / macOS 工程师 · TypeScript 全栈开发者">iOS &amp; macOS engineer · full-stack TypeScript developer</p>
+  <ul class="saul-list">
+    <li data-en="8 native Apple apps shipped on macOS, iOS and watchOS" data-zh="独立发布 8 款 macOS / iOS / watchOS 原生应用">8 native Apple apps shipped on macOS, iOS and watchOS</li>
+    <li data-en="3 years of commercial iOS &amp; full-stack delivery" data-zh="3 年商业 iOS 与全栈项目交付">3 years of commercial iOS &amp; full-stack delivery</li>
+    <li data-en="49× traffic-spike 5xx outage fixed the same day" data-zh="49 倍突发流量 5xx 事故当天修复">49× traffic-spike 5xx outage fixed the same day</li>
+    <li data-en="Daily English with Hong Kong banking and retail clients" data-zh="日常以英文对接香港银行与零售客户">Daily English with Hong Kong banking and retail clients</li>
+  </ul>
+  <div class="saul-cta">
+    <span data-en="Call now — résumé is free" data-zh="立即联系 — 简历免费">Call now — résumé is free</span>
+    <a href="mailto:levileiwork@outlook.com?subject=Resume%20request">levileiwork@outlook.com</a>
+  </div>
+  <small class="saul-fine" data-en="*Results may vary. Levi is not a lawyer, but he does read the fine print (and the stack traces)." data-zh="*效果因项目而异。Levi 不是律师，但会认真读合同细则（和崩溃堆栈）。">*Results may vary. Levi is not a lawyer, but he does read the fine print (and the stack traces).</small>
+</section>
 
   <div class="hero-grid">
     <h1 class="editorial" data-html-en="Building quiet, <em>reliable</em> software for Apple platforms and the web." data-html-zh="为苹果生态与 Web 构建<em>安静、可靠</em>的软件。">Building quiet, <em>reliable</em> software for Apple platforms and the web.</h1>
