@@ -86,7 +86,8 @@
     "#billboard-gl-canvas{position:absolute;pointer-events:none;z-index:11;transition:opacity .35s ease;}",
     "#hat-gl-canvas{position:absolute;left:-68px;top:-66px;width:230px;height:210px;pointer-events:none;z-index:15;transition:opacity .35s ease;}",
     "#billboard-gl-canvas.off,#hat-gl-canvas.off{opacity:0;}",
-    "@media(max-width:768px){#hat-gl-canvas{left:-46px;top:-44px;width:155px;height:142px;}.xmas-gl-neon-card .b-onair{margin-left:56px;}#xmas-shovel-dock{top:68px;right:14px;width:54px;height:54px;}#xmas-shovel-dock .shovel-icon-live{width:32px;height:32px;}#xmas-shovel-tip{display:none;}}"
+    "@media(max-width:768px){#hat-gl-canvas{left:-36px;top:-42px;width:150px;height:138px;}.xmas-gl-neon-card .b-onair{margin-left:56px;}#xmas-shovel-dock{top:68px;right:14px;width:54px;height:54px;}#xmas-shovel-dock .shovel-icon-live{width:32px;height:32px;}#xmas-shovel-tip{display:none;}}",
+    "@media(max-width:560px){#hat-gl-canvas{left:-18px;top:-36px;width:130px;height:118px;}.xmas-gl-neon-card .b-onair{margin-left:48px;}}"
   ].join("");
   document.head.appendChild(style);
 
@@ -1353,7 +1354,7 @@
     var radius = 15;
     var s = Math.max(0, Math.floor(center - radius));
     var e = Math.min(BINS - 1, Math.ceil(center + radius));
-    var treeX = W < 768 ? W - 84 : W - 150;
+    var treeX = W < 560 ? W - 52 : (W < 768 ? W - 84 : W - 150);
     var treeU = treeX / W;
 
     for (var i = s; i <= e; i++) {
@@ -1516,8 +1517,8 @@
 
       var signRect = cardEl ? cardEl.getBoundingClientRect() : null;
       var neonPwr = (outerSegs[0] + outerSegs[1] + outerSegs[2] + outerSegs[3] + outerSegs[4]) * 0.2;
-      var treeH = W < 768 ? 245 : 365;
-      var treeCX = W < 768 ? (W - 84) : (W - 150);
+      var treeH = W < 560 ? 165 : (W < 768 ? 245 : 365);
+      var treeCX = W < 560 ? (W - 52) : (W < 768 ? (W - 84) : (W - 150));
 
       if (driftGl && driftProg && heightTex) {
         for (var b = 0; b < BINS; b++) {

@@ -214,7 +214,7 @@ html[lang="zh-CN"] h1.editorial em {
 }
 
 .bump-armed-hud {
-  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+  position: fixed; left: 50%; top: 66px; transform: translateX(-50%);
   z-index: 95;
   display: flex; align-items: center; gap: 10px;
   max-width: calc(100vw - 28px);
@@ -1104,6 +1104,7 @@ footer p { margin: 0; }
   .topbar-inner { gap: 12px; }
   nav.links { gap: 14px; }
   .hero { padding: 48px 0 36px; }
+  html[data-season="christmas"] .status-line { padding-right: 64px; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 36px; }
   .metrics li { padding: 18px 14px 18px 0; }
   .metrics li:nth-child(odd) { padding-left: 0; border-left: 0; }
@@ -1123,6 +1124,14 @@ footer p { margin: 0; }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-grid li, .contact-grid li:nth-child(even) { padding: 16px 0; border-left: 0 !important; border-top: 1px solid var(--line); }
   .contact-grid li:first-child { border-top: 0; }
+}
+
+@media (max-width: 560px) {
+  .wrap, .topbar-inner { padding: 0 16px; }
+  .topbar-inner { gap: 10px; }
+  nav.links { gap: 12px; }
+  nav.links a:nth-child(n+3) { display: none; }
+  .top-controls { gap: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
