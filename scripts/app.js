@@ -210,7 +210,7 @@
       });
     });
     document.title = next === "zh"
-      ? "Levi Lei 雷子康 — iOS 与 TypeScript 全栈工程师"
+      ? "Levi Lei — iOS 与 TypeScript 全栈工程师"
       : next === "fr"
         ? "Levi Lei — Ingénieur iOS & TypeScript Full-Stack"
         : enTitle;
