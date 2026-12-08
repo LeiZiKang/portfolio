@@ -27,10 +27,13 @@ Zero-build static personal portfolio hosted on GitHub Pages (`https://leizikang.
 # 1. Sync apps.json -> scripts/apps-data.js & OSS_GRID in index.html
 node scripts/sync-profile.mjs
 
-# 2. Whenever the active top banner changes, re-render assets/og.jpg & bump ?v=N
+# 2. Switch or sync the active top ad banner inline (0-request first paint)
+node scripts/sync-banner.mjs            # or --banner=<slug>
+
+# 3. Whenever the active top banner changes, re-render assets/og.jpg & bump ?v=N
 node scripts/sync-og.mjs
 
-# 3. Verify structure, JS syntax, active banner, and 100% EN/FR/ZH coverage
+# 4. Verify structure, JS syntax, active banner, and 100% EN/FR/ZH coverage
 node scripts/check.mjs
 ```
 

@@ -288,30 +288,36 @@
     }
   }
 
-  // ---------- 4b. Pluggable Top Ad Banner Loader ----------
+  // ---------- 4b. Pluggable Top Ad Banner Loader (zero-fetch when default is inlined) ----------
   var bannerSlot = document.getElementById("top-banner-slot");
   if (bannerSlot) {
     var reqBanner = new URLSearchParams(location.search).get("banner");
-    var activeBanner = (reqBanner && /^[a-z0-9-]+$/i.test(reqBanner))
-      ? reqBanner
-      : (bannerSlot.getAttribute("data-active") || "saul-max");
-    var loadBanner = function (slug, fallback) {
-      fetch("banners/" + slug + ".html")
-        .then(function (r) {
-          if (!r.ok) throw new Error("Banner not found: " + slug);
-          return r.text();
-        })
-        .then(function (markup) {
-          bannerSlot.innerHTML = markup;
-          bannerSlot.setAttribute("data-loaded", slug);
-          applyLang(state.lang);
-          wireTopBanner();
-        })
-        .catch(function () {
-          if (fallback && slug !== fallback) loadBanner(fallback, null);
-        });
-    };
-    loadBanner(activeBanner, "saul-classic");
+    var defaultBanner = bannerSlot.getAttribute("data-active") || "saul-max";
+    var inlinedBanner = bannerSlot.getAttribute("data-loaded") || "";
+    var targetBanner = (reqBanner && /^[a-z0-9-]+$/i.test(reqBanner)) ? reqBanner : defaultBanner;
+
+    if (targetBanner === inlinedBanner && bannerSlot.children.length > 0) {
+      applyLang(state.lang);
+      wireTopBanner();
+    } else {
+      var loadBanner = function (slug, fallback) {
+        fetch("banners/" + slug + ".html")
+          .then(function (r) {
+            if (!r.ok) throw new Error("Banner not found: " + slug);
+            return r.text();
+          })
+          .then(function (markup) {
+            bannerSlot.innerHTML = markup;
+            bannerSlot.setAttribute("data-loaded", slug);
+            applyLang(state.lang);
+            wireTopBanner();
+          })
+          .catch(function () {
+            if (fallback && slug !== fallback) loadBanner(fallback, null);
+          });
+      };
+      loadBanner(targetBanner, "saul-classic");
+    }
   } else {
     wireTopBanner();
   }

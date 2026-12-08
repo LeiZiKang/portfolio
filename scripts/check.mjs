@@ -33,7 +33,7 @@ for (const rel of requiredFiles) {
 }
 
 // 2. JS syntax checks
-for (const jsFile of ["scripts/apps-data.js", "scripts/app.js", "scripts/sync-profile.mjs", "scripts/sync-og.mjs"]) {
+for (const jsFile of ["scripts/apps-data.js", "scripts/app.js", "scripts/sync-profile.mjs", "scripts/sync-banner.mjs", "scripts/sync-og.mjs"]) {
   try {
     execFileSync(process.execPath, ["--check", resolve(root, jsFile)], { stdio: "pipe" });
   } catch (err) {
