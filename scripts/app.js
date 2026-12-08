@@ -468,4 +468,97 @@
       if (sec) navIo.observe(sec);
     });
   }
+  // ---------- 7. Head-to-Head Proximity AirDrop & Apple Wallet Business Card ----------
+  var PKPASS_URL = "https://levi-card.pages.dev/levi.pkpass";
+  var bumpArmBtn = document.getElementById("bump-arm-btn");
+  var bumpHud = document.getElementById("bump-armed-hud");
+  var bumpPreviewBtn = document.getElementById("bump-preview-btn");
+  var bumpDisarmBtn = document.getElementById("bump-disarm-btn");
+  var bumpModal = document.getElementById("bump-modal");
+  var bumpCloseBtn = document.getElementById("bump-sheet-close");
+
+  function setBumpUrlParam(on) {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete("arm");
+      if (on) u.searchParams.set("bump", "1");
+      else u.searchParams.delete("bump");
+      history.replaceState(null, "", u);
+    } catch (_) {}
+  }
+
+  function setArmedState(armed) {
+    try {
+      if (armed) sessionStorage.setItem("portfolio-bump-armed", "1");
+      else sessionStorage.removeItem("portfolio-bump-armed");
+    } catch (_) {}
+    setBumpUrlParam(armed);
+    if (bumpArmBtn) {
+      bumpArmBtn.classList.toggle("is-armed", armed);
+      bumpArmBtn.setAttribute("aria-pressed", armed ? "true" : "false");
+    }
+    if (bumpHud) bumpHud.hidden = !armed;
+  }
+
+  function openBumpModal(autoTriggerWallet) {
+    if (!bumpModal) return;
+    bumpModal.hidden = false;
+    var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+    if (autoTriggerWallet && isIOS) {
+      var alreadyPopped = false;
+      try { alreadyPopped = sessionStorage.getItem("portfolio-bump-popped") === "1"; } catch (_) {}
+      if (!alreadyPopped) {
+        try { sessionStorage.setItem("portfolio-bump-popped", "1"); } catch (_) {}
+        setTimeout(function () {
+          window.location.href = PKPASS_URL;
+        }, 380);
+      }
+    }
+  }
+
+  function closeBumpModal() {
+    if (bumpModal) bumpModal.hidden = true;
+  }
+
+  (function initBumpFlow() {
+    var sp = new URLSearchParams(location.search);
+    var wantArm = sp.get("arm") === "1";
+    var isBumpLink = sp.get("bump") === "1";
+    var isSenderArmed = false;
+    try { isSenderArmed = sessionStorage.getItem("portfolio-bump-armed") === "1"; } catch (_) {}
+
+    if (wantArm) {
+      // Bookmarkable sender shortcut (?arm=1): silently arms sessionStorage and rewrites URL to ?bump=1 for Safari Head-to-Head AirDrop!
+      setArmedState(true);
+    } else if (isBumpLink && isSenderArmed) {
+      setArmedState(true);
+    } else if (isBumpLink && !isSenderArmed) {
+      // Receiver opened ?bump=1 via Head-to-Head AirDrop! Show card modal & auto-pop native Apple Wallet sheet on iOS.
+      openBumpModal(true);
+    }
+
+    if (bumpArmBtn) {
+      bumpArmBtn.addEventListener("click", function () {
+        var currentlyArmed = bumpArmBtn.classList.contains("is-armed");
+        setArmedState(!currentlyArmed);
+      });
+    }
+    if (bumpDisarmBtn) {
+      bumpDisarmBtn.addEventListener("click", function () { setArmedState(false); });
+    }
+    if (bumpPreviewBtn) {
+      bumpPreviewBtn.addEventListener("click", function () { openBumpModal(false); });
+    }
+    if (bumpCloseBtn) {
+      bumpCloseBtn.addEventListener("click", closeBumpModal);
+    }
+    if (bumpModal) {
+      bumpModal.addEventListener("click", function (e) {
+        if (e.target === bumpModal) closeBumpModal();
+      });
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !bumpModal.hidden) closeBumpModal();
+      });
+    }
+  })();
 })();

@@ -44,6 +44,7 @@ const jsTargets = [
   "scripts/sync-banner.mjs",
   "scripts/sync-og.mjs",
   "scripts/sync-activity.mjs",
+  "scripts/build-wallet-pass.mjs",
 ];
 const localCollector = ".agents/skills/curate-activity/scripts/collect-signals.mjs";
 if (existsSync(resolve(root, localCollector))) {

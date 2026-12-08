@@ -38,7 +38,10 @@ node scripts/sync-og.mjs
 # 4. Sync activity.json -> <!-- ACTIVITY_FEED:START/END --> in index.html
 node scripts/sync-activity.mjs
 
-# 5. Verify structure, JS syntax, active banner, activity schema, privacy firewall & 100% EN/FR/ZH coverage
+# 5. Rebuild & sign Apple Wallet business card (levi.pkpass + levi.vcf -> tmp/wallet-site/)
+node scripts/build-wallet-pass.mjs
+
+# 6. Verify structure, JS syntax, active banner, activity schema, privacy firewall & 100% EN/FR/ZH coverage
 node scripts/check.mjs
 ```
 

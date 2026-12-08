@@ -203,6 +203,134 @@ html[lang="zh-CN"] h1.editorial em {
   transition: color 0.16s ease;
 }
 .hero-links .copy-email:hover { color: var(--accent); }
+.hero-links .wallet-hero-link { color: var(--accent); font-weight: 600; }
+
+/* ---------- Head-to-Head Apple Wallet Bump HUD & Card Drawer ---------- */
+.bump-arm-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.bump-arm-btn.is-armed { color: var(--ok); }
+.bump-arm-btn.is-armed::after {
+  content: ""; position: absolute; top: 3px; right: 2px; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--ok); box-shadow: 0 0 6px var(--ok);
+}
+
+.bump-armed-hud {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+  z-index: 95;
+  display: flex; align-items: center; gap: 10px;
+  max-width: calc(100vw - 28px);
+  padding: 9px 12px 9px 15px;
+  border-radius: 999px;
+  background: rgba(18, 17, 15, 0.94);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 0 0 0 3px rgba(74, 222, 128, 0.12);
+  color: #f2efe9;
+  font: 500 12px/1.35 var(--mono);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.bump-armed-hud[hidden] { display: none !important; }
+.bump-radar-dot {
+  width: 8px; height: 8px; flex: none; border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.22);
+  animation: activity-pulse 1.6s ease-in-out infinite;
+}
+.bump-armed-copy { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bump-hud-btn {
+  appearance: none; border: 1px solid rgba(242, 239, 233, 0.24);
+  background: rgba(255, 255, 255, 0.08); color: #f2efe9;
+  padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  font: 600 11px/1.2 var(--mono); flex: none;
+}
+.bump-hud-btn:hover { border-color: #ea6a38; color: #ea6a38; }
+.bump-hud-close {
+  appearance: none; border: 0; background: transparent; color: rgba(242, 239, 233, 0.65);
+  font-size: 17px; line-height: 1; padding: 2px 5px; cursor: pointer; flex: none;
+}
+.bump-hud-close:hover { color: #fff; }
+
+.bump-modal-backdrop {
+  position: fixed; inset: 0; z-index: 120;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(8, 8, 8, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.bump-modal-backdrop[hidden] { display: none !important; }
+.bump-sheet {
+  position: relative;
+  width: 100%; max-width: 432px;
+  padding: 24px 22px 22px;
+  border-radius: 20px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  animation: bump-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes bump-pop {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.bump-sheet-close {
+  position: absolute; top: 14px; right: 16px;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--bg-elev);
+  color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer;
+}
+.bump-sheet-close:hover { color: var(--text); border-color: var(--line-strong); }
+.bump-greeting { font: 600 19px/1.3 var(--sans); color: var(--text); }
+.bump-sub { margin: 6px 0 16px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+
+/* Apple Wallet Pass Visual Replica */
+.wallet-pass-preview {
+  padding: 16px 17px;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #161513 0%, #0c0c0b 65%, #191310 100%);
+  border: 1px solid rgba(234, 106, 56, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 14px 32px rgba(0, 0, 0, 0.42);
+  color: #f2efe9;
+}
+.wp-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wp-brand { display: flex; align-items: center; gap: 8px; font: 600 15px/1 var(--sans); }
+.wp-brand img { border-radius: 6px; }
+.wp-status { text-align: right; }
+.wallet-pass-preview small {
+  display: block;
+  font: 700 9.5px/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  color: #ea6a38;
+  text-transform: uppercase;
+}
+.wp-status span { font: 600 11.5px/1.3 var(--mono); color: #f2efe9; }
+.wp-primary { margin-top: 16px; padding-bottom: 13px; border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
+.wp-primary div { margin-top: 3px; font: 400 21px/1.2 var(--serif); color: #fff; }
+.wp-grid {
+  margin-top: 12px;
+  display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.16fr); gap: 12px;
+}
+.wp-grid span { display: block; margin-top: 2px; font: 500 11.2px/1.38 var(--mono); color: #e5e1d8; overflow-wrap: anywhere; }
+
+.bump-actions { margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+.bump-btn-wallet {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 12px 16px; border-radius: 11px;
+  background: #0c0c0b; color: #fff !important;
+  border: 1.5px solid rgba(246, 197, 43, 0.55);
+  font: 600 14.5px/1.2 var(--sans); text-decoration: none !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+:root[data-theme="dark"] .bump-btn-wallet { background: #181715; }
+.bump-btn-wallet:hover { transform: translateY(-1px); border-color: #f6c52b; }
+.bump-btn-vcf {
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px 14px; border-radius: 11px;
+  background: var(--bg-elev); color: var(--text) !important;
+  border: 1px solid var(--line);
+  font: 500 13.5px/1.2 var(--sans); text-decoration: none !important;
+}
+.bump-btn-vcf:hover { border-color: var(--line-strong); }
 
 /* 4-col Hairline Metrics Strip */
 .metrics {
