@@ -75,7 +75,7 @@ const ossHtml = catalog.ossTools
     const pts = tool.points
       .map(
         (p) =>
-          `        <li data-en="${escapeHtml(p.en)}" data-zh="${escapeHtml(p.zh)}">${escapeHtml(p.en)}</li>`
+          `        <li data-en="${escapeHtml(p.en)}" data-fr="${escapeHtml(p.fr || p.en)}" data-zh="${escapeHtml(p.zh)}">${escapeHtml(p.en)}</li>`
       )
       .join("\n");
     return `    <article class="oss-item">
@@ -83,7 +83,7 @@ const ossHtml = catalog.ossTools
         <h3><a href="${escapeHtml(tool.url)}" rel="noopener">${escapeHtml(tool.name)}</a></h3>
         <span class="oss-lang">${escapeHtml(tool.lang)}</span>
       </div>
-      <p data-en="${escapeHtml(tool.desc.en)}" data-zh="${escapeHtml(tool.desc.zh)}">${escapeHtml(tool.desc.en)}</p>
+      <p data-en="${escapeHtml(tool.desc.en)}" data-fr="${escapeHtml(tool.desc.fr || tool.desc.en)}" data-zh="${escapeHtml(tool.desc.zh)}">${escapeHtml(tool.desc.en)}</p>
       <ul class="oss-points">
 ${pts}
       </ul>
