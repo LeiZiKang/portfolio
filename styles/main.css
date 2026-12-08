@@ -235,7 +235,22 @@ html[lang="zh-CN"] h1.editorial em {
   box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.22);
   animation: activity-pulse 1.6s ease-in-out infinite;
 }
-.bump-armed-copy { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bump-armed-copy { white-space: nowrap; font-size: 11.5px; }
+.bump-hud-deck {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.bump-deck-pill {
+  appearance: none; border: 0; background: transparent;
+  color: rgba(242, 239, 233, 0.72);
+  padding: 3px 8px; border-radius: 999px; cursor: pointer;
+  font: 600 10.5px/1.2 var(--mono); white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.bump-deck-pill:hover { color: #fff; }
+.bump-deck-pill.is-active { background: #ea4b0f; color: #fff; }
 .bump-hud-btn {
   appearance: none; border: 1px solid rgba(242, 239, 233, 0.24);
   background: rgba(255, 255, 255, 0.08); color: #f2efe9;
@@ -260,7 +275,7 @@ html[lang="zh-CN"] h1.editorial em {
 .bump-modal-backdrop[hidden] { display: none !important; }
 .bump-sheet {
   position: relative;
-  width: 100%; max-width: 432px;
+  width: 100%; max-width: 436px;
   padding: 24px 22px 22px;
   border-radius: 20px;
   background: var(--bg);
@@ -280,36 +295,191 @@ html[lang="zh-CN"] h1.editorial em {
 }
 .bump-sheet-close:hover { color: var(--text); border-color: var(--line-strong); }
 .bump-greeting { font: 600 19px/1.3 var(--sans); color: var(--text); }
-.bump-sub { margin: 6px 0 16px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.bump-sub { margin: 6px 0 13px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 
-/* Apple Wallet Pass Visual Replica */
-.wallet-pass-preview {
-  padding: 16px 17px;
-  border-radius: 14px;
-  background: linear-gradient(155deg, #161513 0%, #0c0c0b 65%, #191310 100%);
-  border: 1px solid rgba(234, 106, 56, 0.38);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 14px 32px rgba(0, 0, 0, 0.42);
-  color: #f2efe9;
+.bump-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 12px;
 }
-.wp-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.wp-brand { display: flex; align-items: center; gap: 8px; font: 600 15px/1 var(--sans); }
-.wp-brand img { border-radius: 6px; }
+.bump-edition-bar {
+  display: inline-flex; gap: 3px; padding: 3px;
+  border-radius: 999px; background: var(--bg-elev); border: 1px solid var(--line);
+}
+.bump-ed-btn {
+  appearance: none; border: 0; background: transparent;
+  padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  font: 600 11px/1.2 var(--mono); color: var(--muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.bump-ed-btn.is-active { background: #ea4b0f; color: #fff; }
+.bump-qr-toggle {
+  appearance: none; border: 1px solid var(--line); background: var(--bg-elev);
+  color: var(--text-2); padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  font: 700 11px/1.2 var(--mono); letter-spacing: 0.05em;
+}
+.bump-qr-toggle[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* Interactive 3D Multi-Style Replica (02 Braun Field / 01 White Titanium / 05 Metal Code) */
+.wallet-tilt-stage { perspective: 920px; }
+.wallet-pass-preview {
+  --rx: 0deg; --ry: 0deg; --gx: 52%; --gy: 35%;
+  --card-bg: #e1dfd8;
+  --card-fg: #171717;
+  --card-lbl: #e8480a;
+  --card-border: rgba(0, 0, 0, 0.14);
+  position: relative; overflow: hidden;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 18px 40px rgba(0, 0, 0, 0.34);
+  color: var(--card-fg);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, color 0.22s ease;
+  touch-action: pan-y;
+  user-select: none;
+}
+.wallet-pass-preview[data-style="01"] {
+  --card-bg: #f2f1ed;
+  --card-fg: #1c1c1e;
+  --card-lbl: #73716c;
+  --card-border: rgba(0, 0, 0, 0.10);
+}
+.wallet-pass-preview[data-style="05"] {
+  --card-bg: #090c10;
+  --card-fg: #ebf5fc;
+  --card-lbl: #57dbd1;
+  --card-border: rgba(87, 219, 209, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 18px 42px rgba(0, 0, 0, 0.52);
+}
+.wp-sheen {
+  position: absolute; inset: -30%; pointer-events: none; z-index: 4;
+  background: radial-gradient(240px circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.36), transparent 68%);
+  mix-blend-mode: soft-light;
+}
+.wallet-pass-preview[data-style="05"] .wp-sheen {
+  background: radial-gradient(240px circle at var(--gx) var(--gy), rgba(87, 219, 209, 0.18), transparent 70%);
+  mix-blend-mode: screen;
+}
+.wp-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wp-brand { display: flex; align-items: center; gap: 9px; }
+.wp-seal {
+  width: 32px; height: 32px; border-radius: 0; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #ef4a0a; color: #fff;
+  font: 700 13.5px/1 var(--mono);
+}
+.wallet-pass-preview[data-style="01"] .wp-seal {
+  border-radius: 8px; background: #1e1e20; font: 700 18px/1 var(--serif);
+}
+.wallet-pass-preview[data-style="05"] .wp-seal {
+  border-radius: 7px; background: #112129; color: #57dbd1;
+  border: 1px solid rgba(87, 219, 209, 0.5); font: 700 13px/1 var(--mono);
+}
+.wp-brand-txt strong { display: block; font: 800 13.5px/1.15 var(--sans); letter-spacing: 0.08em; color: var(--card-fg); }
+.wallet-pass-preview[data-style="01"] .wp-brand-txt strong { font: 600 15px/1.15 var(--sans); letter-spacing: -0.01em; }
+.wp-brand-txt small { font: 600 8.5px/1.2 var(--mono) !important; letter-spacing: 0.08em !important; color: var(--card-lbl) !important; margin-top: 2px; }
 .wp-status { text-align: right; }
 .wallet-pass-preview small {
-  display: block;
-  font: 700 9.5px/1.2 var(--mono);
-  letter-spacing: 0.08em;
-  color: #ea6a38;
-  text-transform: uppercase;
+  display: block; font: 700 8.8px/1.2 var(--mono);
+  letter-spacing: 0.08em; color: var(--card-lbl); text-transform: uppercase;
 }
-.wp-status span { font: 600 11.5px/1.3 var(--mono); color: #f2efe9; }
-.wp-primary { margin-top: 16px; padding-bottom: 13px; border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
-.wp-primary div { margin-top: 3px; font: 400 21px/1.2 var(--serif); color: #fff; }
+.wp-status span { font: 500 12px/1.3 var(--sans); color: var(--card-fg); }
+
+.wp-plate { position: relative; z-index: 2; margin: 13px 0 12px; }
+.wp-plate[hidden] { display: none !important; }
+
+/* Face 02: Teenage Engineering Field */
+.wp-face-02 {
+  background: #dbd9d0; border: 1.5px solid #1f1f1f; color: #171717;
+}
+.wp-te-top {
+  display: flex; align-items: center; gap: 7px; padding: 5px 8px;
+  border-bottom: 1.5px solid #1f1f1f; font: 700 8.5px/1.2 var(--mono); color: #363636;
+}
+.wp-te-tag { background: #ef4a0a; color: #fff; padding: 2px 5px; border-radius: 2px; }
+.wp-te-body { display: grid; grid-template-columns: 1fr 86px; }
+.wp-te-left { border-right: 1.5px solid #1f1f1f; }
+.wp-te-title { padding: 9px 9px 4px; font: 800 16.5px/1.12 var(--sans); letter-spacing: -0.02em; }
+.wp-te-sub { padding: 0 9px 9px; font: 500 9px/1.3 var(--mono); color: #474747; }
+.wp-te-cells {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1.5px solid #1f1f1f;
+}
+.wp-te-cells > div { padding: 5px 6px; }
+.wp-te-cells > div + div { border-left: 1.5px solid #1f1f1f; }
+.wp-te-cells small { font-size: 7px !important; color: #606060 !important; }
+.wp-te-cells b { display: block; margin-top: 1px; font: 700 10px/1.2 var(--mono); color: #171717; }
+.wp-te-cells b.is-hi { color: #e8480a; }
+.wp-te-grille {
+  position: relative;
+  background-image: radial-gradient(#232323 2.1px, transparent 2.3px);
+  background-size: 9.5px 9.5px;
+  background-position: center 12px;
+}
+.wp-te-grille i {
+  position: absolute; right: 7px; bottom: 7px;
+  width: 8px; height: 8px; border-radius: 50%; background: #ef4a0a;
+}
+
+/* Face 01: Apple Card White Titanium */
+.wp-face-01 {
+  padding: 13px 14px; border-radius: 12px;
+  background:
+    radial-gradient(120px circle at 88% 22%, rgba(250, 158, 108, 0.34), transparent 72%),
+    radial-gradient(120px circle at 92% 85%, rgba(142, 188, 250, 0.30), transparent 72%),
+    linear-gradient(135deg, #f7f6f3 0%, #eae9e4 52%, #f4f3ef 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+.wp-ti-body { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wp-ti-eye { font: 600 8.5px/1.2 var(--sans); letter-spacing: 0.12em; color: #706f6a; }
+.wp-ti-title { margin: 7px 0 10px; font: 600 19px/1.15 var(--sans); letter-spacing: -0.02em; color: #1c1c1e; text-shadow: 0 1px 0 rgba(255,255,255,0.85); }
+.wp-ti-sub { font: 500 9.5px/1.2 var(--mono); color: #575652; }
+.wp-ti-chip {
+  width: 46px; height: 36px; border-radius: 6px; flex: none;
+  background: linear-gradient(135deg, #dad8d2, #c4c2bc);
+  border: 1px solid rgba(90, 88, 84, 0.45);
+  box-shadow: inset 0 0 0 8px rgba(255,255,255,0.16);
+}
+
+/* Face 05: Metal Shader & Swift 6 Code */
+.wp-face-05 {
+  padding: 10px 12px; border-radius: 11px;
+  background:
+    repeating-radial-gradient(circle at 96% 50%, rgba(87, 219, 209, 0.14) 0 1px, transparent 1px 9px),
+    linear-gradient(135deg, #0c1219 0%, #070b10 100%);
+  border: 1px solid rgba(87, 219, 209, 0.34);
+}
+.wp-mt-bar { display: flex; align-items: center; gap: 5px; margin-bottom: 7px; }
+.wp-mt-bar i { width: 6px; height: 6px; border-radius: 50%; background: #f26159; display: inline-block; }
+.wp-mt-bar i:nth-child(2) { background: #f5bd47; }
+.wp-mt-bar i:nth-child(3) { background: #4cd67a; }
+.wp-mt-bar span { margin-left: 4px; font: 500 8.5px/1 var(--mono); color: #849fb5; }
+.wp-mt-code {
+  margin: 0; font: 500 10.2px/1.45 var(--mono); color: #ebf5fc; white-space: pre-wrap;
+}
+.wp-mt-code b { color: #fa7aa8; font-weight: 600; }
+.wp-mt-code em { color: #57dbd1; font-style: normal; }
+.wp-mt-code u { color: #fac76b; text-decoration: none; }
+.wp-mt-code span { color: #7593ab; }
+
+.wp-qr-drawer {
+  position: relative; z-index: 2;
+  margin: 12px 0; padding: 14px; border-radius: 12px;
+  background: #fff; color: #141414; text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+.wp-qr-drawer[hidden] { display: none !important; }
+.wp-qr-drawer svg { display: block; margin: 0 auto 6px; }
+.wp-qr-drawer small { color: #333 !important; text-transform: none !important; letter-spacing: 0.02em !important; }
+
 .wp-grid {
-  margin-top: 12px;
-  display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.16fr); gap: 12px;
+  position: relative; z-index: 2;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
 }
-.wp-grid span { display: block; margin-top: 2px; font: 500 11.2px/1.38 var(--mono); color: #e5e1d8; overflow-wrap: anywhere; }
+.wp-grid .wp-right { text-align: right; flex: none; }
+.wp-grid span { display: block; margin-top: 2px; font: 500 11.8px/1.35 var(--sans); color: var(--card-fg); }
 
 .bump-actions { margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
 .bump-btn-wallet {

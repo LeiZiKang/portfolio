@@ -20,7 +20,7 @@
 <link rel="canonical" href="https://leizikang.github.io/portfolio/">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/main.css?v=3">
 </head>
 <body>
 
@@ -1144,7 +1144,12 @@
 <!-- Head-to-Head Sender Armed HUD (shown only on sender phone when armed via topbar card button or ?arm=1) -->
 <div class="bump-armed-hud" id="bump-armed-hud" hidden>
   <span class="bump-radar-dot" aria-hidden="true"></span>
-  <span class="bump-armed-copy" data-en="Head-to-Head armed · Hold iPhone top to another iPhone" data-fr="Mode tête-à-tête prêt · Approchez le haut de deux iPhone" data-zh="头碰头已上膛 · 将两台 iPhone 顶部贴近即可投递名片">Head-to-Head armed · Hold iPhone top to another iPhone</span>
+  <span class="bump-armed-copy" data-en="Bump ready" data-fr="Prêt" data-zh="头碰头就绪">Bump ready</span>
+  <div class="bump-hud-deck" role="group" aria-label="Select card style to send" data-aria-label-en="Select card style to send" data-aria-label-fr="Choisir le style de carte" data-aria-label-zh="选择投递的名片风格">
+    <button type="button" class="bump-deck-pill is-active" data-card-pick="02">02 Field</button>
+    <button type="button" class="bump-deck-pill" data-card-pick="01">01 Ti</button>
+    <button type="button" class="bump-deck-pill" data-card-pick="05">05 Metal</button>
+  </div>
   <button type="button" class="bump-hud-btn" id="bump-preview-btn" data-en="Card" data-fr="Carte" data-zh="预览">Card</button>
   <button type="button" class="bump-hud-close" id="bump-disarm-btn" aria-label="Disarm" data-aria-label-en="Disarm" data-aria-label-fr="Désactiver" data-aria-label-zh="退出上膛">×</button>
 </div>
@@ -1154,38 +1159,95 @@
   <div class="bump-sheet">
     <button type="button" class="bump-sheet-close" id="bump-sheet-close" aria-label="Close" data-aria-label-en="Close" data-aria-label-fr="Fermer" data-aria-label-zh="关闭">×</button>
     <div class="bump-greeting" id="bump-modal-title" data-en="👋 Nice meeting you!" data-fr="👋 Ravi de vous rencontrer !" data-zh="👋 很高兴认识你！">👋 Nice meeting you!</div>
-    <p class="bump-sub" data-en="Save Levi&#39;s live developer card straight to Apple Wallet or Contacts." data-fr="Ajoutez la carte développeur de Levi dans Apple Wallet ou vos Contacts." data-zh="一键将 Levi 的开发者名片存入 Apple 钱包或手机通讯录。">Save Levi&#39;s live developer card straight to Apple Wallet or Contacts.</p>
+    <p class="bump-sub" data-en="Pick an edition below and add Levi&#39;s card straight to Apple Wallet." data-fr="Choisissez une édition et ajoutez la carte de Levi dans Apple Wallet." data-zh="任选一款设计装入 Apple 钱包（或点右侧 QR 供安卓扫码）。">Pick an edition below and add Levi&#39;s card straight to Apple Wallet.</p>
 
-    <!-- Visual Miniature of the Signed Warm-Obsidian Apple Wallet Pass -->
-    <div class="wallet-pass-preview">
-      <div class="wp-top">
-        <div class="wp-brand">
-          <img src="apple-touch-icon.png?v=2" alt="" width="26" height="26">
-          <strong>Levi Lei</strong>
-        </div>
-        <div class="wp-status">
-          <small data-en="OPEN TO ROLES" data-fr="DISPONIBILITÉ" data-zh="工作机会">OPEN TO ROLES</small>
-          <span data-en="Remote &amp; On-site" data-fr="Remote &amp; Sur site" data-zh="远程 / 线下到岗">Remote &amp; On-site</span>
-        </div>
+    <div class="bump-toolbar">
+      <div class="bump-edition-bar" role="tablist" aria-label="Card style" data-aria-label-en="Card style" data-aria-label-fr="Style de carte" data-aria-label-zh="名片风格选择">
+        <button type="button" class="bump-ed-btn is-active" data-card-pick="02">02 · Field</button>
+        <button type="button" class="bump-ed-btn" data-card-pick="01">01 · White Ti</button>
+        <button type="button" class="bump-ed-btn" data-card-pick="05">05 · Metal</button>
       </div>
-      <div class="wp-primary">
-        <small data-en="ENGINEER · UTC+8" data-fr="INGÉNIEUR · UTC+8" data-zh="软件工程师 · UTC+8">ENGINEER · UTC+8</small>
-        <div data-en="iOS, macOS &amp; TypeScript" data-fr="iOS, macOS &amp; TypeScript" data-zh="iOS / macOS 与 TypeScript 全栈">iOS, macOS &amp; TypeScript</div>
-      </div>
-      <div class="wp-grid">
-        <div>
-          <small data-en="INDIE APPS" data-fr="APPS PUBLIÉES" data-zh="独立原生作品">INDIE APPS</small>
-          <span data-en="8 Shipped (App Store + Mac)" data-fr="8 apps Apple natives" data-zh="已发布 8 款全平台应用">8 Shipped (App Store + Mac)</span>
+      <button type="button" class="bump-qr-toggle" id="bump-qr-toggle" aria-pressed="false" title="Show scannable QR code">QR</button>
+    </div>
+
+    <!-- Interactive 3D Tilt Replica matching 02 (Braun Field), 01 (Apple Card White Ti) & 05 (Metal Code) -->
+    <div class="wallet-tilt-stage" id="wallet-tilt-stage">
+      <div class="wallet-pass-preview" id="wallet-pass-card" data-style="02">
+        <div class="wp-sheen" aria-hidden="true"></div>
+        <div class="wp-top">
+          <div class="wp-brand">
+            <span class="wp-seal" id="wp-seal" aria-hidden="true">LL.</span>
+            <div class="wp-brand-txt">
+              <strong id="wp-brand-name">LEVI LEI</strong>
+              <small id="wp-brand-sub">ENG // 2026</small>
+            </div>
+          </div>
+          <div class="wp-status">
+            <small id="wp-status-lbl">STATUS // 01</small>
+            <span>Remote · On-site</span>
+          </div>
         </div>
-        <div>
-          <small data-en="EMAIL" data-fr="E-MAIL" data-zh="联系邮箱">EMAIL</small>
-          <span>levileiwork@outlook.com</span>
+
+        <!-- Style 02 Face: Teenage Engineering / Braun Field -->
+        <div class="wp-plate wp-face-02" data-face="02">
+          <div class="wp-te-top"><span class="wp-te-tag">FIELD // REV.08</span><span>SYS: SWIFT 6 / METAL / TS</span></div>
+          <div class="wp-te-body">
+            <div class="wp-te-left">
+              <div class="wp-te-title">IOS, MACOS &amp;<br>FULL-STACK TS.</div>
+              <div class="wp-te-sub">Quiet, reliable native &amp; web systems.</div>
+              <div class="wp-te-cells">
+                <div><small>01 / SHIPPED</small><b class="is-hi">08 APPS</b></div>
+                <div><small>02 / COMM.</small><b>3+ YEARS</b></div>
+                <div><small>03 / ARCH</small><b>ARM64+WEB</b></div>
+              </div>
+            </div>
+            <div class="wp-te-grille" aria-hidden="true"><i></i></div>
+          </div>
+        </div>
+
+        <!-- Style 01 Face: Apple Card White Titanium -->
+        <div class="wp-plate wp-face-01" data-face="01" hidden>
+          <div class="wp-ti-body">
+            <div>
+              <div class="wp-ti-eye">IOS · MACOS · WATCHOS · TYPESCRIPT</div>
+              <div class="wp-ti-title">Quiet, reliable<br>Apple &amp; web apps.</div>
+              <div class="wp-ti-sub">8 Shipped Apps · 3+ Yrs · UTC+8</div>
+            </div>
+            <div class="wp-ti-chip" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Style 05 Face: Metal Shader & Swift 6 Code -->
+        <div class="wp-plate wp-face-05" data-face="05" hidden>
+          <div class="wp-mt-bar"><i></i><i></i><i></i><span>LeviCard.metal — arm64</span></div>
+          <pre class="wp-mt-code"><b>struct</b> <em>LeviLei</em>: <em>AppleEngineer</em> {
+  <b>let</b> stack = [<u>"Swift 6"</u>, <u>"Metal"</u>, <u>"TS"</u>]
+  <b>let</b> shippedApps = 8 <span>// macOS · iOS</span>
+  <b>let</b> timezone = <u>"UTC+8 · Global"</u>
+}</pre>
+        </div>
+
+        <!-- Optional On-Demand Scannable QR Overlay (for Android face-to-face scan) -->
+        <div class="wp-qr-drawer" id="wp-qr-drawer" hidden>
+          <svg id="wp-qr-svg" viewBox="0 0 31 31" width="136" height="136" shape-rendering="crispEdges" aria-label="QR code to leizikang.github.io/portfolio"></svg>
+          <small>leizikang.github.io/portfolio</small>
+        </div>
+
+        <div class="wp-grid">
+          <div>
+            <small id="wp-sec1-lbl">DIRECT MAIL</small>
+            <span>levileiwork@outlook.com</span>
+          </div>
+          <div class="wp-right">
+            <small id="wp-sec2-lbl">GITHUB</small>
+            <span>@LeiZiKang</span>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="bump-actions">
-      <a class="bump-btn-wallet" id="bump-add-wallet" href="https://levi-card.pages.dev/levi.pkpass">
+      <a class="bump-btn-wallet" id="bump-add-wallet" href="https://levi-card.pages.dev/levi-02.pkpass">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.8"/><path d="M2 9.5h20"/><path d="M6 14.5h4.5"/></svg>
         <span data-en="Add to Apple Wallet" data-fr="Ajouter à Apple Wallet" data-zh="添加到 Apple 钱包">Add to Apple Wallet</span>
       </a>
@@ -1196,8 +1258,8 @@
   </div>
 </div>
 
-<script src="scripts/apps-data.js"></script>
-<script src="scripts/app.js"></script>
-<script src="scripts/seasonal.js" defer></script>
+<script src="scripts/apps-data.js?v=3"></script>
+<script src="scripts/app.js?v=3"></script>
+<script src="scripts/seasonal.js?v=3" defer></script>
 </body>
 </html>

@@ -468,21 +468,154 @@
       if (sec) navIo.observe(sec);
     });
   }
-  // ---------- 7. Head-to-Head Proximity AirDrop & Apple Wallet Business Card ----------
-  var PKPASS_URL = "https://levi-card.pages.dev/levi.pkpass";
+  // ---------- 7. Head-to-Head Proximity AirDrop & 3-Style Apple Wallet Deck (02 / 01 / 05) ----------
+  var CARD_DECK = {
+    "02": {
+      url: "https://levi-card.pages.dev/levi-02.pkpass",
+      seal: "LL.",
+      name: "LEVI LEI",
+      sub: "ENG // 2026",
+      statusLbl: "STATUS // 01",
+      sec1Lbl: "DIRECT MAIL",
+      sec2Lbl: "GITHUB"
+    },
+    "01": {
+      url: "https://levi-card.pages.dev/levi-01.pkpass",
+      seal: "L.",
+      name: "Levi Lei",
+      sub: "APPLE TITANIUM",
+      statusLbl: "OPEN TO ROLES",
+      sec1Lbl: "DIRECT CONTACT",
+      sec2Lbl: "GITHUB"
+    },
+    "05": {
+      url: "https://levi-card.pages.dev/levi-05.pkpass",
+      seal: ">_",
+      name: "LEVI LEI",
+      sub: "~/apple-web",
+      statusLbl: "OPEN TO ROLES",
+      sec1Lbl: "STDIN / EMAIL",
+      sec2Lbl: "GIT REMOTE"
+    }
+  };
+  var QR_SVG_PATH = "M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM26 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM29 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM28 16h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM1 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM27 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM1 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM1 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1z";
+
+  var selectedCardId = "02";
   var bumpArmBtn = document.getElementById("bump-arm-btn");
   var bumpHud = document.getElementById("bump-armed-hud");
   var bumpPreviewBtn = document.getElementById("bump-preview-btn");
   var bumpDisarmBtn = document.getElementById("bump-disarm-btn");
   var bumpModal = document.getElementById("bump-modal");
   var bumpCloseBtn = document.getElementById("bump-sheet-close");
+  var bumpAddWalletLink = document.getElementById("bump-add-wallet");
+  var passCardEl = document.getElementById("wallet-pass-card");
+  var qrToggleBtn = document.getElementById("bump-qr-toggle");
+  var qrDrawerEl = document.getElementById("wp-qr-drawer");
+  var qrSvgEl = document.getElementById("wp-qr-svg");
+
+  if (qrSvgEl) {
+    qrSvgEl.innerHTML = '<rect width="31" height="31" fill="#fff"/><path fill="#111" d="' + QR_SVG_PATH + '"/>';
+  }
+
+  function applyCardStyle(id) {
+    var code = CARD_DECK[id] ? id : "02";
+    selectedCardId = code;
+    var meta = CARD_DECK[code];
+    document.querySelectorAll("[data-card-pick]").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-card-pick") === code);
+    });
+    if (passCardEl) {
+      passCardEl.setAttribute("data-style", code);
+      passCardEl.querySelectorAll("[data-face]").forEach(function (face) {
+        face.hidden = !(qrDrawerEl && qrDrawerEl.hidden) || face.getAttribute("data-face") !== code;
+      });
+    }
+    var setTxt = function (elId, val) {
+      var el = document.getElementById(elId);
+      if (el) el.textContent = val;
+    };
+    setTxt("wp-seal", meta.seal);
+    setTxt("wp-brand-name", meta.name);
+    setTxt("wp-brand-sub", meta.sub);
+    setTxt("wp-status-lbl", meta.statusLbl);
+    setTxt("wp-sec1-lbl", meta.sec1Lbl);
+    setTxt("wp-sec2-lbl", meta.sec2Lbl);
+    if (bumpAddWalletLink) bumpAddWalletLink.href = meta.url;
+    if (bumpArmBtn && bumpArmBtn.classList.contains("is-armed")) {
+      setBumpUrlParam(true);
+    }
+  }
+
+  document.querySelectorAll("[data-card-pick]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (qrDrawerEl && !qrDrawerEl.hidden && qrToggleBtn) {
+        qrDrawerEl.hidden = true;
+        qrToggleBtn.setAttribute("aria-pressed", "false");
+      }
+      applyCardStyle(btn.getAttribute("data-card-pick"));
+    });
+  });
+
+  if (qrToggleBtn && qrDrawerEl) {
+    qrToggleBtn.addEventListener("click", function () {
+      var showQr = qrDrawerEl.hidden;
+      qrDrawerEl.hidden = !showQr;
+      qrToggleBtn.setAttribute("aria-pressed", showQr ? "true" : "false");
+      if (passCardEl) {
+        passCardEl.querySelectorAll("[data-face]").forEach(function (face) {
+          face.hidden = showQr || face.getAttribute("data-face") !== selectedCardId;
+        });
+      }
+    });
+  }
+
+  // Also open the 3-card deck modal when clicking Wallet Card links on the page
+  document.querySelectorAll('a[href$="levi.pkpass"]').forEach(function (link) {
+    if (link.id === "bump-add-wallet") return;
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      openBumpModal(false);
+    });
+  });
+
+  if (passCardEl) {
+    var updateCardTilt = function (clientX, clientY) {
+      var r = passCardEl.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var nx = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+      var ny = Math.max(0, Math.min(1, (clientY - r.top) / r.height));
+      var ry = ((nx - 0.5) * 16).toFixed(2) + "deg";
+      var rx = ((0.5 - ny) * 13).toFixed(2) + "deg";
+      passCardEl.style.setProperty("--rx", rx);
+      passCardEl.style.setProperty("--ry", ry);
+      passCardEl.style.setProperty("--gx", (nx * 100).toFixed(1) + "%");
+      passCardEl.style.setProperty("--gy", (ny * 100).toFixed(1) + "%");
+    };
+    var resetCardTilt = function () {
+      passCardEl.style.setProperty("--rx", "0deg");
+      passCardEl.style.setProperty("--ry", "0deg");
+      passCardEl.style.setProperty("--gx", "52%");
+      passCardEl.style.setProperty("--gy", "35%");
+    };
+    passCardEl.addEventListener("pointermove", function (e) { updateCardTilt(e.clientX, e.clientY); });
+    passCardEl.addEventListener("pointerleave", resetCardTilt);
+    passCardEl.addEventListener("touchmove", function (e) {
+      if (e.touches && e.touches[0]) updateCardTilt(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    passCardEl.addEventListener("touchend", resetCardTilt);
+  }
 
   function setBumpUrlParam(on) {
     try {
       var u = new URL(location.href);
       u.searchParams.delete("arm");
-      if (on) u.searchParams.set("bump", "1");
-      else u.searchParams.delete("bump");
+      if (on) {
+        u.searchParams.set("bump", "1");
+        u.searchParams.set("card", selectedCardId);
+      } else {
+        u.searchParams.delete("bump");
+        u.searchParams.delete("card");
+      }
       history.replaceState(null, "", u);
     } catch (_) {}
   }
@@ -505,12 +638,13 @@
     bumpModal.hidden = false;
     var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
     if (autoTriggerWallet && isIOS) {
+      var popKey = "portfolio-bump-popped-" + selectedCardId;
       var alreadyPopped = false;
-      try { alreadyPopped = sessionStorage.getItem("portfolio-bump-popped") === "1"; } catch (_) {}
+      try { alreadyPopped = sessionStorage.getItem(popKey) === "1"; } catch (_) {}
       if (!alreadyPopped) {
-        try { sessionStorage.setItem("portfolio-bump-popped", "1"); } catch (_) {}
+        try { sessionStorage.setItem(popKey, "1"); } catch (_) {}
         setTimeout(function () {
-          window.location.href = PKPASS_URL;
+          window.location.href = CARD_DECK[selectedCardId].url;
         }, 380);
       }
     }
@@ -522,6 +656,7 @@
 
   (function initBumpFlow() {
     var sp = new URLSearchParams(location.search);
+    applyCardStyle(sp.get("card") || "02");
     var wantArm = sp.get("arm") === "1";
     var isBumpLink = sp.get("bump") === "1";
     var isSenderArmed = false;
