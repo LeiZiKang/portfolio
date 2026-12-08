@@ -1,4 +1,6 @@
 .DS_Store
 .agent-memory/
+.agents/
+.claude/
 *.log
 tmp/

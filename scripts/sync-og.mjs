@@ -45,7 +45,7 @@ const fs = await import("node:fs/promises");
 const task = await taskSpace("sync portfolio og from banner");
 try {
   const page = task.page("p1");
-  await page.goto("http://127.0.0.1:${port}/?lang=en&banner=${activeBanner}", { timeout: 15_000 });
+  await page.goto("http://127.0.0.1:${port}/?lang=en&season=off&banner=${activeBanner}", { timeout: 15_000 });
   await page.waitForSelector('#top-banner-slot[data-loaded="${activeBanner}"]', { state: "attached", timeout: 10_000 });
   await page.evaluate(() => {
     document.documentElement.setAttribute("data-theme", "dark");

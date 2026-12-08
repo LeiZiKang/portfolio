@@ -225,6 +225,7 @@
     );
     renderTheme(document.documentElement.getAttribute("data-theme"));
     renderAppList();
+    if (typeof refreshHeatmapLang === "function") refreshHeatmapLang();
   }
 
   applyLang(initLang);
@@ -322,8 +323,122 @@
     wireTopBanner();
   }
 
+  // ---------- 4c. Interactive 26-Week Daily Activity Heatmap ----------
+  var hmShell = document.getElementById("activity-heatmap");
+  var hmTooltip = document.getElementById("hm-tooltip");
+  var hmTtDate = document.getElementById("hm-tt-date");
+  var hmTtTag = document.getElementById("hm-tt-tag");
+  var hmTtSum = document.getElementById("hm-tt-sum");
+  var hmInsDate = document.getElementById("hm-ins-date");
+  var hmInsTag = hmShell ? hmShell.querySelector(".hm-ins-tag") : null;
+  var hmInsSum = hmShell ? hmShell.querySelector(".hm-ins-sum") : null;
+  var hmInsLink = document.getElementById("hm-inspector-link");
+  var hoveredCell = null;
+  var pinnedCell = hmShell ? hmShell.querySelector("button.hm-cell.is-selected") : null;
+
+  function cellText(cell, prefix) {
+    return cell.getAttribute("data-" + prefix + "-" + state.lang) || cell.getAttribute("data-" + prefix + "-en") || "";
+  }
+
+  function showHeatmapTooltip(cell) {
+    if (!hmShell || !hmTooltip || !cell) return;
+    hoveredCell = cell;
+    var tier = cell.getAttribute("data-tier");
+    hmTtDate.textContent = cellText(cell, "date");
+    hmTtTag.textContent = (tier === "stealth" ? "🔒 " : "") + cellText(cell, "tag");
+    hmTtSum.textContent = cellText(cell, "sum");
+    hmTooltip.hidden = false;
+
+    var shellRect = hmShell.getBoundingClientRect();
+    var cellRect = cell.getBoundingClientRect();
+    var ttWidth = hmTooltip.offsetWidth || 280;
+    var rawLeft = cellRect.left - shellRect.left + cellRect.width / 2;
+    var minLeft = ttWidth / 2 + 10;
+    var maxLeft = Math.max(minLeft, shellRect.width - ttWidth / 2 - 10);
+    var clampedLeft = Math.min(maxLeft, Math.max(minLeft, rawLeft));
+    var topPos = cellRect.top - shellRect.top - 10;
+
+    hmTooltip.style.left = clampedLeft.toFixed(1) + "px";
+    hmTooltip.style.top = topPos.toFixed(1) + "px";
+  }
+
+  function hideHeatmapTooltip() {
+    hoveredCell = null;
+    if (hmTooltip) hmTooltip.hidden = true;
+  }
+
+  function pinHeatmapCell(cell) {
+    if (!hmShell || !cell) return;
+    if (pinnedCell) pinnedCell.classList.remove("is-selected");
+    pinnedCell = cell;
+    pinnedCell.classList.add("is-selected");
+
+    var tier = cell.getAttribute("data-tier");
+    var dEn = cell.getAttribute("data-date-en") || "";
+    var dFr = cell.getAttribute("data-date-fr") || dEn;
+    var dZh = cell.getAttribute("data-date-zh") || dEn;
+    if (hmInsDate) {
+      hmInsDate.setAttribute("datetime", cell.getAttribute("data-date") || "");
+      hmInsDate.setAttribute("data-en", dEn);
+      hmInsDate.setAttribute("data-fr", dFr);
+      hmInsDate.setAttribute("data-zh", dZh);
+      hmInsDate.textContent = cellText(cell, "date");
+    }
+    if (hmInsTag) {
+      var prefix = tier === "stealth" ? "🔒 " : "";
+      hmInsTag.setAttribute("data-en", prefix + (cell.getAttribute("data-tag-en") || ""));
+      hmInsTag.setAttribute("data-fr", prefix + (cell.getAttribute("data-tag-fr") || ""));
+      hmInsTag.setAttribute("data-zh", prefix + (cell.getAttribute("data-tag-zh") || ""));
+      hmInsTag.textContent = prefix + cellText(cell, "tag");
+    }
+    if (hmInsSum) {
+      hmInsSum.setAttribute("data-en", cell.getAttribute("data-sum-en") || "");
+      hmInsSum.setAttribute("data-fr", cell.getAttribute("data-sum-fr") || "");
+      hmInsSum.setAttribute("data-zh", cell.getAttribute("data-sum-zh") || "");
+      hmInsSum.textContent = cellText(cell, "sum");
+    }
+    if (hmInsLink) {
+      var href = cell.getAttribute("data-href");
+      if (href) {
+        hmInsLink.hidden = false;
+        hmInsLink.setAttribute("href", href);
+        if (href.indexOf("http") === 0) {
+          hmInsLink.setAttribute("target", "_blank");
+          hmInsLink.setAttribute("rel", "noopener");
+        } else {
+          hmInsLink.removeAttribute("target");
+          hmInsLink.removeAttribute("rel");
+        }
+        hmInsLink.setAttribute("data-en", cell.getAttribute("data-link-en") || "");
+        hmInsLink.setAttribute("data-fr", cell.getAttribute("data-link-fr") || "");
+        hmInsLink.setAttribute("data-zh", cell.getAttribute("data-link-zh") || "");
+        hmInsLink.textContent = cellText(cell, "link");
+      } else {
+        hmInsLink.hidden = true;
+      }
+    }
+  }
+
+  function refreshHeatmapLang() {
+    if (hoveredCell && hmTooltip && !hmTooltip.hidden) showHeatmapTooltip(hoveredCell);
+    if (pinnedCell) pinHeatmapCell(pinnedCell);
+  }
+
+  if (hmShell) {
+    hmShell.querySelectorAll("button.hm-cell").forEach(function (btn) {
+      btn.addEventListener("mouseenter", function () { showHeatmapTooltip(btn); });
+      btn.addEventListener("focus", function () { showHeatmapTooltip(btn); });
+      btn.addEventListener("mouseleave", hideHeatmapTooltip);
+      btn.addEventListener("blur", hideHeatmapTooltip);
+      btn.addEventListener("click", function () {
+        pinHeatmapCell(btn);
+        showHeatmapTooltip(btn);
+      });
+    });
+  }
+
   // ---------- 5. Subtle Scroll Reveal ----------
-  var revealItems = document.querySelectorAll("section:not(.hero) .sec-head, .case, .post, .oss-item, .skill-row");
+  var revealItems = document.querySelectorAll("section:not(.hero) .sec-head, .heatmap-shell, .case, .post, .oss-item, .skill-row");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.documentElement.classList.add("js");
     revealItems.forEach(function (el) { el.classList.add("reveal"); });

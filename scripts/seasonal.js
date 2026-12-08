@@ -1,18 +1,33 @@
 /**
- * Seasonal / Holiday Feature Engine (Auto Date-Triggered)
+ * Seasonal / Holiday Feature Engine — Cohesive Editorial WebGL Shader Edition
  *
  * Active windows (automatic by local date):
- *   - christmas : Dec 1 – Dec 28  (gentle snowfall + SVG Santa hats)
+ *   - christmas : Dec 1 – Dec 28  (Midnight winter storm — 100% procedural WebGL GLSL shaders
+ *                                  art-directed to match the warm-obsidian & vintage-neon editorial palette:
+ *                                  • Physical inverse-square HDR neon sign + ACES tonemapping + cold tube sputter
+ *                                  • Ridged-multifractal Snell-refractive rime ice, icicles & wind-packed snow crust
+ *                                  • Procedural WebGL velvet & curled-shearling Santa hat draped on billboard corner
+ *                                    with live flickering neon bounce light, cloth folds & Worley wool tufts
+ *                                  • Procedural WebGL 360px botanical fir tree with 1px pine-needle bristles,
+ *                                    wind sway, bough snow cushions & embedded ACES HDR warm tungsten bulbs
+ *                                  • True 3D perspective (X,Y,Z) snowfall driven by divergence-free 3D curl noise
+ *                                  • Per-pixel normal-mapped Oren-Nayar powder snowdrift burying the tree gradually
+ *                                  • Fixed top-right circular Plants-vs-Zombies style snow shovel medallion)
  *   - newyear   : Dec 29 – Jan 5  (champagne gold sparkles & gentle fireworks + New Year badge)
  *
- * Preview any holiday anytime via URL: ?season=christmas | ?season=newyear | ?season=off
+ * URL params:
+ *   ?season=christmas | ?season=newyear | ?season=off
+ *   ?fastsnow=1  (optional 8x time-lapse accumulation preview)
  */
 (function () {
-  var req = new URLSearchParams(location.search).get("season");
+  var params = new URLSearchParams(location.search);
+  var req = params.get("season");
   if (req === "off") return;
+  var fastSnow = params.get("fastsnow") === "1";
+  var deepIcePreview = params.get("deepice") === "1";
 
   var now = new Date();
-  var month = now.getMonth() + 1; // 1..12
+  var month = now.getMonth() + 1;
   var day = now.getDate();
 
   function detectSeason() {
@@ -30,49 +45,1114 @@
   var saved = null;
   try { saved = localStorage.getItem(storageKey); } catch (_) {}
   var enabled = saved === "off" ? false : saved === "on" ? true : !prefersReduced;
-
+  document.documentElement.setAttribute("data-season", enabled ? season : "off");
   var displayYear = month === 12 ? now.getFullYear() + 1 : now.getFullYear();
 
-  // 1. Scoped styles
+  // ---------------- 1. Scoped Styles ----------------
   var style = document.createElement("style");
   style.textContent = [
-    "#seasonal-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45;transition:opacity .35s ease;}",
-    "#seasonal-canvas.off{opacity:0;}",
-    ".brand{position:relative;}",
-    ".santa-hat-brand{position:absolute;left:-10px;top:-11px;width:22px;height:20px;pointer-events:none;transform:rotate(-20deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.28));}",
-    ".santa-hat-card{position:absolute;left:-8px;top:-14px;width:46px;height:42px;pointer-events:none;z-index:4;transform:rotate(-16deg);filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));}",
+    "#seasonal-snowdrift-gl,#seasonal-particles-2d{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .35s ease;}",
+    "#seasonal-snowdrift-gl{z-index:44;}",
+    "#seasonal-particles-2d{z-index:46;}",
+    "#seasonal-snowdrift-gl.off,#seasonal-particles-2d.off{opacity:0;}",
     ".ny-badge-brand{display:inline-flex;align-items:center;margin-left:8px;padding:2px 6px;border-radius:999px;font:700 10px/1 var(--mono);letter-spacing:.06em;color:#D6A84A;background:rgba(214,168,74,.14);border:1px solid rgba(214,168,74,.45);vertical-align:middle;}",
     "#season-toggle{font-size:14px;line-height:1;opacity:.88;}",
     "#season-toggle.off{opacity:.38;}",
-    "@media(max-width:640px){.santa-hat-card{width:34px;height:31px;left:-4px;top:-10px;}}"
+
+    /* Fixed Top-Right Circular PvZ-Style Snow Shovel Medallion */
+    "#xmas-shovel-dock{position:fixed;top:74px;right:26px;z-index:54;width:68px;height:68px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;appearance:none;-webkit-appearance:none;border:2.2px solid rgba(246,197,43,.68);background:radial-gradient(circle at 34% 26%,rgba(50,43,35,.96) 0%,rgba(22,20,18,.97) 64%,rgba(11,10,9,.98) 100%);box-shadow:inset 0 0 0 3px rgba(12,12,11,.86),inset 0 1px 10px rgba(246,197,43,.25),0 12px 30px rgba(0,0,0,.74),0 0 0 1px rgba(0,0,0,.85);color:#F2EFE9;transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,box-shadow .18s ease,opacity .25s ease;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}",
+    "#xmas-shovel-dock::before{content:'';position:absolute;inset:4px;border-radius:50%;border:1px dashed rgba(246,197,43,.3);pointer-events:none;transition:border-color .18s ease,transform .4s ease;}",
+    "#xmas-shovel-dock:hover{transform:translateY(-2px) scale(1.06);border-color:#F6C52B;box-shadow:inset 0 0 0 3px rgba(12,12,11,.86),inset 0 1px 12px rgba(246,197,43,.38),0 16px 36px rgba(0,0,0,.82),0 0 20px rgba(234,106,56,.28);}",
+    "#xmas-shovel-dock:hover .shovel-icon-live{transform:rotate(6deg) scale(1.05);}",
+    "#xmas-shovel-dock .shovel-icon-live{width:44px;height:44px;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.68));transition:transform .18s cubic-bezier(.22,1,.36,1),opacity .15s ease;}",
+    "#xmas-shovel-dock .shovel-icon-ghost{position:absolute;width:42px;height:42px;opacity:0;pointer-events:none;transition:opacity .15s ease;}",
+    /* Picked-up PvZ empty socket state: shovel leaves the circular slot and attaches to cursor! */
+    "#xmas-shovel-dock.active{border-color:#EA6A38;background:radial-gradient(circle at 50% 50%,rgba(14,13,12,.96) 0%,rgba(24,20,17,.96) 100%);box-shadow:inset 0 4px 12px rgba(0,0,0,.92),0 0 0 3px rgba(234,106,56,.25),0 10px 26px rgba(0,0,0,.72);transform:scale(.96);}",
+    "#xmas-shovel-dock.active::before{border-color:rgba(234,106,56,.62);}",
+    "#xmas-shovel-dock.active .shovel-icon-live{opacity:0;transform:translate(-10px,-10px) scale(.75);}",
+    "#xmas-shovel-dock.active .shovel-icon-ghost{opacity:.26;}",
+    "#xmas-shovel-dock.off{display:none;}",
+    "#xmas-shovel-tip{position:absolute;right:74px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;padding:5px 10px;border-radius:6px;background:rgba(18,17,15,.95);border:1px solid rgba(246,197,43,.38);color:#F2EFE9;font:500 11.5px/1.2 var(--mono);letter-spacing:.02em;box-shadow:0 8px 20px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease;}",
+    "#xmas-shovel-dock:hover #xmas-shovel-tip,#xmas-shovel-dock.active #xmas-shovel-tip{opacity:1;transform:translateY(-50%) translateX(0);}",
+
+    /* Large crisp 48x48 snow-shovel cursor when picked up from circular dock */
+    "body.xmas-shovel-mode,body.xmas-shovel-mode *{cursor:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-32 24 24)'%3E%3Cpath d='M18.5 4.5 h11 a1.6 1.6 0 0 1 1.6 1.6 v3.2 a1.6 1.6 0 0 1 -1.6 1.6 h-3.3 v13.5 h-4.4 v-13.5 h-3.3 a1.6 1.6 0 0 1 -1.6 -1.6 v-3.2 a1.6 1.6 0 0 1 1.6 -1.6 z' fill='%23E3AA71' stroke='%232B180A' stroke-width='1.3'/%3E%3Crect x='21.4' y='21.5' width='5.2' height='4' rx='.8' fill='%23CBD5E1' stroke='%231E293B' stroke-width='1.1'/%3E%3Cpath d='M12.5 24.8 h23 l-2.1 15.2 a3.8 3.8 0 0 1 -3.8 3.2 h-11.2 a3.8 3.8 0 0 1 -3.8 -3.2 z' fill='%23C81E1E' stroke='%23260808' stroke-width='1.3'/%3E%3Cpath d='M14.4 39.8 h19.2 l-.5 2.4 a2.4 2.4 0 0 1 -2.3 1.8 h-13.6 a2.4 2.4 0 0 1 -2.3 -1.8 z' fill='%23E2E8F0'/%3E%3Cpath d='M17.5 28 v9 M24 28 v9 M30.5 28 v9' stroke='%23991B1B' stroke-width='1.4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E\") 12 36, pointer !important;}",
+
+    /* Billboard WebGL HDR neon, refractive ice & procedural WebGL Santa Hat canvas */
+    ".b-saul-max-stage,.saul-stage{margin-top:48px !important;}",
+    ".xmas-gl-neon-card{border-color:transparent !important;box-shadow:inset 0 0 42px rgba(255,120,40,.12),0 32px 76px rgba(0,0,0,.85) !important;}",
+    ".xmas-gl-neon-card .b-saul-max-bar{top:22px !important;}",
+    ".xmas-gl-neon-card .b-onair{margin-left:88px;}",
+    "#billboard-gl-canvas{position:absolute;pointer-events:none;z-index:11;transition:opacity .35s ease;}",
+    "#hat-gl-canvas{position:absolute;left:-68px;top:-66px;width:230px;height:210px;pointer-events:none;z-index:15;transition:opacity .35s ease;}",
+    "#billboard-gl-canvas.off,#hat-gl-canvas.off{opacity:0;}",
+    "@media(max-width:768px){#hat-gl-canvas{left:-46px;top:-44px;width:155px;height:142px;}.xmas-gl-neon-card .b-onair{margin-left:56px;}#xmas-shovel-dock{top:68px;right:14px;width:54px;height:54px;}#xmas-shovel-dock .shovel-icon-live{width:32px;height:32px;}#xmas-shovel-tip{display:none;}}"
   ].join("");
   document.head.appendChild(style);
 
-  // 2. Decorative accents per holiday
-  if (season === "christmas") {
-    var SANTA_SVG =
-      '<svg viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<path d="M10 42 C14 18, 34 6, 52 18 C44 18, 41 26, 44 40 Z" fill="#D62828"/>' +
-        '<path d="M12 41 C17 20, 34 10, 48 17 C36 15, 24 24, 20 41 Z" fill="#E63946" opacity=".55"/>' +
-        '<circle cx="54" cy="20" r="6.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>' +
-        '<rect x="6" y="37" width="42" height="11" rx="5.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>' +
-      "</svg>";
+  // ---------------- 2. True 3D Perlin / Curl-Noise Atmospheric Turbulence ----------------
+  var PERM = new Uint8Array(512);
+  (function () {
+    var p = new Uint8Array(256);
+    for (var i = 0; i < 256; i++) p[i] = i;
+    var seed = 1337;
+    for (var j = 255; j > 0; j--) {
+      seed = (seed * 16807) % 2147483647;
+      var k = seed % (j + 1);
+      var tmp = p[j]; p[j] = p[k]; p[k] = tmp;
+    }
+    for (var m = 0; m < 512; m++) PERM[m] = p[m & 255];
+  })();
 
-    var brand = document.querySelector(".brand");
-    if (brand && !brand.querySelector(".santa-hat-brand")) {
-      var hatBrand = document.createElement("span");
-      hatBrand.className = "santa-hat-brand";
-      hatBrand.innerHTML = SANTA_SVG;
-      brand.appendChild(hatBrand);
+  function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+  function lerp(a, b, t) { return a + t * (b - a); }
+  function grad3(hash, x, y, z) {
+    var h = hash & 15;
+    var u = h < 8 ? x : y;
+    var v = h < 4 ? y : (h === 12 || h === 14 ? x : z);
+    return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v);
+  }
+  function perlin3(x, y, z) {
+    var X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
+    x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+    var u = fade(x), v = fade(y), w = fade(z);
+    var A = PERM[X] + Y, AA = PERM[A] + Z, AB = PERM[A + 1] + Z;
+    var B = PERM[X + 1] + Y, BA = PERM[B] + Z, BB = PERM[B + 1] + Z;
+    return lerp(
+      lerp(lerp(grad3(PERM[AA], x, y, z), grad3(PERM[BA], x - 1, y, z), u),
+           lerp(grad3(PERM[AB], x, y - 1, z), grad3(PERM[BB], x - 1, y - 1, z), u), v),
+      lerp(lerp(grad3(PERM[AA + 1], x, y, z - 1), grad3(PERM[BA + 1], x - 1, y, z - 1), u),
+           lerp(grad3(PERM[AB + 1], x, y - 1, z - 1), grad3(PERM[BB + 1], x - 1, y - 1, z - 1), u), v),
+      w
+    );
+  }
+  function curlWind3D(x, y, z, t) {
+    var e = 0.08;
+    var n1 = perlin3(x, y + e, z + t) - perlin3(x, y - e, z + t);
+    var n2 = perlin3(x, y, z + e + t) - perlin3(x, y, z - e + t);
+    var n3 = perlin3(x + e, y, z + t + 31.7) - perlin3(x - e, y, z + t + 31.7);
+    var n4 = perlin3(x, y + e, z + t + 73.1) - perlin3(x, y - e, z + t + 73.1);
+    return {
+      vx: (n1 - n2) / (2 * e),
+      vy: (n2 - n3) / (2 * e),
+      vz: (n3 - n4) / (2 * e)
+    };
+  }
+
+  // ---------------- 3. WebGL Minimal Helper ----------------
+  function initGLProgram(gl, vsSource, fsSource) {
+    function compile(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.warn("Seasonal GLSL error:", gl.getShaderInfoLog(s));
+        gl.deleteShader(s);
+        return null;
+      }
+      return s;
+    }
+    var vs = compile(gl.VERTEX_SHADER, vsSource);
+    var fs = compile(gl.FRAGMENT_SHADER, fsSource);
+    if (!vs || !fs) return null;
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.warn("Seasonal GL link error:", gl.getProgramInfoLog(prog));
+      return null;
+    }
+    return prog;
+  }
+
+  function bindFullscreenQuad(gl, prog) {
+    var qb = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, qb);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var aPos = gl.getAttribLocation(prog, "a_pos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+  }
+
+  var QUAD_VS = [
+    "attribute vec2 a_pos;",
+    "varying vec2 v_uv;",
+    "void main(){",
+    "  v_uv = a_pos * 0.5 + 0.5;",
+    "  gl_Position = vec4(a_pos, 0.0, 1.0);",
+    "}"
+  ].join("\n");
+
+  // GLSL Shader A: Physical HDR Bent-Glass Neon Sign + Snell's Law Refractive Rime Ice & Icicles + Wind-Packed Snow Crust
+  var BILLBOARD_FS = [
+    "precision highp float;",
+    "varying vec2 v_uv;",
+    "uniform vec2 u_res;",
+    "uniform vec2 u_card;",
+    "uniform float u_pad;",
+    "uniform float u_time;",
+    "uniform vec4 u_outerSeg;",
+    "uniform float u_outerLeft;",
+    "uniform vec4 u_innerSeg;",
+    "uniform float u_innerLeft;",
+
+    "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453123); }",
+    "float noise(vec2 p){",
+    "  vec2 i = floor(p), f = fract(p);",
+    "  vec2 u = f*f*(3.0-2.0*f);",
+    "  return mix(mix(hash(i), hash(i+vec2(1.0,0.0)), u.x), mix(hash(i+vec2(0.0,1.0)), hash(i+vec2(1.0,1.0)), u.x), u.y);",
+    "}",
+    "float fbm(vec2 p){",
+    "  float v = 0.0, a = 0.5;",
+    "  for(int i=0;i<4;i++){ v += a*noise(p); p *= 2.07; a *= 0.5; }",
+    "  return v;",
+    "}",
+    "float ridged(vec2 p){",
+    "  float v = 0.0, a = 0.55;",
+    "  for(int i=0;i<4;i++){ v += a*(1.0 - abs(noise(p)*2.0 - 1.0)); p *= 2.15; a *= 0.5; }",
+    "  return v;",
+    "}",
+    "float sdRoundBox(vec2 p, vec2 b, float r){",
+    "  vec2 q = abs(p) - b + r;",
+    "  return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;",
+    "}",
+
+    "vec2 evalTube(vec2 p, vec2 halfB, float rad, vec4 segs, float segLeft){",
+    "  float d = abs(sdRoundBox(p, halfB, rad));",
+    "  float bootTop = smoothstep(3.0, 6.5, abs(p.x));",
+    "  float bootL = smoothstep(3.0, 6.5, abs(p.y + halfB.y - 46.0));",
+    "  float bootR = smoothstep(3.0, 6.5, abs(p.y + halfB.y - 46.0));",
+    "  float bootBL = smoothstep(3.0, 6.5, abs(p.x + halfB.x - 58.0));",
+    "  float bootBR = smoothstep(3.0, 6.5, abs(p.x - halfB.x + 58.0));",
+    "  float bootMask = 1.0;",
+    "  if(p.y < -halfB.y + 14.0) bootMask *= bootTop;",
+    "  if(p.x < -halfB.x + 14.0) bootMask *= bootL;",
+    "  if(p.x > halfB.x - 14.0) bootMask *= bootR;",
+    "  if(p.y > halfB.y - 14.0) bootMask *= min(bootBL, bootBR);",
+    "  float pwr = segs.w;",
+    "  if(p.y < -halfB.y + 46.0){ pwr = p.x < 0.0 ? segs.x : segs.y; }",
+    "  else if(p.x > halfB.x - 24.0 && p.y < halfB.y - 14.0){ pwr = segs.z; }",
+    "  else if(p.x < -halfB.x + 24.0 && p.y < halfB.y - 14.0){ pwr = segLeft; }",
+    "  else if(p.y > halfB.y - 20.0 && p.x > halfB.x - 58.0){ pwr = segs.z; }",
+    "  else if(p.y > halfB.y - 20.0 && p.x < -halfB.x + 58.0){ pwr = segLeft; }",
+    "  return vec2(d, pwr * bootMask);",
+    "}",
+
+    "void main(){",
+    "  vec2 px = vec2(v_uv.x * u_res.x, (1.0 - v_uv.y) * u_res.y);",
+    "  vec2 center = vec2(u_pad + u_card.x * 0.5, u_pad + u_card.y * 0.5);",
+    "  vec2 p = px - center;",
+    "  vec2 halfCard = u_card * 0.5;",
+
+    "  float uTop = (px.x - u_pad) / max(1.0, u_card.x);",
+    "  float onTopSpan = smoothstep(0.08, 0.13, uTop) * smoothstep(0.995, 0.96, uTop);",
+    "  float topY = px.y - u_pad;",
+
+    "  float icicleComb = pow(ridged(vec2(uTop * 38.0, 1.7)), 2.2);",
+    "  float majorStalactites = pow(noise(vec2(uTop * 11.0 + 0.4, 3.1)), 2.8) * 42.0;",
+    "  float needleSpikes = pow(ridged(vec2(uTop * 92.0, 5.4)), 3.4) * 20.0;",
+    "  float cornerCluster = (exp(-pow((uTop - 0.16)/0.06, 2.0)) + exp(-pow((uTop - 0.88)/0.07, 2.0))) * 16.0;",
+    "  float badgeClear = 1.0 - 0.58 * smoothstep(0.73, 0.77, uTop) * smoothstep(0.98, 0.94, uTop);",
+    "  float icicleLen = (3.5 + icicleComb * 15.0 + majorStalactites + needleSpikes + cornerCluster) * onTopSpan * badgeClear;",
+
+    "  float iceMask = 0.0;",
+    "  if(topY >= -2.0 && topY < icicleLen){",
+    "    float t = clamp(topY / max(1.0, icicleLen), 0.0, 1.0);",
+    "    float tooth = ridged(vec2(uTop * 86.0 + sin(topY * 0.18)*0.08, topY * 0.035));",
+    "    float taper = pow(1.0 - t, 0.62);",
+    "    iceMask = smoothstep(0.42, 0.72, tooth * (0.52 + 0.62 * taper)) * (1.0 - pow(t, 4.0)) * onTopSpan;",
+    "  }",
+
+    "  float boxDist = sdRoundBox(p, halfCard, 10.0);",
+    "  float cornerDist = min(min(length(p - vec2(halfCard.x, -halfCard.y)), length(p - vec2(halfCard.x, halfCard.y))), length(p - vec2(-halfCard.x, halfCard.y)));",
+    "  float rimeNoise = ridged(px * 0.09);",
+    "  float cornerRime = smoothstep(115.0, 12.0, cornerDist) * smoothstep(-28.0, 3.0, boxDist) * smoothstep(3.0, -4.0, boxDist) * smoothstep(0.42, 0.82, rimeNoise);",
+    "  float totalIce = clamp(iceMask + cornerRime * 0.75, 0.0, 1.0);",
+
+    "  vec2 iceGrad = vec2(",
+    "    ridged((px + vec2(1.2, 0.0)) * 0.16) - ridged((px - vec2(1.2, 0.0)) * 0.16),",
+    "    ridged((px + vec2(0.0, 1.2)) * 0.16) - ridged((px - vec2(0.0, 1.2)) * 0.16)",
+    "  );",
+    "  vec2 pRefract = p + iceGrad * totalIce * 7.5;",
+
+    "  float hum = 0.975 + 0.025 * sin(u_time * 38.0);",
+    "  vec2 outT = evalTube(pRefract, halfCard - vec2(1.0), 10.0, u_outerSeg * hum, u_outerLeft * hum);",
+    "  vec2 inT  = evalTube(pRefract, halfCard - vec2(7.5), 6.5, u_innerSeg * hum, u_innerLeft * hum);",
+
+    "  vec3 rubyGas = vec3(1.0, 0.11, 0.20);",
+    "  vec3 goldGas = vec3(1.0, 0.62, 0.12);",
+    "  float d1 = outT.x, i1 = outT.y;",
+    "  float d2 = inT.x,  i2 = inT.y;",
+
+    "  vec3 hdr = vec3(0.0);",
+    "  float glass1 = smoothstep(2.6, 1.2, d1);",
+    "  float glass2 = smoothstep(2.2, 1.0, d2);",
+    "  float glassSpec = smoothstep(1.4, 0.4, abs(d1 - 1.1)) * 0.25 + smoothstep(1.2, 0.4, abs(d2 - 0.9)) * 0.22;",
+
+    "  hdr += rubyGas * i1 * (2.6 / (1.0 + d1*d1*0.55) + 0.55 / (1.0 + d1*d1*0.025) + 0.14 / (1.0 + d1*0.08));",
+    "  hdr += vec3(1.0, 0.92, 0.94) * pow(i1, 0.7) * exp(-d1*d1*0.65) * 3.2;",
+    "  hdr += goldGas * i2 * (2.1 / (1.0 + d2*d2*0.65) + 0.44 / (1.0 + d2*d2*0.035));",
+    "  hdr += vec3(1.0, 0.98, 0.90) * pow(i2, 0.7) * exp(-d2*d2*0.8) * 2.7;",
+
+    "  if(totalIce > 0.01){",
+    "    float freezeRings = 0.5 + 0.5 * sin(px.y * 0.85 + fbm(px * 0.08) * 5.0);",
+    "    float spec = pow(max(0.0, dot(normalize(vec3(iceGrad * 3.2, 1.0)), normalize(vec3(-0.45, -0.6, 0.66)))), 14.0);",
+    "    vec3 iceTint = mix(vec3(0.72, 0.88, 0.98), vec3(0.92, 0.97, 1.0), freezeRings * 0.6);",
+    "    hdr = hdr * (1.0 + totalIce * 0.35) + iceTint * totalIce * 0.38 + vec3(1.0) * spec * totalIce * 1.65;",
+    "  }",
+
+    "  float snowEnv = smoothstep(0.085, 0.14, uTop) * smoothstep(0.992, 0.955, uTop);",
+    "  float snowThick = (3.8 + fbm(vec2(uTop * 8.5 + 1.3, 0.5)) * 12.5 + noise(vec2(uTop * 28.0, 2.1)) * 2.2) * snowEnv;",
+    "  float snowUnder = (1.6 + noise(vec2(uTop * 26.0, 6.2)) * 2.8) * snowEnv;",
+    "  float snowMask = smoothstep(1.2, -0.4, topY - snowUnder) * smoothstep(-snowThick - 1.4, -snowThick + 0.8, topY) * snowEnv;",
+
+    "  vec3 col = (hdr * (2.51 * hdr + 0.03)) / (hdr * (2.43 * hdr + 0.59) + 0.14);",
+    "  float lum = max(col.r, max(col.g, col.b));",
+    "  float alpha = clamp(lum * 1.18 + max(glass1, glass2) * 0.55 + totalIce * 0.72, 0.0, 1.0);",
+    "  col = mix(col, vec3(0.09, 0.12, 0.17) + vec3(glassSpec), max(glass1, glass2) * (1.0 - clamp(lum * 1.6, 0.0, 1.0)));",
+
+    "  if(snowMask > 0.01){",
+    "    float g1 = fbm(px * 0.45), g2 = fbm((px + vec2(1.0, 0.0)) * 0.45), g3 = fbm((px + vec2(0.0, 1.0)) * 0.45);",
+    "    vec3 sn = normalize(vec3((g1 - g2) * 1.8, (g1 - g3) * 1.8 - 0.35, 1.0));",
+    "    float skyDiff = clamp(dot(sn, normalize(vec3(-0.25, -0.75, 0.62))), 0.0, 1.0);",
+    "    float verticalT = clamp((topY + snowThick) / max(1.0, snowThick + snowUnder), 0.0, 1.0);",
+    "    vec3 snowBase = mix(vec3(0.95, 0.97, 1.0), vec3(0.68, 0.77, 0.88), verticalT * 0.72);",
+    "    snowBase *= (0.78 + 0.28 * skyDiff);",
+    "    float topPwr = uTop < 0.5 ? u_outerSeg.x : u_outerSeg.y;",
+    "    vec3 subNeon = mix(goldGas, rubyGas, 0.55) * pow(verticalT, 2.2) * 0.62 * topPwr;",
+    "    float sparkle = pow(hash(floor(px * 1.5)), 26.0) * 0.65;",
+    "    vec3 finalSnow = clamp(snowBase + subNeon + sparkle, 0.0, 1.0);",
+    "    col = mix(col, finalSnow, snowMask);",
+    "    alpha = max(alpha, snowMask);",
+    "  }",
+
+    "  float bootBox = (smoothstep(4.5, 2.5, abs(p.x)) * step(abs(p.y + halfCard.y), 6.0))",
+    "                + (smoothstep(4.5, 2.5, abs(p.y + halfCard.y - 46.0)) * step(abs(abs(p.x) - halfCard.x), 6.0));",
+    "  bootBox = clamp(bootBox, 0.0, 1.0) * (1.0 - snowMask);",
+    "  col = mix(col, vec3(0.06, 0.07, 0.09), bootBox * 0.92);",
+    "  alpha = max(alpha, bootBox * 0.92);",
+
+    "  gl_FragColor = vec4(col * alpha, alpha);",
+    "}"
+  ].join("\n");
+
+  // GLSL Shader B: Procedural Draped Velvet & Curled-Shearling Santa Hat (Live Neon-Lit & Corner-Seated)
+  var HAT_FS = [
+    "precision highp float;",
+    "varying vec2 v_uv;",
+    "uniform float u_time;",
+    "uniform float u_wind;",
+    "uniform float u_neonTop;",
+    "uniform float u_neonLeft;",
+
+    "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453123); }",
+    "vec2 hash2(vec2 p){",
+    "  return fract(sin(vec2(dot(p,vec2(127.1,311.7)), dot(p,vec2(269.5,183.3))))*43758.5453);",
+    "}",
+    "float noise(vec2 p){",
+    "  vec2 i = floor(p), f = fract(p);",
+    "  vec2 u = f*f*(3.0-2.0*f);",
+    "  return mix(mix(hash(i), hash(i+vec2(1.0,0.0)), u.x), mix(hash(i+vec2(0.0,1.0)), hash(i+vec2(1.0,1.0)), u.x), u.y);",
+    "}",
+    "float fbm(vec2 p){",
+    "  float v = 0.0, a = 0.5;",
+    "  for(int i=0;i<4;i++){ v += a*noise(p); p *= 2.06; a *= 0.5; }",
+    "  return v;",
+    "}",
+    // Cellular Worley distance for authentic curled lambswool / shearling fleece locks
+    "float worley(vec2 p){",
+    "  vec2 n = floor(p), f = fract(p);",
+    "  float md = 8.0;",
+    "  for(int j=-1;j<=1;j++){",
+    "    for(int i=-1;i<=1;i++){",
+    "      vec2 g = vec2(float(i), float(j));",
+    "      vec2 o = hash2(n + g);",
+    "      vec2 r = g + 0.15 + 0.70 * o - f;",
+    "      md = min(md, dot(r, r));",
+    "    }",
+    "  }",
+    "  return sqrt(md);",
+    "}",
+
+    "vec2 bezier3(vec2 a, vec2 b, vec2 c, vec2 d, float t){",
+    "  float u = 1.0 - t;",
+    "  return u*u*u*a + 3.0*u*u*t*b + 3.0*u*t*t*c + t*t*t*d;",
+    "}",
+    "vec2 bezier2(vec2 a, vec2 b, vec2 c, float t){",
+    "  float u = 1.0 - t;",
+    "  return u*u*a + 2.0*u*t*b + t*t*c;",
+    "}",
+
+    // Evaluates paired Outer & Inner tailored silhouette Bezier curves -> (signedCrossRatio v in [-1..1], bestT, distOutside)
+    "vec3 evalTailoredCrown(vec2 p, vec2 o0, vec2 o1, vec2 o2, vec2 o3, vec2 i0, vec2 i1, vec2 i2, vec2 i3){",
+    "  float bestNormD = 1e9, bestT = 0.0, bestV = 0.0;",
+    "  vec2 prevM = 0.5 * (o0 + i0);",
+    "  float prevR = 0.5 * length(o0 - i0);",
+    "  for(int k=1;k<=20;k++){",
+    "    float t = float(k) / 20.0;",
+    "    vec2 ok = bezier3(o0, o1, o2, o3, t);",
+    "    vec2 ik = bezier3(i0, i1, i2, i3, t);",
+    "    vec2 curM = 0.5 * (ok + ik);",
+    "    float curR = max(2.5, 0.5 * length(ok - ik));",
+    "    vec2 ab = curM - prevM;",
+    "    float len2 = max(0.0001, dot(ab, ab));",
+    "    float h = clamp(dot(p - prevM, ab) / len2, 0.0, 1.0);",
+    "    vec2 proj = prevM + ab * h;",
+    "    float locR = mix(prevR, curR, h);",
+    "    vec2 diff = p - proj;",
+    "    float d = length(diff);",
+    "    float normD = d / max(1.0, locR);",
+    "    if(normD < bestNormD){",
+    "      bestNormD = normD;",
+    "      bestT = (float(k - 1) + h) / 20.0;",
+    "      vec2 nrm = normalize(vec2(-ab.y, ab.x) + vec2(0.0001));",
+    "      float sgn = dot(diff, nrm) >= 0.0 ? 1.0 : -1.0;",
+    "      bestV = (d * sgn) / max(1.0, locR);",
+    "    }",
+    "    prevM = curM;",
+    "    prevR = curR;",
+    "  }",
+    "  return vec3(bestV, bestT, bestNormD);",
+    "}",
+
+    "vec3 projectCuff(vec2 p, vec2 c0, vec2 c1, vec2 c2){",
+    "  float bestD2 = 1e9, bestT = 0.0, bestSign = 1.0;",
+    "  vec2 prev = c0;",
+    "  for(int i=1;i<=14;i++){",
+    "    float t = float(i) / 14.0;",
+    "    vec2 cur = bezier2(c0, c1, c2, t);",
+    "    vec2 ab = cur - prev;",
+    "    float len2 = max(0.0001, dot(ab, ab));",
+    "    float h = clamp(dot(p - prev, ab) / len2, 0.0, 1.0);",
+    "    vec2 proj = prev + ab * h;",
+    "    vec2 diff = p - proj;",
+    "    float d2 = dot(diff, diff);",
+    "    if(d2 < bestD2){",
+    "      bestD2 = d2;",
+    "      bestT = (float(i - 1) + h) / 14.0;",
+    "      vec2 nrm = vec2(-ab.y, ab.x);",
+    "      bestSign = dot(diff, nrm) >= 0.0 ? 1.0 : -1.0;",
+    "    }",
+    "    prev = cur;",
+    "  }",
+    "  float d = sqrt(bestD2);",
+    "  return vec3(d * bestSign, bestT, d);",
+    "}",
+
+    // Shared procedural curled-shearling shader (used for both the corner cuff and hanging pom-pom)
+    "vec4 shadeShearling(vec2 px, vec3 macroN, float mask, float neonWeight){",
+    "  float w1 = worley(px * 0.21);",
+    "  float w2 = worley(px * 0.48 + vec2(4.2, 1.7));",
+    "  float micro = fbm(px * 1.35);",
+    "  // Perturb 3D wool normal with individual curled fleece lock gradients",
+    "  float wx = worley((px + vec2(0.8, 0.0)) * 0.21) - w1;",
+    "  float wy = worley((px + vec2(0.0, 0.8)) * 0.21) - w1;",
+    "  float w2x = worley((px + vec2(0.6, 0.0)) * 0.48 + vec2(4.2, 1.7)) - w2;",
+    "  float w2y = worley((px + vec2(0.0, 0.6)) * 0.48 + vec2(4.2, 1.7)) - w2;",
+    "  vec3 N = normalize(macroN + vec3(-(wx * 2.1 + w2x * 1.1), -(wy * 2.1 + w2y * 1.1), 0.0));",
+
+    "  // Crevice ambient occlusion between curled wool tufts",
+    "  float curlPillow = clamp(1.0 - w1 * 0.88, 0.0, 1.0);",
+    "  float creviceAO = mix(0.54, 1.04, smoothstep(0.10, 0.72, curlPillow)) * (0.88 + 0.18 * micro);",
+
+    "  // Editorial winter-night lighting: cool moonlit zenith + warm paper-ivory tips",
+    "  vec3 Lsky = normalize(vec3(-0.30, -0.78, 0.55));",
+    "  float skyDiff = clamp(dot(N, Lsky) * 0.5 + 0.5, 0.0, 1.0);",
+    "  vec3 woolShadow = vec3(0.42, 0.48, 0.58);",
+    "  vec3 woolTip    = vec3(0.96, 0.94, 0.89);", // matches portfolio --text #F2EFE9 warm ivory
+    "  vec3 col = mix(woolShadow, woolTip, pow(skyDiff, 0.82)) * creviceAO;",
+
+    "  // Live warm ruby + amber neon bounce bleeding into underside wool curls touching the sign!",
+    "  float neonPwr = 0.55 * u_neonTop + 0.45 * u_neonLeft;",
+    "  float bounceDir = clamp(dot(N, normalize(vec3(0.42, 0.72, 0.55))), 0.0, 1.0);",
+    "  vec3 neonTint = mix(vec3(1.0, 0.16, 0.24), vec3(1.0, 0.64, 0.18), 0.42);",
+    "  col += neonTint * pow(bounceDir, 1.35) * neonWeight * neonPwr * 0.58;",
+
+    "  // Delicate snow-crystal frost glint on upward-facing shearling ridge",
+    "  float topFrost = smoothstep(0.35, 0.85, -N.y);",
+    "  float glint = pow(hash(floor(px * 1.4)), 24.0) * topFrost * 0.55;",
+    "  col = clamp(col + vec3(0.06, 0.08, 0.11) * topFrost + glint, 0.0, 1.0);",
+    "  return vec4(col * mask, mask);",
+    "}",
+
+    "void main(){",
+    "  // Virtual 230x210 space; billboard top-left corner sits at (68.0, 66.0)",
+    "  vec2 px = vec2(v_uv.x * 230.0, (1.0 - v_uv.y) * 210.0);",
+    "  float sway = clamp(u_wind, -2.5, 2.5) * 1.65 + sin(u_time * 1.35) * 0.55;",
+
+    "  // Control curves seated snugly over billboard corner (68, 66)",
+    "  vec2 c0 = vec2(50.0, 104.0);",
+    "  vec2 c1 = vec2(90.0, 55.0);",
+    "  vec2 c2 = vec2(150.0, 65.0);",
+
+    "  // Paired tailored outer-arch & inner-fold Bezier contours (emerges flush from cuff ends with zero bulge!)",
+    "  vec2 o0 = vec2(141.0, 63.0);",
+    "  vec2 o1 = vec2(94.0, 14.0);",
+    "  vec2 o2 = vec2(22.0, 18.0);",
+    "  vec2 o3 = vec2(22.5 + sway, 127.0);",
+
+    "  vec2 i0 = vec2(56.0, 97.0);",
+    "  vec2 i1 = vec2(52.0, 62.0);",
+    "  vec2 i2 = vec2(40.0, 55.0);",
+    "  vec2 i3 = vec2(28.5 + sway, 127.0);",
+
+    "  vec2 pomC = vec2(25.5 + sway * 1.18, 134.5);",
+
+    "  vec4 outCol = vec4(0.0);",
+
+    "  // 1. Contact & ambient-occlusion shadow cast ONLY onto the billboard top-left corner surface",
+    "  vec2 cardLocal = px - vec2(68.0, 66.0);",
+    "  if(cardLocal.x > -2.0 && cardLocal.y > -2.0){",
+    "    vec2 q = abs(cardLocal - vec2(160.0, 160.0)) - vec2(160.0, 160.0) + 10.0;",
+    "    float inCard = smoothstep(2.0, -1.5, min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - 10.0);",
+    "    vec3 cfS = projectCuff(px - vec2(3.0, 5.5), c0, c1, c2);",
+    "    float sh = smoothstep(24.0, 3.0, cfS.z) * inCard * 0.58;",
+    "    outCol = vec4(vec3(0.01, 0.02, 0.05) * sh, sh);",
+    "  }",
+
+    "  // 2. Draped Heavy Editorial Crimson Velvet Crown (with Charlie velvet sheen, cloth creases & neon bounce)",
+    "  vec3 cr = evalTailoredCrown(px, o0, o1, o2, o3, i0, i1, i2, i3);",
+    "  float ct = cr.y;",
+    "  // Clip any cap extension below the cuff chord line (c0 -> c2) so the velvet never protrudes beneath the cuff",
+    "  vec2 cuffChord = normalize(c2 - c0);",
+    "  vec2 cuffDown = vec2(-cuffChord.y, cuffChord.x);",
+    "  float aboveCuffChord = smoothstep(6.0, -2.0, dot(px - mix(i0, o0, 0.5), cuffDown));",
+    "  float napFuzz = (fbm(px * 1.45) - 0.5) * 0.05;",
+    "  float crownMask = smoothstep(1.03, 0.94, cr.z + napFuzz) * aboveCuffChord;",
+
+    "  if(crownMask > 0.005){",
+    "    float v = clamp(cr.x, -1.0, 1.0);",
+    "    float z = sqrt(max(0.02, 1.0 - v * v));",
+    "    float foldPhase = (ct - 0.44) * 28.0 - v * 3.6;",
+    "    float foldEnv = exp(-pow((ct - 0.47) / 0.19, 2.0)) * smoothstep(-0.45, 0.55, -v);",
+    "    float foldH = sin(foldPhase) * foldEnv * 0.26;",
+    "    float foldGrad = cos(foldPhase) * foldEnv * 0.42;",
+    "    float weaveX = fbm(px * vec2(0.95, 0.55)) - fbm((px + vec2(0.9, 0.0)) * vec2(0.95, 0.55));",
+    "    float weaveY = fbm(px * vec2(0.55, 0.95)) - fbm((px + vec2(0.0, 0.9)) * vec2(0.55, 0.95));",
+
+    "    vec2 tA = 0.5 * (bezier3(o0, o1, o2, o3, max(0.0, ct - 0.03)) + bezier3(i0, i1, i2, i3, max(0.0, ct - 0.03)));",
+    "    vec2 tB = 0.5 * (bezier3(o0, o1, o2, o3, min(1.0, ct + 0.03)) + bezier3(i0, i1, i2, i3, min(1.0, ct + 0.03)));",
+    "    vec2 tang = normalize(tB - tA + vec2(0.0001));",
+    "    vec2 perp = vec2(-tang.y, tang.x);",
+    "    vec2 n2d = perp * (v * 0.88) + tang * foldGrad + vec2(weaveX, weaveY) * 1.15;",
+    "    vec3 N = normalize(vec3(n2d, z));",
+
+    "    vec3 Lsky = normalize(vec3(-0.35, -0.75, 0.56));",
+    "    float diff = clamp(dot(N, Lsky) * 0.5 + 0.5, 0.0, 1.0);",
+    "    float foldAO = 1.0 + foldH * 0.65;",
+
+    "    // Nocturnal editorial burgundy-crimson palette (harmonized with billboard #C8102E & --accent #EA6A38)",
+    "    vec3 velvetCore = vec3(0.26, 0.022, 0.055);",
+    "    vec3 velvetMid  = vec3(0.68, 0.068, 0.148);",
+    "    vec3 col = mix(velvetCore, velvetMid, pow(diff, 1.05)) * foldAO;",
+
+    "    // Physical Charlie-like velvet grazing micro-fiber sheen!",
+    "    float rim = pow(clamp(1.0 - N.z, 0.0, 1.0), 2.15);",
+    "    vec3 warmSheen = vec3(0.94, 0.36, 0.22);", // portfolio --accent #EA6A38 terracotta glow
+    "    vec3 coolSheen = vec3(0.86, 0.72, 0.78);",
+    "    col += mix(warmSheen, coolSheen, clamp(-N.y, 0.0, 1.0)) * rim * (0.34 + 0.38 * diff);",
+
+    "    // Live flickering neon bounce from billboard corner (68, 66) onto inner drooping velvet fold!",
+    "    vec2 toCorner = vec2(74.0, 74.0) - px;",
+    "    float cornerProx = exp(-length(toCorner) / 72.0);",
+    "    float neonFacing = clamp(dot(N.xy, normalize(toCorner + vec2(0.001))) * 0.5 + 0.5, 0.0, 1.0);",
+    "    float neonPwr = 0.5 * u_neonTop + 0.5 * u_neonLeft;",
+    "    col += vec3(1.0, 0.26, 0.18) * cornerProx * neonFacing * neonPwr * 0.48;",
+
+    "    // Subtle frost/snow powder clinging to the top-most arch of the velvet crown",
+    "    float archTop = exp(-pow((ct - 0.32) / 0.20, 2.0)) * smoothstep(0.32, 0.86, -N.y);",
+    "    float frostNoise = fbm(px * 0.55);",
+    "    float frostMask = smoothstep(0.46, 0.78, frostNoise * archTop * 1.45);",
+    "    col = mix(col, vec3(0.88, 0.92, 0.97), frostMask * 0.65);",
+
+    "    vec4 velvetLayer = vec4(clamp(col, 0.0, 1.0) * crownMask, crownMask);",
+    "    outCol = velvetLayer + outCol * (1.0 - velvetLayer.a);",
+    "  }",
+
+    "  // 3. Soft ambient shadow cast by shearling cuff & pom-pom onto the red velvet right behind them",
+    "  vec3 cf = projectCuff(px, c0, c1, c2);",
+    "  float cuffRad = mix(15.2, 12.2, pow(abs(cf.y - 0.48) * 2.0, 1.6));",
+    "  float wEdge1 = 1.0 - worley(px * 0.22);",
+    "  float wEdge2 = 1.0 - worley(px * 0.50 + 2.3);",
+    "  float tuftDisp = (wEdge1 * 3.2 + wEdge2 * 1.45 + (noise(px * 1.2) - 0.5) * 0.9);",
+
+    "  float velvetNeckShadow = smoothstep(cuffRad + 7.5, cuffRad + 0.5, cf.z) * crownMask * 0.42;",
+    "  outCol.rgb *= (1.0 - velvetNeckShadow);",
+
+    "  // 4. Fluffy Curled-Shearling Pom-Pom hanging at the velvet tip",
+    "  vec2 dPom = px - pomC;",
+    "  float rPom = length(dPom);",
+    "  float pomRad = 13.5 + tuftDisp * 0.92;",
+    "  float pomMask = smoothstep(pomRad + 0.85, pomRad - 0.85, rPom);",
+    "  if(pomMask > 0.005){",
+    "    vec2 nxy = dPom / max(1.0, pomRad);",
+    "    float nz = sqrt(max(0.04, 1.0 - dot(nxy, nxy)));",
+    "    vec4 pomCol = shadeShearling(px + vec2(19.0, 7.0), normalize(vec3(nxy, nz)), pomMask, 0.32);",
+    "    outCol = pomCol + outCol * (1.0 - pomCol.a);",
+    "  }",
+
+    "  // 5. Plush Curled-Shearling Cuff wrapping diagonally over the billboard corner",
+    "  float effCuffR = cuffRad + tuftDisp * 0.88 - 1.6;",
+    "  float cuffMask = smoothstep(effCuffR + 0.85, effCuffR - 0.85, cf.z);",
+    "  if(cuffMask > 0.005){",
+    "    vec2 cA = bezier2(c0, c1, c2, max(0.0, cf.y - 0.04));",
+    "    vec2 cB = bezier2(c0, c1, c2, min(1.0, cf.y + 0.04));",
+    "    vec2 cTang = normalize(cB - cA + vec2(0.0001));",
+    "    vec2 cPerp = vec2(-cTang.y, cTang.x);",
+    "    float cv = clamp(cf.x / max(1.0, effCuffR), -1.0, 1.0);",
+    "    float endDome = (cf.y - 0.5) * 0.55;",
+    "    float cz = sqrt(max(0.04, 1.0 - cv * cv));",
+    "    vec3 cuffN = normalize(vec3(cPerp * cv * 0.88 + cTang * endDome, cz));",
+    "    vec4 cuffCol = shadeShearling(px, cuffN, cuffMask, 0.85);",
+    "    outCol = cuffCol + outCol * (1.0 - cuffCol.a);",
+    "  }",
+
+    "  gl_FragColor = outCol;",
+    "}"
+  ].join("\n");
+
+  // GLSL Shader C: Procedural 360px Botanical Fir Tree + Per-Pixel 3D Oren-Nayar Volumetric Snowdrift
+  var SNOWDRIFT_FS = [
+    "precision highp float;",
+    "varying vec2 v_uv;",
+    "uniform vec2 u_res;",
+    "uniform sampler2D u_heights;",
+    "uniform vec2 u_treePos;",      // (cx, heightPx)
+    "uniform vec2 u_signCenter;",
+    "uniform float u_neonPwr;",
+    "uniform float u_wind;",
+    "uniform float u_storm;",       // 0.15 .. 1.0 snow build-up on pine boughs
+    "uniform float u_freeze;",      // 0.0 .. 1.0 bottom-up glaciation once snowdrift exceeds 50% page height
+    "uniform float u_time;",
+
+    "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453123); }",
+    "float noise(vec2 p){",
+    "  vec2 i = floor(p), f = fract(p);",
+    "  vec2 u = f*f*(3.0-2.0*f);",
+    "  return mix(mix(hash(i), hash(i+vec2(1.0,0.0)), u.x), mix(hash(i+vec2(0.0,1.0)), hash(i+vec2(1.0,1.0)), u.x), u.y);",
+    "}",
+    "float fbm(vec2 p){",
+    "  float v = 0.0, a = 0.5;",
+    "  for(int i=0;i<5;i++){ v += a*noise(p); p *= 2.08; a *= 0.5; }",
+    "  return v;",
+    "}",
+    "float ridged(vec2 p){",
+    "  float v = 0.0, a = 0.55;",
+    "  for(int i=0;i<3;i++){ v += a*(1.0 - abs(noise(p)*2.0 - 1.0)); p *= 2.18; a *= 0.5; }",
+    "  return v;",
+    "}",
+
+    // Procedural High-Granularity Botanical Fir Tree (11 asymmetric drooping whorls, 1px pine needles, snow cushions & ACES HDR lights)
+    "vec4 evalPineTree(vec2 px){",
+    "  float H = u_treePos.y;",
+    "  float ty = px.y / max(1.0, H);",
+    "  if(ty < -0.01 || ty > 1.06) return vec4(0.0);",
+    "  float rawDx = px.x - u_treePos.x;",
+    "  if(abs(rawDx) > H * 0.45) return vec4(0.0);",
+
+    "  // Wind sway increases smoothly toward the flexible top spire",
+    "  float swayPx = clamp(u_wind, -2.8, 2.8) * pow(clamp(ty, 0.0, 1.0), 1.85) * 3.4;",
+    "  float lx = (rawDx - swayPx) / H;",
+    "  float r = abs(lx);",
+    "  float side = lx < 0.0 ? -1.0 : 1.0;",
+
+    "  float alpha = 0.0;",
+    "  vec3 col = vec3(0.0);",
+
+    "  // 1. Rough dark cedar trunk glimpsed in airy gaps between lower/mid whorls",
+    "  if(ty < 0.88){",
+    "    float trunkW = mix(0.022, 0.0035, clamp(ty / 0.88, 0.0, 1.0));",
+    "    float trunkMask = smoothstep(trunkW + 0.003, trunkW - 0.003, r);",
+    "    if(trunkMask > 0.01){",
+    "      float bark = fbm(vec2(lx * 220.0, ty * 42.0));",
+    "      vec3 barkCol = mix(vec3(0.07, 0.048, 0.036), vec3(0.16, 0.11, 0.08), bark) * (0.75 + 0.35 * clamp(-lx / max(0.004, trunkW) * 0.5 + 0.5, 0.0, 1.0));",
+    "      col = barkCol;",
+    "      alpha = trunkMask;",
+    "    }",
+    "  }",
+
+    "  // 2. Interior shadow foliage core (lush 3D conifer volume behind front bough clusters)",
+    "  if(ty > 0.05 && ty < 0.93){",
+    "    float tCore = clamp((ty - 0.05) / 0.88, 0.0, 1.0);",
+    "    float coreReach = (1.0 - pow(tCore, 0.86)) * 0.235 * (0.76 + 0.38 * fbm(vec2(ty * 17.0, side * 2.1)));",
+    "    float coreNeedles = ridged(vec2(r * 155.0, ty * 215.0));",
+    "    float coreMask = smoothstep(coreReach + 0.018 * coreNeedles, coreReach - 0.020, r);",
+    "    if(coreMask > 0.01){",
+    "      vec3 coreCol = mix(vec3(0.024, 0.044, 0.035), vec3(0.058, 0.112, 0.086), coreNeedles);",
+    "      col = mix(col, coreCol, coreMask);",
+    "      alpha = max(alpha, coreMask * 0.96);",
+    "    }",
+    "  }",
+
+    "  // 3. 11 Overlapping Scalloped 3D Bough Whorls (forward-pointing central lobes + lateral wings + broken snow tufts!)",
+    "  float frontDensity = 0.0;",
+    "  float snowCushion = 0.0;",
+    "  float needleTex = 0.5;",
+    "  float boughShade = 0.5;",
+
+    "  for(int k=0;k<11;k++){",
+    "    float fk = float(k);",
+    "    float yAnchor = 0.105 + fk * 0.074 + (hash(vec2(fk, side * 4.7)) - 0.5) * 0.022;",
+    "    float tTier = clamp((yAnchor - 0.06) / 0.88, 0.0, 1.0);",
+    "    float reach = ((1.0 - pow(tTier, 0.83)) * 0.30 + 0.016) * (0.86 + 0.24 * hash(vec2(fk * 3.1, side + 9.0)));",
+    "    if(r < reach + 0.036 && abs(ty - yAnchor + 0.05) < 0.145){",
+    "      float uSpan = clamp(r / max(0.01, reach), 0.0, 1.25);",
+    "      // 3-5 forward-pointing scalloped sub-lobes per whorl (eliminates flat horizontal rib stripes!)",
+    "      float lobeFreq = mix(22.0, 36.0, tTier);",
+    "      float forwardLobes = sin(lx * lobeFreq + fk * 2.4) * 0.020 * (1.0 - uSpan * 0.45)",
+    "                         + cos(lx * lobeFreq * 1.85 - fk * 1.3) * 0.011;",
+    "      float boughY = yAnchor - 0.125 * r + 0.175 * r * r + forwardLobes;",
+    "      float dy = ty - boughY;",
+    "      float subTwig = fbm(vec2(lx * 44.0 + fk * 5.3, ty * 36.0));",
+    "      vec2 nCoord = vec2(r * 175.0 - dy * 105.0 + fk * 7.1, dy * 275.0 + r * 82.0);",
+    "      float bristles = ridged(nCoord) * 0.68 + noise(nCoord * 2.15) * 0.32;",
+    "      // Thicker overlapping central aprons tapering to airy feathered needle tips at the outer edge",
+    "      float halfThick = mix(0.052, 0.011, pow(clamp(uSpan, 0.0, 1.0), 0.78)) * (0.66 + 0.66 * subTwig);",
+    "      float topLim = halfThick * (0.46 + 0.54 * bristles);",
+    "      float botLim = halfThick * (0.95 + 1.05 * bristles);",
+    "      float tipMask = smoothstep(reach + 0.026 * bristles, reach - 0.022, r);",
+    "      float wMask = smoothstep(topLim, topLim * 0.16, dy) * smoothstep(-botLim, -botLim * 0.14, dy) * tipMask;",
+    "      if(wMask > frontDensity){",
+    "        frontDensity = wMask;",
+    "        needleTex = bristles;",
+    "        // 3D lobe shading: each forward-pointing sub-lobe has its own lit crest and shadowed valley",
+    "        float lobeCrest = 0.5 + 0.5 * sin(lx * lobeFreq + fk * 2.4 + 0.7);",
+    "        boughShade = clamp(0.32 + dy / max(0.008, halfThick) * 0.38 + lobeCrest * 0.34 - lx * 0.45, 0.0, 1.0);",
+    "      }",
+    "      // Irregular broken snow tufts clinging to outer bough tips & lobe crests (never continuous zebra stripes!)",
+    "      float tuftPatch = smoothstep(0.38, 0.70, fbm(vec2(lx * 30.0 + fk * 4.3, yAnchor * 24.0)) * 0.75 + uSpan * 0.34);",
+    "      float snowShelf = topLim * (0.48 + 0.52 * u_storm);",
+    "      float sTop = snowShelf + 0.006 * subTwig * u_storm;",
+    "      float sBot = topLim * (0.16 - 0.22 * u_storm) + (bristles - 0.5) * 0.010;",
+    "      float sSpan = smoothstep(0.06, 0.22, uSpan) * smoothstep(reach + 0.006, reach - 0.024, r);",
+    "      float sMask = smoothstep(sTop + 0.004, sTop - 0.004, dy) * smoothstep(sBot - 0.004, sBot + 0.005, dy) * sSpan * tuftPatch;",
+    "      snowCushion = max(snowCushion, sMask * (0.42 + 0.58 * u_storm));",
+    "    }",
+    "  }",
+
+    "  // Slender botanical spire leader at the crown (ty = 0.84 .. 0.95)",
+    "  if(ty > 0.82 && ty < 0.955){",
+    "    float spireT = clamp((ty - 0.82) / 0.135, 0.0, 1.0);",
+    "    float spireR = mix(0.036, 0.0025, spireT);",
+    "    float spireBr = ridged(vec2(r * 210.0, ty * 290.0));",
+    "    float spireM = smoothstep(spireR + 0.010 * spireBr, spireR - 0.007, r);",
+    "    if(spireM > frontDensity){",
+    "      frontDensity = spireM;",
+    "      needleTex = spireBr;",
+    "      boughShade = 0.72;",
+    "    }",
+    "  }",
+
+    "  if(frontDensity > 0.005){",
+    "    // Muted nocturnal Nordic spruce palette (warm-obsidian deep shadow -> desaturated winter pine)",
+    "    vec3 pineShadow = vec3(0.038, 0.072, 0.056);",
+    "    vec3 pineLit    = vec3(0.115, 0.215, 0.168);",
+    "    vec3 needleCol  = mix(pineShadow, pineLit, clamp(boughShade * 0.68 + needleTex * 0.42, 0.0, 1.0));",
+    "    // Cool moonlit night sky rim on outer needle tips",
+    "    needleCol += vec3(0.035, 0.055, 0.075) * pow(needleTex, 2.0) * boughShade;",
+    "    col = mix(col, needleCol, frontDensity);",
+    "    alpha = max(alpha, frontDensity);",
+    "  }",
+
+    "  // Apply Oren-Nayar granular snow pillows onto the pine boughs",
+    "  if(snowCushion > 0.01){",
+    "    float sg = fbm(px * 0.35);",
+    "    vec3 boughSnowCol = mix(vec3(0.66, 0.77, 0.89), vec3(0.94, 0.96, 0.99), clamp(0.45 + sg * 0.75, 0.0, 1.0));",
+    "    float gl = pow(hash(floor(px * 1.1)), 25.0) * 0.55;",
+    "    col = mix(col, boughSnowCol + gl, clamp(snowCushion * 0.92, 0.0, 1.0));",
+    "    alpha = max(alpha, snowCushion * 0.90);",
+    "  }",
+
+    "  // 4. Embedded Physical Inverse-Square ACES HDR Warm Tungsten & Vintage Ruby Micro-Bulbs",
+    "  vec3 hdrGlow = vec3(0.0);",
+    "  for(int b=0;b<18;b++){",
+    "    float fb = float(b);",
+    "    float by = 0.14 + fb * 0.043;",
+    "    float maxBx = (1.0 - pow(clamp((by - 0.06) / 0.88, 0.0, 1.0), 0.84)) * 0.22;",
+    "    // Natural spiral garland wrap across boughs",
+    "    float bx = sin(fb * 2.35 + 0.6) * maxBx * (0.55 + 0.42 * hash(vec2(fb, 2.7)));",
+    "    vec2 bPx = vec2(u_treePos.x + clamp(u_wind, -2.8, 2.8) * pow(by, 1.85) * 3.4 + bx * H, by * H);",
+    "    float d = length(px - bPx);",
+    "    if(d < 46.0){",
+    "      float tw = 0.76 + 0.24 * sin(u_time * (1.7 + mod(fb, 4.0) * 0.55) + fb * 4.1);",
+    "      // Every 5th bulb is a warm vintage ruby ember (#C8102E); others are 2700K warm tungsten gold (#EA6A38 / #F6C52B)",
+    "      bool isRuby = mod(fb, 5.0) < 0.5;",
+    "      vec3 gas = isRuby ? vec3(1.0, 0.18, 0.20) : vec3(1.0, 0.64, 0.20);",
+    "      // Subtle needle occlusion on half the bulbs so they feel nestled INSIDE the pine boughs!",
+    "      float nestled = mod(fb, 2.0) < 0.5 ? (1.0 - frontDensity * 0.42) : 1.0;",
+    "      hdrGlow += gas * tw * nestled * (1.35 / (1.0 + d * d * 0.34) + 0.22 / (1.0 + d * d * 0.018));",
+    "      hdrGlow += vec3(1.0, 0.96, 0.88) * tw * nestled * exp(-d * d * 0.42) * 1.6;",
+    "    }",
+    "  }",
+
+    "  // 5. Refined Editorial Brushed-Brass 4-Point Star Finial at the 360px Crown",
+    "  vec2 starPos = vec2(u_treePos.x + clamp(u_wind, -2.8, 2.8) * 3.25, H * 0.962);",
+    "  vec2 ds = px - starPos;",
+    "  float dStar = length(ds);",
+    "  if(dStar < 52.0){",
+    "    float rayV = exp(-abs(ds.x) * 1.15) * exp(-abs(ds.y) * 0.14);",
+    "    float rayH = exp(-abs(ds.y) * 1.15) * exp(-abs(ds.x) * 0.18);",
+    "    float rayD = exp(-abs(ds.x - ds.y) * 1.4) * exp(-dStar * 0.26) + exp(-abs(ds.x + ds.y) * 1.4) * exp(-dStar * 0.26);",
+    "    float starShape = clamp(rayV * 1.3 + rayH * 1.15 + rayD * 0.55 + exp(-dStar * dStar * 0.32) * 1.6, 0.0, 2.5);",
+    "    float starPulse = 0.92 + 0.08 * sin(u_time * 2.4);",
+    "    hdrGlow += vec3(1.0, 0.74, 0.28) * starPulse * (starShape * 1.15 + 0.32 / (1.0 + dStar * dStar * 0.022));",
+    "    hdrGlow += vec3(1.0, 0.97, 0.90) * starPulse * clamp(starShape - 0.55, 0.0, 1.5) * 1.25;",
+    "  }",
+
+    "  if(hdrGlow.r + hdrGlow.g + hdrGlow.b > 0.002){",
+    "    // Warm subsurface scattering illuminating nearby pine needles & bough snow",
+    "    col += hdrGlow * (0.42 * alpha);",
+    "    // ACES filmic highlight roll-off for glowing bulbs & star halo in air",
+    "    vec3 aces = (hdrGlow * (2.51 * hdrGlow + 0.03)) / (hdrGlow * (2.43 * hdrGlow + 0.59) + 0.14);",
+    "    float glowA = clamp(max(aces.r, max(aces.g, aces.b)) * 0.92, 0.0, 1.0);",
+    "    col = clamp(col * alpha + aces * (1.0 - alpha * 0.32), 0.0, 1.0);",
+    "    alpha = clamp(alpha + glowA * (1.0 - alpha), 0.0, 1.0);",
+    "    return vec4(col, alpha);", // already premultiplied!
+    "  }",
+
+    "  return vec4(col * alpha, alpha);",
+    "}",
+
+    // Cellular Worley facets for crystalline ice-cube / glacial block structure when deep snow freezes
+    "vec2 iceCells(vec2 p){",
+    "  vec2 n = floor(p), f = fract(p);",
+    "  float d1 = 8.0, d2 = 8.0;",
+    "  for(int j=-1;j<=1;j++){",
+    "    for(int i=-1;i<=1;i++){",
+    "      vec2 g = vec2(float(i), float(j));",
+    "      vec2 rnd = vec2(hash(n + g), hash(n + g + vec2(37.2, 91.7)));",
+    "      vec2 r = g + 0.18 + 0.64 * rnd - f;",
+    "      float d = dot(r, r);",
+    "      if(d < d1){ d2 = d1; d1 = d; } else if(d < d2){ d2 = d; }",
+    "    }",
+    "  }",
+    "  return vec2(sqrt(d1), sqrt(d2) - sqrt(d1));",
+    "}",
+
+    "vec4 evalLayer(vec2 px, float hPx, float hLeft, float hRight, float seed, float depthTint, bool isFront){",
+    "  float yFromBot = px.y;",
+    "  if(hPx < 0.6) return vec4(0.0);",
+    "  float u = px.x / max(1.0, u_res.x);",
+    "  float treeU = u_treePos.x / max(1.0, u_res.x);",
+    "  float duneShape = 0.74 + 0.44 * fbm(vec2(u * 4.2 + seed * 0.7, seed)) + 0.28 * exp(-pow((u - treeU) / 0.14, 2.0)) + 0.18 * exp(-pow((u - 0.08) / 0.15, 2.0));",
+    "  float hDune = hPx * duneShape;",
+    "  float crestGrain = (fbm(vec2(px.x * 0.045 + seed, seed * 3.1)) - 0.5) * 4.2",
+    "                   + (noise(vec2(px.x * 0.22 + seed, 1.4)) - 0.5) * 1.5;",
+    "  float surfH = max(0.0, hDune + crestGrain * min(1.0, hDune / 7.0));",
+    "  if(yFromBot > surfH + 1.6) return vec4(0.0);",
+
+    "  float cov = smoothstep(surfH + 1.4, surfH - 0.9, yFromBot);",
+    "  float depthInSnow = max(0.0, surfH - yFromBot);",
+
+    "  float macroSlope = (hRight - hLeft) / 12.0;",
+    "  vec2 gp = vec2(px.x * 0.16 + seed * 17.0, yFromBot * 0.22 + seed * 9.0);",
+    "  float g0 = fbm(gp), gx = fbm(gp + vec2(0.45, 0.0)), gy = fbm(gp + vec2(0.0, 0.45));",
+    "  float strata = (noise(vec2(px.x * 0.025 + seed, yFromBot * 0.14)) - 0.5) * 0.35;",
+    "  vec3 N = normalize(vec3(-macroSlope * 1.35 + (g0 - gx) * 1.9, 0.38 + (g0 - gy) * 1.9 + strata, 1.0));",
+
+    "  vec3 Lsky = normalize(vec3(-0.32, 0.78, 0.54));",
+    "  float diff = clamp(dot(N, Lsky), 0.0, 1.0);",
+    "  float powder = 0.58 + 0.42 * pow(diff, 0.75);",
+
+    "  float packT = clamp(depthInSnow / max(22.0, surfH), 0.0, 1.0);",
+    "  vec3 albedo = mix(vec3(0.93, 0.96, 1.0), vec3(0.64, 0.75, 0.88), packT * 0.68);",
+    "  albedo *= mix(1.0, 0.70, depthTint);",
+    "  vec3 col = albedo * powder;",
+
+    "  float rimSSS = exp(-depthInSnow * 0.22);",
+    "  col += vec3(0.10, 0.14, 0.20) * rimSSS;",
+
+    "  // Bottom-up glaciation: once snow exceeds 50% of page height, overburden weight compresses lower snow into crystalline blue ice 🧊!",
+    "  float iceMask = 0.0;",
+    "  if(u_freeze > 0.005){",
+    "    float frontWave = (fbm(vec2(px.x * 0.016 + seed * 2.3, 3.7)) - 0.5) * 38.0",
+    "                    + (ridged(vec2(px.x * 0.055, seed)) - 0.5) * 16.0;",
+    "    float maxIceTop = surfH * 0.64;",
+    "    float iceHorizon = maxIceTop * smoothstep(0.0, 1.0, u_freeze) + frontWave * u_freeze;",
+    "    // Keep at least a fresh powder snow cap of ~28px at the very crest",
+    "    iceHorizon = min(iceHorizon, max(0.0, surfH - 28.0));",
+    "    iceMask = smoothstep(iceHorizon + 26.0, iceHorizon - 18.0, yFromBot) * smoothstep(0.0, 0.18, u_freeze);",
+    "  }",
+
+    "  if(iceMask > 0.005){",
+    "    float iceDepthT = clamp(1.0 - yFromBot / max(1.0, surfH * 0.64), 0.0, 1.0);",
+    "    // Organically domain-warped glacial ice blocks & natural stress fractures (no uniform honeycomb grid!)",
+    "    vec2 warp = vec2(fbm(px * 0.013 + seed), fbm(px * 0.013 + vec2(9.2, 4.7))) * 34.0;",
+    "    vec2 wPx = px + (warp - 17.0);",
+    "    vec2 cell = iceCells(wPx * vec2(0.0082, 0.0102) + vec2(seed * 2.1, 0.4));",
+    "    vec2 subCell = iceCells(wPx * vec2(0.020, 0.024) + vec2(7.4, seed * 3.0));",
+    "    float crackField = smoothstep(0.24, 0.74, fbm(px * 0.0075 + seed * 1.9));",
+    "    float blockBevel = smoothstep(0.052, 0.005, cell.y) * (0.35 + 0.65 * crackField);",
+    "    float subCrack   = smoothstep(0.032, 0.004, subCell.y) * 0.34 * crackField;",
+    "    float longCrack  = pow(clamp(1.0 - abs(fbm(px * vec2(0.007, 0.011) + seed) - 0.5) * 8.5, 0.0, 1.0), 3.0) * 0.55;",
+
+    "    // Smooth, glassy low-frequency crystal normals (zero grainy sandpaper noise!)",
+    "    float s0 = fbm(px * 0.009 + seed), sx = fbm((px + vec2(4.0, 0.0)) * 0.009 + seed), sy = fbm((px + vec2(0.0, 4.0)) * 0.009 + seed);",
+    "    vec3 iceN = normalize(vec3((s0 - sx) * 1.65 - macroSlope * 0.45, (s0 - sy) * 1.65 + 0.28 + blockBevel * 0.22, 1.0));",
+    "    float iceDiff = clamp(dot(iceN, Lsky), 0.0, 1.0);",
+    "    vec3 Hvec = normalize(Lsky + vec3(-0.18, 0.25, 1.0));",
+    "    float iceSpec = pow(max(0.0, dot(iceN, Hvec)), 42.0);",
+    "    // Broad diagonal glass reflection bands across the smooth ice sheet",
+    "    float diagSheen = pow(0.5 + 0.5 * sin((px.x * 0.68 + yFromBot * 0.95) * 0.022 + s0 * 3.2), 6.0) * 0.22;",
+
+    "    // Rich translucent glacier palette (frosty aquamarine firn -> clear cerulean ice -> deep arctic sapphire)",
+    "    vec3 youngIce = vec3(0.66, 0.89, 0.98);",
+    "    vec3 midIce   = vec3(0.15, 0.56, 0.84);",
+    "    vec3 deepIce  = vec3(0.035, 0.22, 0.44);",
+    "    vec3 iceCol = mix(youngIce, midIce, smoothstep(0.0, 0.46, iceDepthT));",
+    "    iceCol = mix(iceCol, deepIce, smoothstep(0.40, 1.0, iceDepthT));",
+    "    iceCol *= mix(1.0, 0.78, depthTint);",
+    "    iceCol *= (0.80 + 0.28 * iceDiff);",
+
+    "    // Crisp frosted block seams, hairline cracks & glossy specular sheen",
+    "    float veins = clamp(blockBevel * 0.78 + subCrack + longCrack, 0.0, 1.0);",
+    "    iceCol = mix(iceCol, vec3(0.86, 0.96, 1.0), veins * 0.65);",
+    "    float bubble = step(0.9965, hash(floor(px * 0.45) + seed)) * (1.0 - veins) * 0.48;",
+    "    iceCol += vec3(0.72, 0.92, 1.0) * (diagSheen + bubble) + vec3(1.0) * (iceSpec * 0.85 + blockBevel * 0.12);",
+
+    "    col = mix(col, clamp(iceCol, 0.0, 1.0), iceMask);",
+    "    // Genuine glassy translucency: let the buried fir tree, warm bulbs & frozen webpage dimly refract through the ice!",
+    "    float clearGlass = (1.0 - veins * 0.75) * iceMask;",
+    "    cov *= (1.0 - clearGlass * (isFront ? 0.36 : 0.64));",
+    "  }",
+
+    "  // Warm tungsten fairy-light glow diffusing & refracting THROUGH the snowdrift / glacier burying the fir tree!",
+    "  float dTree = length(vec2(px.x - u_treePos.x, yFromBot - min(surfH * 0.65, u_treePos.y * 0.32)));",
+    "  float treeGlow = exp(-dTree / (95.0 + iceMask * 45.0)) * min(1.0, surfH / 22.0);",
+    "  vec3 bulbScatter = mix(vec3(1.0, 0.62, 0.24), vec3(0.75, 0.88, 1.0), iceMask * 0.32);",
+    "  col += bulbScatter * treeGlow * (isFront ? (0.38 + iceMask * 0.20) : 0.22);",
+
+    "  float dSign = abs(px.x - u_signCenter.x);",
+    "  float neonRefl = exp(-pow(dSign / 340.0, 2.0)) * (rimSSS + iceMask * 0.35) * u_neonPwr;",
+    "  col += vec3(1.0, 0.42, 0.24) * neonRefl * 0.14;",
+
+    "  if(isFront){",
+    "    vec2 cell = floor(px * 0.85);",
+    "    float rnd = hash(cell + seed);",
+    "    if(rnd > 0.9945){",
+    "      float tw = 0.5 + 0.5 * sin(u_time * 3.2 + rnd * 600.0);",
+    "      col += vec3(0.85, 0.94, 1.0) * pow(tw, 3.0) * 0.65 * (exp(-depthInSnow * 0.05) + iceMask * 0.55);",
+    "    }",
+    "  }",
+
+    "  return vec4(col * cov, cov);",
+    "}",
+
+    // Unpack 16-bit sub-pixel heights (0 .. 4095px at 1/16px resolution) with manual linear interpolation across 256 bins
+    "vec2 readBin(float idx){",
+    "  vec4 t = texture2D(u_heights, vec2((clamp(idx, 0.0, 255.0) + 0.5) / 256.0, 0.5)) * 255.0;",
+    "  return vec2((t.r * 256.0 + t.b) / 16.0, (t.g * 256.0 + t.a) / 16.0);",
+    "}",
+    "vec2 sampleHeights(float uCoord){",
+    "  float pos = clamp(uCoord, 0.0, 1.0) * 255.0;",
+    "  float i0 = floor(pos);",
+    "  return mix(readBin(i0), readBin(i0 + 1.0), pos - i0);",
+    "}",
+
+    "void main(){",
+    "  vec2 px = vec2(v_uv.x * u_res.x, v_uv.y * u_res.y);",
+    "  float u = v_uv.x;",
+    "  float du = 6.0 / max(1.0, u_res.x);",
+    "  vec2 hC = sampleHeights(u);",
+    "  vec2 hL = sampleHeights(u - du);",
+    "  vec2 hR = sampleHeights(u + du);",
+
+    "  // Seamless 3-plane physical depth composite in ONE unified WebGL color space:",
+    "  //   1. Back snowbank (mid) -> 2. Procedural 360px Botanical Fir Tree -> 3. Front snowdrift / glacier (frt) burying lower boughs!",
+    "  vec4 mid  = evalLayer(px, hC.y, hL.y, hR.y, 4.7, 0.32, false);",
+    "  vec4 tree = evalPineTree(px);",
+    "  vec4 frt  = evalLayer(px, hC.x, hL.x, hR.x, 1.3, 0.0, true);",
+
+    "  // Tree casts subtle ambient contact shadow onto the mid snowbank behind it",
+    "  mid.rgb *= (1.0 - tree.a * 0.25);",
+
+    "  vec4 bg = tree + mid * (1.0 - tree.a);",
+    "  float ao = smoothstep(0.0, 14.0, px.y - hC.x) * 0.35 + 0.65;",
+    "  bg.rgb *= mix(1.0, ao, step(0.01, hC.x));",
+
+    "  gl_FragColor = frt + bg * (1.0 - frt.a);",
+    "}"
+  ].join("\n");
+
+  // ---------------- 4. Setup DOM & WebGL Contexts ----------------
+  var cardEl = null, stageEl = null;
+  var billGlCanvas = null, billGl = null, billProg = null, billLocs = null;
+  var hatGlCanvas = null, hatGl = null, hatProg = null, hatLocs = null;
+  var driftGlCanvas = null, driftGl = null, driftProg = null, driftLocs = null, heightTex = null;
+  var partCanvas = null, pCtx = null;
+  var shovelBtn = null;
+  var shovelMode = false, shovelClearAnim = 0;
+
+  var outerSegs = [1, 1, 1, 1, 1];
+  var innerSegs = [1, 1, 1, 1, 1];
+  var fxPad = 42, fxW = 0, fxH = 0, fxCardW = 0, fxCardH = 0;
+
+  function shovelTipText() {
+    var l = (document.documentElement.lang || "en").toLowerCase();
+    if (shovelMode) {
+      if (l.indexOf("zh") === 0) return "点击底部雪堆铲雪 · 再点放回";
+      if (l.indexOf("fr") === 0) return "Cliquez la neige en bas · Échap";
+      return "Click snowdrift below · Esc to put back";
+    }
+    if (l.indexOf("zh") === 0) return "拿起铲子铲雪";
+    if (l.indexOf("fr") === 0) return "Prendre la pelle à neige";
+    return "Pick up snow shovel";
+  }
+
+  function buildShovelSvg(cls) {
+    return (
+      '<svg class="' + cls + '" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<g transform="rotate(-32 24 24)">' +
+          /* Ergonomic D-grip & warm ash-wood shaft */
+          '<path d="M18.5 4.5 h11 a1.6 1.6 0 0 1 1.6 1.6 v3.2 a1.6 1.6 0 0 1 -1.6 1.6 h-3.3 v13.5 h-4.4 v-13.5 h-3.3 a1.6 1.6 0 0 1 -1.6 -1.6 v-3.2 a1.6 1.6 0 0 1 1.6 -1.6 z" fill="#E3AA71" stroke="#241409" stroke-width="1.35"/>' +
+          '<rect x="20.4" y="6.2" width="7.2" height="1.8" rx=".7" fill="#181512"/>' +
+          '<line x1="23.1" y1="11" x2="23.1" y2="22" stroke="#F6D5B0" stroke-width="1" stroke-linecap="round" opacity=".65"/>' +
+          /* Brushed steel collar */
+          '<rect x="21.2" y="21.5" width="5.6" height="4" rx=".9" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.15"/>' +
+          /* Vintage crimson-enamel ribbed snow scoop blade + gleaming steel scraping edge */
+          '<path d="M12.2 24.8 h23.6 l-2.2 15.2 a3.8 3.8 0 0 1 -3.8 3.2 h-11.6 a3.8 3.8 0 0 1 -3.8 -3.2 z" fill="#C81E1E" stroke="#260808" stroke-width="1.35"/>' +
+          '<path d="M17.4 28 v9 M24 28 v9 M30.6 28 v9" stroke="#881313" stroke-width="1.45" stroke-linecap="round"/>' +
+          '<path d="M14.2 39.6 h19.6 l-.5 2.4 a2.4 2.4 0 0 1 -2.3 1.8 h-14 a2.4 2.4 0 0 1 -2.3 -1.8 z" fill="#E2E8F0"/>' +
+          /* Little fresh snow tuft clinging to the blade corner */
+          '<path d="M13.6 25.4 q4.2 2.4 8.2 .6 q2.4 -.9 4.5 .4 q-2.2 2.6 -6.5 2.5 q-4.4 -.1 -6.2 -3.5 z" fill="#F8FAFC" opacity=".9"/>' +
+        "</g>" +
+      "</svg>"
+    );
+  }
+
+  if (season === "christmas") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    var themeToggleEl = document.getElementById("theme-toggle");
+    if (themeToggleEl) themeToggleEl.style.display = "none";
+
+    stageEl = document.querySelector(".b-saul-max-stage, .saul-stage");
+    cardEl = document.getElementById("saul-card");
+    if (stageEl && cardEl) {
+      stageEl.style.position = "relative";
+      cardEl.classList.add("xmas-gl-neon-card");
+
+      // 1. WebGL HDR Neon & Refractive Ice Canvas
+      billGlCanvas = document.createElement("canvas");
+      billGlCanvas.id = "billboard-gl-canvas";
+      if (!enabled) billGlCanvas.className = "off";
+      billGlCanvas.setAttribute("aria-hidden", "true");
+      stageEl.appendChild(billGlCanvas);
+
+      billGl = billGlCanvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: true });
+      if (billGl) {
+        billProg = initGLProgram(billGl, QUAD_VS, BILLBOARD_FS);
+        if (billProg) {
+          bindFullscreenQuad(billGl, billProg);
+          billLocs = {
+            res: billGl.getUniformLocation(billProg, "u_res"),
+            card: billGl.getUniformLocation(billProg, "u_card"),
+            pad: billGl.getUniformLocation(billProg, "u_pad"),
+            time: billGl.getUniformLocation(billProg, "u_time"),
+            outerSeg: billGl.getUniformLocation(billProg, "u_outerSeg"),
+            outerLeft: billGl.getUniformLocation(billProg, "u_outerLeft"),
+            innerSeg: billGl.getUniformLocation(billProg, "u_innerSeg"),
+            innerLeft: billGl.getUniformLocation(billProg, "u_innerLeft")
+          };
+        }
+      }
+
+      // 2. Procedural WebGL Velvet & Curled-Shearling Santa Hat Canvas (draped directly on billboard corner!)
+      hatGlCanvas = document.createElement("canvas");
+      hatGlCanvas.id = "hat-gl-canvas";
+      if (!enabled) hatGlCanvas.className = "off";
+      hatGlCanvas.setAttribute("aria-hidden", "true");
+      stageEl.appendChild(hatGlCanvas);
+
+      hatGl = hatGlCanvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: true });
+      if (hatGl) {
+        hatProg = initGLProgram(hatGl, QUAD_VS, HAT_FS);
+        if (hatProg) {
+          bindFullscreenQuad(hatGl, hatProg);
+          hatLocs = {
+            time: hatGl.getUniformLocation(hatProg, "u_time"),
+            wind: hatGl.getUniformLocation(hatProg, "u_wind"),
+            neonTop: hatGl.getUniformLocation(hatProg, "u_neonTop"),
+            neonLeft: hatGl.getUniformLocation(hatProg, "u_neonLeft")
+          };
+        }
+      }
+
+      // Authentic -15°C intermittent neon tube sputter
+      if (!prefersReduced) {
+        (function scheduleColdSputter() {
+          var delay = 1800 + Math.random() * 4200;
+          setTimeout(function () {
+            if (!enabled) { scheduleColdSputter(); return; }
+            var arr = Math.random() < 0.65 ? outerSegs : innerSegs;
+            var idx = Math.random() < 0.45 ? 0 : (Math.random() < 0.5 ? 1 : 2);
+            var seq = Math.random() < 0.5
+              ? [[0, 0.12], [45, 0.95], [90, 0.06], [150, 1.0], [215, 0.28], [260, 1.0]]
+              : [[0, 0.18], [60, 1.0], [125, 0.08], [175, 0.82], [215, 0.14], [270, 1.0]];
+            for (var p = 0; p < seq.length; p++) {
+              (function (ms, val) {
+                setTimeout(function () { arr[idx] = val; }, ms);
+              })(seq[p][0], seq[p][1]);
+            }
+            scheduleColdSputter();
+          }, delay);
+        })();
+      }
     }
 
-    var stage = document.querySelector(".b-saul-max-stage, .saul-stage");
-    if (stage && !stage.querySelector(".santa-hat-card")) {
-      stage.style.position = "relative";
-      var hatCard = document.createElement("span");
-      hatCard.className = "santa-hat-card";
-      hatCard.innerHTML = SANTA_SVG;
-      stage.appendChild(hatCard);
+    // 3. Unified WebGL Procedural Botanical Fir Tree + 3D Normal-Mapped Snowdrift Canvas
+    driftGlCanvas = document.createElement("canvas");
+    driftGlCanvas.id = "seasonal-snowdrift-gl";
+    if (!enabled) driftGlCanvas.className = "off";
+    document.body.appendChild(driftGlCanvas);
+    driftGl = driftGlCanvas.getContext("webgl", { alpha: true, premultipliedAlpha: true });
+    if (driftGl) {
+      driftProg = initGLProgram(driftGl, QUAD_VS, SNOWDRIFT_FS);
+      if (driftProg) {
+        bindFullscreenQuad(driftGl, driftProg);
+        driftGl.pixelStorei(driftGl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        heightTex = driftGl.createTexture();
+        driftGl.bindTexture(driftGl.TEXTURE_2D, heightTex);
+        driftGl.texParameteri(driftGl.TEXTURE_2D, driftGl.TEXTURE_MIN_FILTER, driftGl.NEAREST);
+        driftGl.texParameteri(driftGl.TEXTURE_2D, driftGl.TEXTURE_MAG_FILTER, driftGl.NEAREST);
+        driftGl.texParameteri(driftGl.TEXTURE_2D, driftGl.TEXTURE_WRAP_S, driftGl.CLAMP_TO_EDGE);
+        driftGl.texParameteri(driftGl.TEXTURE_2D, driftGl.TEXTURE_WRAP_T, driftGl.CLAMP_TO_EDGE);
+
+        driftLocs = {
+          res: driftGl.getUniformLocation(driftProg, "u_res"),
+          heights: driftGl.getUniformLocation(driftProg, "u_heights"),
+          treePos: driftGl.getUniformLocation(driftProg, "u_treePos"),
+          signCenter: driftGl.getUniformLocation(driftProg, "u_signCenter"),
+          neonPwr: driftGl.getUniformLocation(driftProg, "u_neonPwr"),
+          wind: driftGl.getUniformLocation(driftProg, "u_wind"),
+          storm: driftGl.getUniformLocation(driftProg, "u_storm"),
+          freeze: driftGl.getUniformLocation(driftProg, "u_freeze"),
+          time: driftGl.getUniformLocation(driftProg, "u_time")
+        };
+      }
+    }
+
+    // 4. Fixed Top-Right Circular Plants-vs-Zombies Style Snow Shovel Medallion
+    shovelBtn = document.createElement("button");
+    shovelBtn.id = "xmas-shovel-dock";
+    shovelBtn.type = "button";
+    if (!enabled) shovelBtn.className = "off";
+    shovelBtn.setAttribute("aria-label", "Snow shovel");
+    shovelBtn.setAttribute("aria-pressed", "false");
+    shovelBtn.innerHTML =
+      buildShovelSvg("shovel-icon-ghost") +
+      buildShovelSvg("shovel-icon-live") +
+      '<span id="xmas-shovel-tip">' + shovelTipText() + "</span>";
+    document.body.appendChild(shovelBtn);
+
+    var langToggleEl = document.getElementById("language-toggle");
+    if (langToggleEl) {
+      langToggleEl.addEventListener("click", function () {
+        setTimeout(function () {
+          var tip = document.getElementById("xmas-shovel-tip");
+          if (tip) tip.textContent = shovelTipText();
+        }, 25);
+      });
     }
   } else if (season === "newyear") {
     var brandEl = document.querySelector(".brand");
@@ -84,87 +1164,264 @@
     }
   }
 
-  // 3. Top bar toggle button (❄ for Christmas, ✨ for New Year)
+  // Topbar Season Toggle (❄ / ✨)
   var topControls = document.querySelector(".top-controls");
   var themeBtn = document.getElementById("theme-toggle");
   var toggleBtn = null;
   if (topControls && themeBtn && !document.getElementById("season-toggle")) {
-    var sep = document.createElement("span");
-    sep.className = "ctrl-sep";
-    sep.setAttribute("aria-hidden", "true");
     toggleBtn = document.createElement("button");
     toggleBtn.id = "season-toggle";
     toggleBtn.className = "ctrl-btn" + (enabled ? "" : " off");
     toggleBtn.type = "button";
     toggleBtn.textContent = season === "christmas" ? "❄" : "✨";
-    toggleBtn.title = season === "christmas" ? "Toggle snow" : "Toggle New Year effects";
+    toggleBtn.title = season === "christmas" ? "Toggle winter storm" : "Toggle New Year effects";
     toggleBtn.setAttribute("aria-label", toggleBtn.title);
     toggleBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
-    topControls.insertBefore(sep, themeBtn);
-    topControls.insertBefore(toggleBtn, sep);
+    if (season === "christmas") {
+      topControls.insertBefore(toggleBtn, themeBtn);
+    } else {
+      var sep = document.createElement("span");
+      sep.className = "ctrl-sep";
+      sep.setAttribute("aria-hidden", "true");
+      topControls.insertBefore(sep, themeBtn);
+      topControls.insertBefore(toggleBtn, sep);
+    }
   }
 
-  // 4. Canvas particle engine
-  var canvas = document.createElement("canvas");
-  canvas.id = "seasonal-canvas";
-  if (!enabled) canvas.className = "off";
-  document.body.appendChild(canvas);
-  var ctx = canvas.getContext("2d");
+  // Foreground 3D Perspective Snowfall & Spray Canvas
+  partCanvas = document.createElement("canvas");
+  partCanvas.id = "seasonal-particles-2d";
+  if (!enabled) partCanvas.className = "off";
+  document.body.appendChild(partCanvas);
+  pCtx = partCanvas.getContext("2d");
 
   var W = 0, H = 0, dpr = 1;
-  var particles = [];
+  var flakes3D = [];
+  var puffs = [];
   var sparks = [];
-  var frame = 0;
+  var startTime = performance.now();
   var rafId = null;
 
-  function isDark() {
-    var attr = document.documentElement.getAttribute("data-theme");
-    if (attr === "dark") return true;
-    if (attr === "light") return false;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var BINS = 256;
+  var frontBank = new Float32Array(BINS);
+  var midBank = new Float32Array(BINS);
+  var heightTexBytes = new Uint8Array(BINS * 4);
+  var boughSnowLevel = 0.22;
+  var freezeProgress = 0.0;
+
+  function setShovelMode(on) {
+    shovelMode = on;
+    document.body.classList.toggle("xmas-shovel-mode", on);
+    if (shovelBtn) {
+      shovelBtn.classList.toggle("active", on);
+      shovelBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var tip = document.getElementById("xmas-shovel-tip");
+    if (tip) tip.textContent = shovelTipText();
+  }
+
+  if (season === "christmas" && shovelBtn) {
+    shovelBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setShovelMode(!shovelMode);
+    });
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && shovelMode) setShovelMode(false);
+    });
+    window.addEventListener("contextmenu", function (e) {
+      if (shovelMode) {
+        e.preventDefault();
+        setShovelMode(false);
+      }
+    });
+    window.addEventListener("click", function (e) {
+      if (!shovelMode || !enabled) return;
+      if (e.target && e.target.closest && e.target.closest("#xmas-shovel-dock")) return;
+      var bin = Math.max(0, Math.min(BINS - 1, Math.floor((e.clientX / Math.max(1, W)) * BINS)));
+      var bankH = Math.max(frontBank[bin], midBank[bin]);
+      // Generous bottom snow-clearing zone (works effortlessly whether drift is thin frost or 200px deep!)
+      if (e.clientY >= H - Math.max(bankH + 120, 260)) {
+        e.preventDefault();
+        e.stopPropagation();
+        for (var p = 0; p < 120; p++) {
+          var px = (p / 120) * W + (Math.random() - 0.5) * 30;
+          var pb = Math.max(0, Math.min(BINS - 1, Math.floor((px / Math.max(1, W)) * BINS)));
+          var py = H - Math.random() * Math.max(16, frontBank[pb]);
+          var isIceChunk = freezeProgress > 0.12 && py > H - frontBank[pb] * 0.58 && Math.random() < 0.65;
+          puffs.push({
+            x: px, y: py,
+            vx: (Math.random() - 0.5) * 9.2,
+            vy: -(3.8 + Math.random() * 7.8),
+            r: 2.4 + Math.random() * 5.4,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 0.18,
+            isIce: isIceChunk,
+            life: 1
+          });
+        }
+        shovelClearAnim = 1;
+        setShovelMode(false);
+      }
+    }, true);
+  }
+
+  // 12 unique organically deformed irregular snowflake sprites
+  var uniqueSnowVariants = [];
+  if (season === "christmas") {
+    for (var v = 0; v < 12; v++) {
+      var sz = 32;
+      var cv = document.createElement("canvas");
+      cv.width = sz; cv.height = sz;
+      var cg = cv.getContext("2d");
+      var isBokeh = v >= 9;
+      var isWarm = v === 11;
+      if (isBokeh) {
+        var bg = cg.createRadialGradient(16, 16, 1.5, 16, 16, 15);
+        bg.addColorStop(0, isWarm ? "rgba(255,240,210,0.34)" : "rgba(242,249,255,0.26)");
+        bg.addColorStop(0.72, isWarm ? "rgba(255,190,120,0.30)" : "rgba(225,240,255,0.30)");
+        bg.addColorStop(0.9, "rgba(205,228,252,0.14)");
+        bg.addColorStop(1, "rgba(195,222,250,0)");
+        cg.fillStyle = bg; cg.fillRect(0, 0, sz, sz);
+      } else {
+        var lobes = 3 + (v % 4);
+        for (var lb = 0; lb < lobes; lb++) {
+          var ang = (lb / lobes) * Math.PI * 2 + v * 1.37;
+          var dist = (v % 3 === 0 ? 1.2 : 2.8) * ((lb % 2) * 0.6 + 0.5);
+          var lx = 16 + Math.cos(ang) * dist;
+          var ly = 16 + Math.sin(ang) * dist * 0.78;
+          var lr = 4.2 + ((v * 7 + lb * 3) % 5) * 1.1;
+          var rg = cg.createRadialGradient(lx, ly, 0.3, lx, ly, lr);
+          rg.addColorStop(0, "rgba(255,255,255,0.95)");
+          rg.addColorStop(0.48, "rgba(232,243,255,0.52)");
+          rg.addColorStop(1, "rgba(200,224,250,0)");
+          cg.fillStyle = rg;
+          cg.beginPath(); cg.arc(lx, ly, lr, 0, Math.PI * 2); cg.fill();
+        }
+      }
+      uniqueSnowVariants.push(cv);
+    }
   }
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth;
     H = window.innerHeight;
-    canvas.width = Math.floor(W * dpr);
-    canvas.height = Math.floor(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    partCanvas.width = Math.floor(W * dpr);
+    partCanvas.height = Math.floor(H * dpr);
+    pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (driftGlCanvas && driftGl) {
+      driftGlCanvas.width = Math.floor(W * dpr);
+      driftGlCanvas.height = Math.floor(H * dpr);
+      driftGl.viewport(0, 0, driftGlCanvas.width, driftGlCanvas.height);
+    }
+    if (hatGlCanvas && hatGl) {
+      var hRect = hatGlCanvas.getBoundingClientRect();
+      var hw = Math.max(150, Math.round(hRect.width || 230));
+      var hh = Math.max(138, Math.round(hRect.height || 210));
+      hatGlCanvas.width = Math.floor(hw * dpr);
+      hatGlCanvas.height = Math.floor(hh * dpr);
+      hatGl.viewport(0, 0, hatGlCanvas.width, hatGlCanvas.height);
+    }
+    if (billGlCanvas && billGl && cardEl) {
+      var r = cardEl.getBoundingClientRect();
+      if (r.width >= 80) {
+        fxCardW = Math.round(r.width);
+        fxCardH = Math.round(r.height);
+        fxW = fxCardW + fxPad * 2;
+        fxH = fxCardH + fxPad * 2;
+        billGlCanvas.style.left = -fxPad + "px";
+        billGlCanvas.style.top = -fxPad + "px";
+        billGlCanvas.style.width = fxW + "px";
+        billGlCanvas.style.height = fxH + "px";
+        billGlCanvas.width = Math.floor(fxW * dpr);
+        billGlCanvas.height = Math.floor(fxH * dpr);
+        billGl.viewport(0, 0, billGlCanvas.width, billGlCanvas.height);
+      }
+    }
   }
 
-  function initParticles() {
-    particles = [];
+  function depositSnow(screenX, amount) {
+    if (W <= 0 || H <= 0) return;
+    var rate = fastSnow ? amount * 14.0 : amount * 1.85;
+    boughSnowLevel = Math.min(1.0, boughSnowLevel + rate * 0.0012);
+    // Allow snowdrift to build past 50% of viewport height up to ~74% so deep snow slowly freezes into glacier ice!
+    var maxFront = Math.min(1400, H * 0.74);
+    var maxMid = Math.min(1480, H * 0.78);
+
+    var center = (screenX / W) * (BINS - 1);
+    var radius = 15;
+    var s = Math.max(0, Math.floor(center - radius));
+    var e = Math.min(BINS - 1, Math.ceil(center + radius));
+    var treeX = W < 768 ? W - 84 : W - 150;
+    var treeU = treeX / W;
+
+    for (var i = s; i <= e; i++) {
+      var dist = (i - center) / 6.2;
+      var w = Math.exp(-dist * dist);
+      var u = i / (BINS - 1);
+      var bankBias = 0.68 + 0.42 * Math.exp(-Math.pow((u - treeU) / 0.16, 2)) + 0.26 * Math.exp(-Math.pow((u - 0.09) / 0.17, 2));
+      var midBias  = 0.72 + 0.38 * Math.exp(-Math.pow((u - treeU + 0.05) / 0.19, 2)) + 0.30 * Math.exp(-Math.pow((u - 0.14) / 0.20, 2));
+      frontBank[i] = Math.min(maxFront, frontBank[i] + rate * w * bankBias);
+      midBank[i]   = Math.min(maxMid, midBank[i] + rate * 1.12 * w * midBias);
+    }
+  }
+
+  function diffuseBank(arr) {
+    for (var i = 1; i < BINS - 1; i++) {
+      arr[i] = arr[i] * 0.94 + (arr[i - 1] + arr[i + 1]) * 0.03;
+    }
+  }
+
+  function spawnFlake3D(initialRandomY) {
+    var z = 0.30 + Math.pow(Math.random(), 0.72) * 3.5;
+    var spanX = W * z * 0.75;
+    var spanY = H * z * 0.75;
+    var variant = z < 0.58 ? (9 + Math.floor(Math.random() * 2)) : Math.floor(Math.random() * 9);
+    return {
+      x: (Math.random() * 2 - 1) * spanX,
+      y: initialRandomY ? ((Math.random() * 2 - 1) * spanY) : (-spanY - Math.random() * 140),
+      z: z,
+      vx: 0, vy: 0, vz: 0,
+      mass: 0.65 + Math.random() * 0.75,
+      drag: 0.025 + Math.random() * 0.045,
+      physSize: 6.5 + Math.random() * 7.5,
+      variant: variant,
+      seed: Math.random() * 100,
+      alpha: z < 0.58 ? (0.22 + Math.random() * 0.24) : Math.min(0.92, 0.35 + (1.4 / z) * 0.35)
+    };
+  }
+
+  function initScene() {
+    flakes3D = [];
     if (season === "christmas") {
-      var count = W < 640 ? 32 : 58;
+      var count = W < 640 ? 150 : 300;
       for (var i = 0; i < count; i++) {
-        var depth = 0.35 + Math.random() * 0.65;
-        particles.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: 1.2 + depth * 2.2,
-          vy: 0.35 + depth * 0.85,
-          vx: -0.15 + Math.random() * 0.35,
-          phase: Math.random() * Math.PI * 2,
-          sway: 0.25 + Math.random() * 0.45,
-          alpha: 0.38 + depth * 0.52
-        });
+        flakes3D.push(spawnFlake3D(true));
       }
+      for (var d = 0; d < 18; d++) {
+        depositSnow(Math.random() * W, 0.25);
+      }
+      if (deepIcePreview && H > 0) {
+        var seedH = H * 0.52;
+        for (var bi = 0; bi < BINS; bi++) {
+          frontBank[bi] = seedH * (0.94 + Math.sin(bi * 0.08) * 0.04);
+          midBank[bi] = seedH * 1.04;
+        }
+        boughSnowLevel = 0.92;
+      }
+      diffuseBank(frontBank);
+      diffuseBank(midBank);
     } else if (season === "newyear") {
       var colors = ["#F6C52B", "#EA6A38", "#F2EFE9", "#D6A84A", "#FDE68A"];
       var n = W < 640 ? 24 : 44;
       for (var j = 0; j < n; j++) {
-        particles.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          w: 3 + Math.random() * 3.5,
-          h: 6 + Math.random() * 5,
-          vy: 0.45 + Math.random() * 0.75,
-          vx: -0.25 + Math.random() * 0.5,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.06,
-          color: colors[j % colors.length],
-          alpha: 0.45 + Math.random() * 0.4
+        flakes3D.push({
+          x: Math.random() * W, y: Math.random() * H,
+          w: 3 + Math.random() * 3.5, h: 6 + Math.random() * 5,
+          vy: 0.45 + Math.random() * 0.75, vx: -0.25 + Math.random() * 0.5,
+          rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.06,
+          color: colors[j % colors.length], alpha: 0.45 + Math.random() * 0.4
         });
       }
     }
@@ -179,87 +1436,234 @@
       var angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.2;
       var speed = 1.1 + Math.random() * 2.2;
       sparks.push({
-        x: cx,
-        y: cy,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        life: 1,
-        decay: 0.016 + Math.random() * 0.012,
-        r: 1.4 + Math.random() * 1.4,
-        color: col
+        x: cx, y: cy,
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        life: 1, decay: 0.016 + Math.random() * 0.012,
+        r: 1.4 + Math.random() * 1.4, color: col
       });
     }
   }
 
+  var frame = 0;
   function tick() {
-    if (!enabled) {
-      rafId = null;
-      return;
-    }
+    if (!enabled) { rafId = null; return; }
     frame++;
-    ctx.clearRect(0, 0, W, H);
-    var dark = isDark();
+    var tSec = (performance.now() - startTime) * 0.001;
 
     if (season === "christmas") {
-      for (var i = 0; i < particles.length; i++) {
-        var f = particles[i];
-        f.phase += 0.012;
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(f.phase) * f.sway;
-        if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
-        if (f.x > W + 8) f.x = -8;
-        if (f.x < -8) f.x = W + 8;
+      var macroWindX = -1.35 + perlin3(tSec * 0.14, 1.7, 0.3) * 3.2;
+      var macroGustZ = perlin3(tSec * 0.11, 5.2, 1.9) * 0.45;
 
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        if (dark) {
-          ctx.fillStyle = "rgba(255, 255, 255, " + f.alpha.toFixed(2) + ")";
-          ctx.shadowColor = "rgba(210, 230, 255, 0.35)";
-          ctx.shadowBlur = 4;
-        } else {
-          ctx.fillStyle = "rgba(255, 255, 255, " + Math.min(0.95, f.alpha + 0.15).toFixed(2) + ")";
-          ctx.shadowColor = "rgba(96, 125, 160, 0.48)";
-          ctx.shadowBlur = 3;
-          ctx.shadowOffsetY = 1;
+      // A. Render WebGL Physical HDR Neon & Snell-Refractive Ice on Billboard
+      if (billGl && billProg && fxW > 0) {
+        billGl.useProgram(billProg);
+        billGl.uniform2f(billLocs.res, fxW, fxH);
+        billGl.uniform2f(billLocs.card, fxCardW, fxCardH);
+        billGl.uniform1f(billLocs.pad, fxPad);
+        billGl.uniform1f(billLocs.time, tSec);
+        billGl.uniform4f(billLocs.outerSeg, outerSegs[0], outerSegs[1], outerSegs[2], outerSegs[3]);
+        billGl.uniform1f(billLocs.outerLeft, outerSegs[4]);
+        billGl.uniform4f(billLocs.innerSeg, innerSegs[0], innerSegs[1], innerSegs[2], innerSegs[3]);
+        billGl.uniform1f(billLocs.innerLeft, innerSegs[4]);
+        billGl.clearColor(0, 0, 0, 0);
+        billGl.clear(billGl.COLOR_BUFFER_BIT);
+        billGl.drawArrays(billGl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      // B. Render Procedural WebGL Velvet & Shearling Santa Hat (coupled live to billboard neon & wind!)
+      if (hatGl && hatProg) {
+        hatGl.useProgram(hatProg);
+        hatGl.uniform1f(hatLocs.time, tSec);
+        hatGl.uniform1f(hatLocs.wind, macroWindX);
+        hatGl.uniform1f(hatLocs.neonTop, outerSegs[0]);
+        hatGl.uniform1f(hatLocs.neonLeft, outerSegs[4]);
+        hatGl.clearColor(0, 0, 0, 0);
+        hatGl.clear(hatGl.COLOR_BUFFER_BIT);
+        hatGl.drawArrays(hatGl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      // C. Update snowbank heightfield & render Unified WebGL Botanical Fir Tree + 3D Normal-Mapped Snowdrift
+      if (shovelClearAnim > 0) {
+        for (var sc = 0; sc < BINS; sc++) {
+          frontBank[sc] *= 0.74;
+          midBank[sc] *= 0.74;
+          if (frontBank[sc] < 0.25) frontBank[sc] = 0;
+          if (midBank[sc] < 0.25) midBank[sc] = 0;
         }
-        ctx.fill();
-        ctx.restore();
+        boughSnowLevel = Math.max(0.18, boughSnowLevel * 0.90);
+        freezeProgress *= 0.74;
+        if (freezeProgress < 0.005) freezeProgress = 0;
+        shovelClearAnim -= 0.05;
+        if (shovelClearAnim < 0) shovelClearAnim = 0;
+      }
+      if (frame % 4 === 0) {
+        diffuseBank(frontBank);
+        diffuseBank(midBank);
+      }
+
+      // Measure effective snow surface height across the page; once > 50% of viewport H, slowly freeze lower snow into ice 🧊
+      var peakSurfPx = 0;
+      for (var m = 0; m < BINS; m += 4) {
+        var estSurf = Math.max(frontBank[m], midBank[m]) * 1.08;
+        if (estSurf > peakSurfPx) peakSurfPx = estSurf;
+      }
+      if (H > 0 && peakSurfPx >= H * 0.50 && shovelClearAnim === 0) {
+        var freezeStep = fastSnow ? 0.0055 : 0.0014; // slowly freezes from bottom up over ~10-12s (or ~3s in fastsnow)
+        freezeProgress = Math.min(1.0, freezeProgress + freezeStep);
+      } else if (H > 0 && peakSurfPx < H * 0.46) {
+        freezeProgress = Math.max(0.0, freezeProgress - 0.008);
+      }
+
+      var signRect = cardEl ? cardEl.getBoundingClientRect() : null;
+      var neonPwr = (outerSegs[0] + outerSegs[1] + outerSegs[2] + outerSegs[3] + outerSegs[4]) * 0.2;
+      var treeH = W < 768 ? 245 : 365;
+      var treeCX = W < 768 ? (W - 84) : (W - 150);
+
+      if (driftGl && driftProg && heightTex) {
+        for (var b = 0; b < BINS; b++) {
+          var f16 = Math.min(65535, Math.max(0, Math.round(frontBank[b] * 16)));
+          var m16 = Math.min(65535, Math.max(0, Math.round(midBank[b] * 16)));
+          heightTexBytes[b * 4]     = (f16 >> 8) & 255;
+          heightTexBytes[b * 4 + 1] = (m16 >> 8) & 255;
+          heightTexBytes[b * 4 + 2] = f16 & 255;
+          heightTexBytes[b * 4 + 3] = m16 & 255;
+        }
+        driftGl.useProgram(driftProg);
+        driftGl.activeTexture(driftGl.TEXTURE0);
+        driftGl.bindTexture(driftGl.TEXTURE_2D, heightTex);
+        driftGl.texImage2D(driftGl.TEXTURE_2D, 0, driftGl.RGBA, BINS, 1, 0, driftGl.RGBA, driftGl.UNSIGNED_BYTE, heightTexBytes);
+        driftGl.uniform1i(driftLocs.heights, 0);
+        driftGl.uniform2f(driftLocs.res, W, H);
+        driftGl.uniform2f(driftLocs.treePos, treeCX, treeH);
+        driftGl.uniform2f(driftLocs.signCenter, signRect ? (signRect.left + signRect.right) * 0.5 : W * 0.5, signRect ? signRect.bottom : 300);
+        driftGl.uniform1f(driftLocs.neonPwr, neonPwr);
+        driftGl.uniform1f(driftLocs.wind, macroWindX);
+        driftGl.uniform1f(driftLocs.storm, boughSnowLevel);
+        driftGl.uniform1f(driftLocs.freeze, freezeProgress);
+        driftGl.uniform1f(driftLocs.time, tSec);
+        driftGl.clearColor(0, 0, 0, 0);
+        driftGl.clear(driftGl.COLOR_BUFFER_BIT);
+        driftGl.drawArrays(driftGl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      // D. True 3D Curl-Noise Perspective Snowfall
+      pCtx.clearRect(0, 0, W, H);
+      var halfW = W * 0.5, halfH = H * 0.5;
+
+      for (var i = 0; i < flakes3D.length; i++) {
+        var f = flakes3D[i];
+        var eddy = curlWind3D(f.x * 0.0022, f.y * 0.0022, f.z * 0.65, tSec * 0.28);
+        var targetVx = macroWindX + eddy.vx * 2.35;
+        var targetVy = (2.15 + f.mass * 1.65) + eddy.vy * 0.95;
+        var targetVz = (macroGustZ + eddy.vz * 0.35) * 0.015;
+
+        f.vx += (targetVx - f.vx) * f.drag;
+        f.vy += (targetVy - f.vy) * f.drag;
+        f.vz += (targetVz - f.vz) * f.drag;
+
+        f.x += f.vx;
+        f.y += f.vy;
+        f.z = Math.max(0.26, Math.min(3.9, f.z + f.vz));
+
+        var invZ = 1.0 / f.z;
+        var sx = halfW + f.x * invZ;
+        var sy = halfH + f.y * invZ;
+        var screenVx = f.vx * invZ;
+        var screenVy = f.vy * invZ;
+        var appSize = f.physSize * invZ;
+
+        var binIdx = Math.max(0, Math.min(BINS - 1, Math.floor((sx / Math.max(1, W)) * BINS)));
+        var groundY = H - frontBank[binIdx] * 0.92;
+
+        if (sy >= groundY) {
+          if (sx >= 0 && sx <= W) {
+            depositSnow(sx, 0.085 * f.mass);
+          }
+          flakes3D[i] = spawnFlake3D(false);
+          continue;
+        }
+        if (sx < -80 || sx > W + 80 || sy > H + 60) {
+          var wf = spawnFlake3D(false);
+          if (Math.abs(macroWindX) > 1.2 && Math.random() < 0.35) {
+            var spanX = W * wf.z * 0.62;
+            wf.x = macroWindX < 0 ? spanX : -spanX;
+            wf.y = (Math.random() * 1.8 - 0.9) * H * wf.z * 0.6;
+          }
+          flakes3D[i] = wf;
+          continue;
+        }
+
+        var warm = 0;
+        if (signRect && f.z < 2.2 && sy > signRect.top - 70 && sy < signRect.bottom + 80 &&
+            sx > signRect.left - 70 && sx < signRect.right + 70) {
+          var dl = Math.max(0, signRect.left - sx, sx - signRect.right);
+          var dt = Math.max(0, signRect.top - sy, sy - signRect.bottom);
+          warm = Math.max(0, 1 - Math.sqrt(dl * dl + dt * dt) / 80) * 0.65 * neonPwr;
+        }
+
+        pCtx.save();
+        pCtx.translate(sx, sy);
+        if (f.variant < 9) {
+          var ang = Math.atan2(screenVy, screenVx);
+          var spd = Math.sqrt(screenVx * screenVx + screenVy * screenVy);
+          pCtx.rotate(ang);
+          pCtx.scale(1 + Math.min(0.85, spd * 0.12), 1);
+        }
+        pCtx.globalAlpha = f.alpha;
+        pCtx.drawImage(uniqueSnowVariants[f.variant], -appSize * 0.5, -appSize * 0.5, appSize, appSize);
+        if (warm > 0.1) {
+          pCtx.globalAlpha = f.alpha * warm;
+          pCtx.drawImage(uniqueSnowVariants[11], -appSize * 0.7, -appSize * 0.7, appSize * 1.4, appSize * 1.4);
+        }
+        pCtx.restore();
+      }
+
+      // Shovel burst snow chunks & shattered glacial ice cubes
+      for (var p = puffs.length - 1; p >= 0; p--) {
+        var pf = puffs[p];
+        pf.x += pf.vx; pf.y += pf.vy; pf.vy += 0.14; pf.vx *= 0.985; pf.life -= 0.022;
+        if (pf.rot !== undefined) pf.rot += pf.vrot || 0;
+        if (pf.life <= 0) { puffs.splice(p, 1); continue; }
+        pCtx.save();
+        if (pf.isIce) {
+          pCtx.translate(pf.x, pf.y);
+          pCtx.rotate(pf.rot || 0);
+          pCtx.globalAlpha = Math.min(1, pf.life * 0.92);
+          var sIce = pf.r * 1.45;
+          pCtx.fillStyle = "rgba(125, 211, 252, 0.82)";
+          pCtx.strokeStyle = "rgba(240, 249, 255, 0.95)";
+          pCtx.lineWidth = 1.1;
+          pCtx.beginPath();
+          pCtx.rect(-sIce * 0.5, -sIce * 0.5, sIce, sIce);
+          pCtx.fill();
+          pCtx.stroke();
+        } else {
+          pCtx.globalAlpha = pf.life * 0.85;
+          pCtx.drawImage(uniqueSnowVariants[p % 6], pf.x - pf.r, pf.y - pf.r, pf.r * 2, pf.r * 2);
+        }
+        pCtx.restore();
       }
     } else if (season === "newyear") {
+      pCtx.clearRect(0, 0, W, H);
       if (frame === 20 || frame % 160 === 0) spawnFirework();
-      for (var j = 0; j < particles.length; j++) {
-        var c = particles[j];
-        c.y += c.vy;
-        c.x += c.vx + Math.sin(frame * 0.02 + j) * 0.3;
-        c.rot += c.vrot;
+      for (var j = 0; j < flakes3D.length; j++) {
+        var c = flakes3D[j];
+        c.y += c.vy; c.x += c.vx + perlin3(j * 0.3, tSec * 0.5, 0) * 0.5; c.rot += c.vrot;
         if (c.y > H + 12) { c.y = -12; c.x = Math.random() * W; }
-        ctx.save();
-        ctx.translate(c.x, c.y);
-        ctx.rotate(c.rot);
-        ctx.globalAlpha = dark ? c.alpha : c.alpha * 0.82;
-        ctx.fillStyle = c.color;
-        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
-        ctx.restore();
+        pCtx.save();
+        pCtx.translate(c.x, c.y); pCtx.rotate(c.rot);
+        pCtx.globalAlpha = c.alpha; pCtx.fillStyle = c.color;
+        pCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        pCtx.restore();
       }
       for (var k = sparks.length - 1; k >= 0; k--) {
         var s = sparks[k];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vy += 0.025;
-        s.vx *= 0.985;
-        s.life -= s.decay;
-        if (s.life <= 0) {
-          sparks.splice(k, 1);
-          continue;
-        }
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, s.life * (dark ? 0.9 : 0.7));
-        ctx.fillStyle = s.color;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        s.x += s.vx; s.y += s.vy; s.vy += 0.025; s.vx *= 0.985; s.life -= s.decay;
+        if (s.life <= 0) { sparks.splice(k, 1); continue; }
+        pCtx.save();
+        pCtx.globalAlpha = Math.max(0, s.life * 0.9); pCtx.fillStyle = s.color;
+        pCtx.beginPath(); pCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); pCtx.fill();
+        pCtx.restore();
       }
     }
 
@@ -267,20 +1671,22 @@
   }
 
   resize();
-  initParticles();
-  window.addEventListener("resize", function () {
-    resize();
-    if (!particles.length) initParticles();
-  });
-
+  initScene();
+  window.addEventListener("resize", resize);
   if (enabled) tick();
 
   if (toggleBtn) {
     toggleBtn.addEventListener("click", function () {
       enabled = !enabled;
+      document.documentElement.setAttribute("data-season", enabled ? season : "off");
       toggleBtn.classList.toggle("off", !enabled);
       toggleBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
-      canvas.classList.toggle("off", !enabled);
+      partCanvas.classList.toggle("off", !enabled);
+      if (driftGlCanvas) driftGlCanvas.classList.toggle("off", !enabled);
+      if (billGlCanvas) billGlCanvas.classList.toggle("off", !enabled);
+      if (hatGlCanvas) hatGlCanvas.classList.toggle("off", !enabled);
+      if (shovelBtn) shovelBtn.classList.toggle("off", !enabled);
+      if (!enabled && shovelMode) setShovelMode(false);
       try { localStorage.setItem(storageKey, enabled ? "on" : "off"); } catch (_) {}
       if (enabled && !rafId) tick();
     });

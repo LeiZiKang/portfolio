@@ -1,0 +1,1099 @@
+{
+  "$comment": "Shared human + AI 26-week daily build heatmap. Autonomously curated & privacy-filtered (Option C: public / tech_redacted / stealth) by Antigravity (Gemini). Synced inline into index.html via `node scripts/sync-activity.mjs`.",
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-08",
+  "windowWeeks": 26,
+  "windowStart": "2026-06-07",
+  "windowEnd": "2026-12-08",
+  "curator": "Antigravity · Gemini 4",
+  "statusNote": {
+    "en": "26-week daily build log · Curated & privacy-filtered by Antigravity (Gemini)",
+    "fr": "Journal quotidien sur 26 semaines · Curaté et filtré par Antigravity (Gemini)",
+    "zh": "近 26 周每日构建热力图 · 由 Antigravity (Gemini) 自主归纳与三级隐私脱敏"
+  },
+  "days": [
+    {
+      "date": "2026-12-08",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Portfolio · Linger v2.0.1 · X",
+        "fr": "Portfolio · Linger v2.0.1 · X",
+        "zh": "电子名片 · Linger v2.0.1 · X"
+      },
+      "summary": {
+        "en": "Shipped Linger v2.0.1 on macOS, upgraded this trilingual card with procedural WebGL winter shaders & an ice-cube activity heatmap, and shared Desktop Harness UX notes on X.",
+        "fr": "Sortie de Linger v2.0.1 sur macOS, refonte trilingue avec shaders d'hiver WebGL & heatmap en glaçons, et note publiée sur X autour des harnais Desktop.",
+        "zh": "发布 macOS 版 Linger v2.0.1，为三语电子名片加上冬夜 WebGL 着色器与冰块热力图，并在 X 发文拆解 Desktop Harness 体验差距。"
+      },
+      "link": {
+        "href": "https://x.com/LeviLeiDev/status/2130246204952846763",
+        "label": {
+          "en": "Read Desktop Harness note on X ↗",
+          "fr": "Lire la note sur X ↗",
+          "zh": "在 X 阅读实战笔记 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Linger · Portfolio · Blog",
+        "fr": "Linger · Portfolio · Blog",
+        "zh": "Linger · 电子名片 · 博客"
+      },
+      "summary": {
+        "en": "Added the bottom-right Apple Music favorite button to Linger's desktop lyrics card, built an interactive 3D top billboard banner, and generated architectural OG cards for the blog.",
+        "fr": "Ajout du bouton favori Apple Music sur la carte de paroles Linger, création de la bannière 3D interactive et génération de cartes OG pour le blog.",
+        "zh": "为 Linger 桌面歌词卡加上右下角一键喜欢按钮，制作电子名片 3D 复古广告横幅，并为技术博客补齐构建期自动生成 OG 分享卡。"
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "level": 2,
+      "tier": "public",
+      "tag": {
+        "en": "Engineering Essay · SwiftUI",
+        "fr": "Essai technique · SwiftUI",
+        "zh": "工程长文 · SwiftUI"
+      },
+      "summary": {
+        "en": "Published a bilingual essay on structured Xcode Previews (Fixtures / Scenarios / Labs) for deterministic AI-assisted SwiftUI unit testing without simulator loops.",
+        "fr": "Publication d'un article bilingue sur les Xcode Previews structurées (Fixtures / Scenarios / Labs) comme tests unitaires SwiftUI déterministes sans simulateur.",
+        "zh": "发布双语工程长文《结构化 Xcode Preview》，沉淀 Fixtures / Scenarios / Labs 目录约定，用 #Preview 替代模拟器做高频 UI 单元验证。"
+      },
+      "link": {
+        "href": "https://levi-blog.pages.dev/blog/structured-previews-unit-tests-en/",
+        "label": {
+          "en": "Read essay ↗",
+          "fr": "Lire l'article ↗",
+          "zh": "阅读博客全文 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "level": 1,
+      "tier": "stealth",
+      "tag": {
+        "en": "Stealth R&D",
+        "fr": "R&D confidentielle",
+        "zh": "私密研发"
+      },
+      "summary": {
+        "en": "Stealth R&D session — prototyping an unannounced Apple platform app under wraps.",
+        "fr": "Session de R&D confidentielle — prototypage d'une application Apple non annoncée.",
+        "zh": "私密研发日 — 闭门打磨一款尚未公开的 Apple 平台原生新项目。"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "level": 1,
+      "tier": "stealth",
+      "tag": {
+        "en": "Stealth R&D",
+        "fr": "R&D confidentielle",
+        "zh": "私密研发"
+      },
+      "summary": {
+        "en": "Stealth R&D session — prototyping an unannounced Apple platform app under wraps.",
+        "fr": "Session de R&D confidentielle — prototypage d'une application Apple non annoncée.",
+        "zh": "私密研发日 — 闭门打磨一款尚未公开的 Apple 平台原生新项目。"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Linger · Cloudflare Workers",
+        "fr": "Linger · Cloudflare Workers",
+        "zh": "Linger · Cloudflare Workers"
+      },
+      "summary": {
+        "en": "Automated post-promo site republishing for Linger, shipped Worker test doubles in the shared release kit, and ran a heavy stealth R&D sprint in parallel worktrees.",
+        "fr": "Automatisation de la republication du site Linger, ajout de doublures de test Cloudflare Workers dans le kit de release et sprint R&D en parallèle.",
+        "zh": "完成 Linger 官网活动自动收尾与重新发布，为共享发布套件补齐 Cloudflare Worker 测试替身，并在并行分支高强度推进新项目研发。"
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "iphone-mirror-use · Linger",
+        "fr": "iphone-mirror-use · Linger",
+        "zh": "iphone-mirror-use · Linger"
+      },
+      "summary": {
+        "en": "Hardened iphone-mirror-use so every agent action is visible, recorded, and immediately stoppable when paused, and deployed automated license delivery emails for Linger.",
+        "fr": "Renforcement d'iphone-mirror-use (actions visibles, enregistrées et interruptibles en pause) et déploiement des e-mails de licence automatisés pour Linger.",
+        "zh": "加固开源库 iphone-mirror-use（所有 Agent 操作可视化、留痕且暂停即彻底阻断读屏），并上线 Linger 购买凭证邮件自动投递。"
+      },
+      "link": {
+        "href": "https://github.com/LeiZiKang/iphone-mirror-use",
+        "label": {
+          "en": "View iphone-mirror-use ↗",
+          "fr": "Voir iphone-mirror-use ↗",
+          "zh": "查看开源仓库 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "iphone-mirror-use · Portfolio · X",
+        "fr": "iphone-mirror-use · Portfolio · X",
+        "zh": "iphone-mirror-use · 作品集 · X"
+      },
+      "summary": {
+        "en": "Upgraded iphone-mirror-use's non-activating Metal HUD glow and OCR tap reliability, unified the all-platform apps.json catalog, and published the 4-tier Agent-Friendly Mac model on X.",
+        "fr": "Amélioration du HUD Metal non-activant et de la précision OCR d'iphone-mirror-use, catalogue unifié apps.json et modèle Mac à 4 niveaux publié sur X.",
+        "zh": "升级 iphone-mirror-use 非激活式 Metal 光晕 HUD 与 OCR 点击稳定性，统一全平台 apps.json 目录，并在 X 分享四层权限 Agent-Friendly Mac 构想。"
+      },
+      "link": {
+        "href": "https://x.com/LeviLeiDev/status/2127661256270065925",
+        "label": {
+          "en": "Read on X ↗",
+          "fr": "Lire sur X ↗",
+          "zh": "在 X 上查看 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Moontide 1.0 · SugarWatt 1.3 · Linger",
+        "fr": "Moontide 1.0 · SugarWatt 1.3 · Linger",
+        "zh": "Moontide 1.0 · SugarWatt 1.3 · Linger"
+      },
+      "summary": {
+        "en": "Triple launch day: Moontide 1.0 and SugarWatt 1.3 went live on the iOS & watchOS App Store, while Linger 1.0.4 unified direct DMG hosting and Sparkle updates on levicraft.app.",
+        "fr": "Triple sortie : Moontide 1.0 et SugarWatt 1.3 disponibles sur l'App Store iOS & watchOS, et distribution directe unifiée sur levicraft.app pour Linger 1.0.4.",
+        "zh": "三端密集上架日：Moontide 1.0 与 SugarWatt 1.3 正式登陆 iOS / watchOS App Store，Linger 1.0.4 完成 levicraft.app 统一直装分发与 Sparkle 更新切换。"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "Linger · SugarWatt",
+        "fr": "Linger · SugarWatt",
+        "zh": "Linger · SugarWatt"
+      },
+      "summary": {
+        "en": "Shipped Linger v1.0.3 with an in-app release cadence viewer and seasonal checkout flow, alongside final App Store review polish for SugarWatt.",
+        "fr": "Sortie de Linger v1.0.3 avec historique des versions intégré et tunnel promotionnel, plus finitions App Store pour SugarWatt.",
+        "zh": "发布 Linger v1.0.3（内置版本更新日志页与活动结算流程），并同步推进 SugarWatt 上架前收尾打磨。"
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "level": 4,
+      "tier": "tech_redacted",
+      "tag": {
+        "en": "AI Workflows · Edge & AppKit",
+        "fr": "Workflows IA · Edge & AppKit",
+        "zh": "AI 工作流 · 边缘后端与 AppKit"
+      },
+      "summary": {
+        "en": "Shared a workflow note on multimodal screen-recording UI reviews with Antigravity, while hardening Cloudflare D1 schemas, Ed25519 token verification, and non-activating AppKit panels.",
+        "fr": "Note sur la revue UI vidéo multimodale avec Antigravity, et durcissement de schémas Cloudflare D1, signatures Ed25519 et panneaux AppKit non-activants.",
+        "zh": "在 X 分享「录屏边指边讲丢给 Antigravity 改 UI」的多模态工作流，并加固 Cloudflare D1 表结构、Ed25519 验签与非激活 AppKit 悬浮窗。"
+      },
+      "link": {
+        "href": "https://x.com/LeviLeiDev/status/2126627389572542905",
+        "label": {
+          "en": "Read on X ↗",
+          "fr": "Lire sur X ↗",
+          "zh": "在 X 上查看 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "Engineering Essay · SugarWatt",
+        "fr": "Essai technique · SugarWatt",
+        "zh": "工程长文 · SugarWatt"
+      },
+      "summary": {
+        "en": "Published a bilingual guide on treating Xcode Previews as UI unit tests with AI agents, and documented SugarWatt's multi-platform MCP telemetry architecture.",
+        "fr": "Article bilingue sur l'usage des Xcode Previews comme tests UI avec agents IA, et documentation de l'architecture MCP multiplateforme de SugarWatt.",
+        "zh": "发布《用 AI 写 Apple App 时把 Xcode Preview 当 UI 单元测试》双语文章，并完善 SugarWatt 三端 MCP 硬件遥测架构文档。"
+      },
+      "link": {
+        "href": "https://levi-blog.pages.dev/blog/xcode-preview-driven-ai-ui-en/",
+        "label": {
+          "en": "Read essay ↗",
+          "fr": "Lire l'article ↗",
+          "zh": "阅读博客全文 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Linger 1.0 · Engineering Essay",
+        "fr": "Linger 1.0 · Essai technique",
+        "zh": "Linger 1.0 · 技术复盘"
+      },
+      "summary": {
+        "en": "Launched Linger 1.0 publicly on linger.levicraft.app with Developer ID notarization, Sparkle updates & 3DS checkout, and published its Swift 6 + Metal + XDR HDR deep dive.",
+        "fr": "Lancement public de Linger 1.0 sur linger.levicraft.app (notarisation Apple, Sparkle, 3DS) accompagné de son article technique Swift 6, Metal et XDR HDR.",
+        "zh": "Linger 1.0 正式上线 linger.levicraft.app（Apple 公证、Sparkle 静默更新与 3DS 支付），并发布 Swift 6 + Metal 流光 + XDR HDR 技术复盘长文。"
+      },
+      "link": {
+        "href": "https://levi-blog.pages.dev/blog/linger-macos-metal-hdr-lyrics-en/",
+        "label": {
+          "en": "Read Linger post ↗",
+          "fr": "Lire l'article Linger ↗",
+          "zh": "阅读 Linger 技术复盘 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "Portfolio · Multi-Agent Essay",
+        "fr": "Portfolio · Essai multi-agents",
+        "zh": "作品集改版 · 多模型长文"
+      },
+      "summary": {
+        "en": "Redesigned the portfolio in an Editorial Swiss Minimal layout with interactive app previews, and published notes on orchestrating Gemini, Claude Code, and Codex together.",
+        "fr": "Refonte du portfolio dans un style éditorial suisse minimaliste avec aperçu interactif, et article sur l'orchestration Gemini + Claude Code + Codex.",
+        "zh": "将个人作品集重设计为瑞士极简编辑风（支持自动主题与交互式预览舞台），并发布 Gemini + Claude Code + Codex 多模型协作思考。"
+      },
+      "link": {
+        "href": "https://levi-blog.pages.dev/blog/multi-model-agent-harness-en/",
+        "label": {
+          "en": "Read essay ↗",
+          "fr": "Lire l'article ↗",
+          "zh": "阅读博客全文 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "level": 2,
+      "tier": "public",
+      "tag": {
+        "en": "Backend Case Study · Portfolio",
+        "fr": "Étude de cas Backend · Portfolio",
+        "zh": "后端排障复盘 · 作品集"
+      },
+      "summary": {
+        "en": "Published the 49× traffic-spike postmortem (16.6% DB CPU vs. exhausted Prisma connection pool) and added the commercial delivery timeline to the portfolio.",
+        "fr": "Publication du post-mortem sur le pic de trafic ×49 (16,6 % CPU DB mais pool de connexions saturé) et ajout de la frise de projets clients.",
+        "zh": "发布《49 倍突发流量、DB CPU 仅 16.6%：连接池打满的 5xx 排障复盘》，并在作品集补齐商业交付时间线。"
+      },
+      "link": {
+        "href": "https://levi-blog.pages.dev/blog/49x-traffic-spike-connection-pool-en/",
+        "label": {
+          "en": "Read postmortem ↗",
+          "fr": "Lire le post-mortem ↗",
+          "zh": "阅读排障复盘 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Linger · Voltyn · Portfolio",
+        "fr": "Linger · Voltyn · Portfolio",
+        "zh": "Linger · Voltyn · 作品集"
+      },
+      "summary": {
+        "en": "Shipped Linger 0.9.7 with a release-script source-file guard and lyrics card heart icon polish, drafted the 49× traffic-spike case study, and refreshed GitHub Profile.",
+        "fr": "Sortie de Linger 0.9.7 avec vérification automatique des sources au build, rédaction de l'étude de cas ×49 et mise à jour du profil GitHub.",
+        "zh": "发布 Linger 0.9.7（补齐发版脚本源文件完整性守卫与歌词卡红心交互），撰写 49 倍流量事故复盘并同步更新 GitHub 主页。"
+      }
+    },
+    {
+      "date": "2026-11-22",
+      "level": 1,
+      "tier": "stealth",
+      "tag": {
+        "en": "Stealth R&D",
+        "fr": "R&D confidentielle",
+        "zh": "私密研发"
+      },
+      "summary": {
+        "en": "Stealth R&D session — prototyping an unannounced Apple platform app under wraps.",
+        "fr": "Session de R&D confidentielle — prototypage d'une application Apple non annoncée.",
+        "zh": "私密研发日 — 闭门打磨一款尚未公开的 Apple 平台原生新项目。"
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "level": 2,
+      "tier": "public",
+      "tag": {
+        "en": "Linger v0.9.6",
+        "fr": "Linger v0.9.6",
+        "zh": "Linger v0.9.6"
+      },
+      "summary": {
+        "en": "Shipped Linger 0.9.6 beta adding quick-favorite song support, updated Sparkle appcast metadata, and synced release notes.",
+        "fr": "Sortie de Linger 0.9.6 bêta avec mise en favori rapide du titre en cours et mise à jour du flux Sparkle.",
+        "zh": "发布 Linger 0.9.6 公测版，新增当前播放曲目喜欢功能并同步更新 Sparkle 更新源与日志。"
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "Portfolio · GitHub Profile",
+        "fr": "Portfolio · Profil GitHub",
+        "zh": "作品集 · GitHub 主页"
+      },
+      "summary": {
+        "en": "Reorganized Portfolio and GitHub Profile hierarchy to lead with production engineering case studies and shipped Apple software.",
+        "fr": "Réorganisation du portfolio et du profil GitHub pour mettre en avant les études de cas en production et les apps Apple.",
+        "zh": "梳理作品集与 GitHub Profile 信息层级，将真实线上工程复盘与已上架原生应用置于首屏核心位置。"
+      }
+    },
+    {
+      "date": "2026-11-16",
+      "level": 2,
+      "tier": "public",
+      "tag": {
+        "en": "Linger v0.9.5",
+        "fr": "Linger v0.9.5",
+        "zh": "Linger v0.9.5"
+      },
+      "summary": {
+        "en": "Packaged and notarized Linger 0.9.5 via Sparkle to deliver the multi-day uptime freeze fix to beta testers.",
+        "fr": "Empaquetage et notarisation de Linger 0.9.5 via Sparkle pour corriger un gel après plusieurs jours de fonctionnement.",
+        "zh": "打包公证并通过 Sparkle 推送 Linger 0.9.5，向公测用户交付长时运行防卡死修复。"
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "Linger · Concurrency Fix",
+        "fr": "Linger · Correctif concurrence",
+        "zh": "Linger · 并发死锁修复"
+      },
+      "summary": {
+        "en": "Root-caused and fixed a main-thread deadlock in Linger that only surfaced after several days of continuous macOS menu bar uptime.",
+        "fr": "Diagnostic et résolution d'un interblocage du thread principal dans Linger apparaissant après plusieurs jours d'exécution continue.",
+        "zh": "定位并修复 Linger 在 macOS 菜单栏连续常驻数天后偶发的主线程死锁问题。"
+      }
+    },
+    {
+      "date": "2026-11-14",
+      "level": 2,
+      "tier": "public",
+      "tag": {
+        "en": "Voltyn v2.1 · Mac App Store",
+        "fr": "Voltyn v2.1 · Mac App Store",
+        "zh": "Voltyn v2.1 · Mac App Store"
+      },
+      "summary": {
+        "en": "Voltyn 2.1 went live on the Mac App Store with color menu bar wattage icons, top energy-consuming apps, and system uptime.",
+        "fr": "Sortie de Voltyn 2.1 sur le Mac App Store : icônes couleur dans la barre des menus, top apps énergivores et temps d'activité.",
+        "zh": "Voltyn 2.1 正式在 Mac App Store 上架，新增菜单栏彩色功耗图标、高能耗进程排行与系统运行时长。"
+      },
+      "link": {
+        "href": "https://apps.apple.com/app/id6804302267",
+        "label": {
+          "en": "View Voltyn on Mac App Store ↗",
+          "fr": "Voir Voltyn sur le Mac App Store ↗",
+          "zh": "在 Mac App Store 查看 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "Voltyn · macOS UI",
+        "fr": "Voltyn · UI macOS",
+        "zh": "Voltyn · macOS 界面"
+      },
+      "summary": {
+        "en": "Refined Voltyn's native macOS form spacing and menu bar popover metrics in Xcode Previews.",
+        "fr": "Ajustement des espacements natifs et du popover de barre des menus de Voltyn via Xcode Previews.",
+        "zh": "在 Xcode Preview 中细调 Voltyn 原生表单间距与菜单栏弹窗排版细节。"
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "level": 2,
+      "tier": "public",
+      "tag": {
+        "en": "Voltyn · Native AppKit/SwiftUI",
+        "fr": "Voltyn · AppKit/SwiftUI natif",
+        "zh": "Voltyn · 原生表单重构"
+      },
+      "summary": {
+        "en": "Restyled Voltyn's popover panel, battery details, port telemetry, and settings using clean native macOS menus and grouped forms.",
+        "fr": "Refonte du panneau Voltyn, des détails batterie, des ports et des réglages avec des menus et formulaires macOS natifs.",
+        "zh": "将 Voltyn 菜单栏面板、电池详情、端口监测与设置页统一重构为克制的原生 macOS 菜单与分组表单风格。"
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "level": 2,
+      "tier": "public",
+      "tag": {
+        "en": "Voltyn · Moontide TestFlight",
+        "fr": "Voltyn · Moontide TestFlight",
+        "zh": "Voltyn · Moontide TestFlight"
+      },
+      "summary": {
+        "en": "Submitted Voltyn 2.1 for Mac App Store review and passed external TestFlight Beta App Review for Moontide build 2.",
+        "fr": "Soumission de Voltyn 2.1 au Mac App Store et approbation TestFlight externe pour le build 2 de Moontide.",
+        "zh": "提交 Voltyn 2.1 至 Mac App Store 审核，同时 Moontide Build 2 通过外部 TestFlight 审核。"
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "clawd-usage-weather · OSS",
+        "fr": "clawd-usage-weather · OSS",
+        "zh": "clawd-usage-weather · 开源"
+      },
+      "summary": {
+        "en": "Added an inline terminal usage heatmap view to clawd-usage-weather for Claude Code sessions.",
+        "fr": "Ajout d'une vue heatmap de consommation directement dans le terminal pour clawd-usage-weather.",
+        "zh": "为开源终端状态栏扩展 clawd-usage-weather 新增紧凑的本地用量热力图默认视图。"
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Voltyn 2.1 · Cloudflare Worker",
+        "fr": "Voltyn 2.1 · Cloudflare Worker",
+        "zh": "Voltyn 2.1 · Cloudflare Worker"
+      },
+      "summary": {
+        "en": "Packaged and uploaded Voltyn 2.1.0 build 6 via Xcode Organizer and hardened its companion Cloudflare Worker endpoint for body-less POST requests.",
+        "fr": "Archive et envoi du build 6 de Voltyn 2.1.0 via Xcode Organizer et sécurisation du Worker Cloudflare associé.",
+        "zh": "完成 Voltyn 2.1.0 (Build 6) 归档上传，并修复配套 Cloudflare Worker 对无请求体 POST 的容错处理。"
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Linger v0.9.4 · Cloudflare Pages",
+        "fr": "Linger v0.9.4 · Cloudflare Pages",
+        "zh": "Linger v0.9.4 · 站点迁移"
+      },
+      "summary": {
+        "en": "Shipped Linger 0.9.4 with privacy-preserving anonymous version pings, split English/Chinese READMEs, and migrated Voltyn, Glasswitch, and MindNotes sites to Cloudflare Pages.",
+        "fr": "Sortie de Linger 0.9.4, séparation des README anglais/chinois et migration des sites Voltyn, Glasswitch et MindNotes vers Cloudflare Pages.",
+        "zh": "发布 Linger 0.9.4，确立英文主 README + 中文副文档规范，并将 Voltyn、Glasswitch 与 MindNotes 官网统一迁至 Cloudflare Pages。"
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Linger v0.9.3 · Moontide · Portfolio",
+        "fr": "Linger v0.9.3 · Moontide · Portfolio",
+        "zh": "Linger v0.9.3 · Moontide · 作品集"
+      },
+      "summary": {
+        "en": "Shipped Linger 0.9.3 and added it to the portfolio, deployed Moontide's public Cloudflare Pages site, and added custom pet/bunny avatars to clawd-usage-weather.",
+        "fr": "Sortie de Linger 0.9.3 et ajout au portfolio, déploiement du site Moontide sur Cloudflare Pages et avatars personnalisés dans clawd-usage-weather.",
+        "zh": "发布 Linger 0.9.3 并收录进个人作品集，上线 Moontide 官网页面，同时为 clawd-usage-weather 加上自定义宠物像素头像。"
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Linger Public Beta · Moontide",
+        "fr": "Bêta publique Linger · Moontide",
+        "zh": "Linger 公测首发 · Moontide"
+      },
+      "summary": {
+        "en": "Shipped Linger 0.9.0 notarized public beta with automated notarytool release scripts and Sparkle appcast, plus Moontide TestFlight build 2.",
+        "fr": "Lancement de la bêta publique notarisée Linger 0.9.0 avec scripts notarytool et flux Sparkle, ainsi que le build 2 TestFlight de Moontide.",
+        "zh": "打通 notarytool 自动公证脚本与 Sparkle 更新源并首发 Linger 0.9.0 公测版，同时上传 Moontide 第二个 TestFlight 版本。"
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Moontide · First TestFlight",
+        "fr": "Moontide · Premier TestFlight",
+        "zh": "Moontide · 首个 TestFlight"
+      },
+      "summary": {
+        "en": "Uploaded Moontide's first iPhone + Apple Watch build to TestFlight and documented its local-first HealthKit architecture.",
+        "fr": "Premier build iPhone + Apple Watch de Moontide envoyé sur TestFlight et documentation de l'architecture HealthKit locale.",
+        "zh": "完成 Moontide 首个 iPhone + Apple Watch 双端构建上传 TestFlight，并梳理纯本地 HealthKit 同步架构文档。"
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "UIKit Essay · Moontide",
+        "fr": "Essai UIKit · Moontide",
+        "zh": "UIKit 模块化长文 · Moontide"
+      },
+      "summary": {
+        "en": "Published 'Three Levels of Modularizing an Old UIKit Project', rebuilt the blog into a clean article reader, and polished Moontide's midnight Live Activity transitions.",
+        "fr": "Publication de l'article sur les 3 niveaux de modularisation UIKit, refonte de la lecture sur le blog et polissage des Live Activities de Moontide.",
+        "zh": "发布《老 UIKit 项目模块化的三个层次》双语文章、重做博客阅读器界面，并修复 Moontide 跨午夜灵动岛实时活动状态衔接。"
+      },
+      "link": {
+        "href": "https://levi-blog.pages.dev/blog/uikit-modularization-en/",
+        "label": {
+          "en": "Read UIKit essay ↗",
+          "fr": "Lire l'article UIKit ↗",
+          "zh": "阅读 UIKit 模块化长文 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "level": 2,
+      "tier": "public",
+      "tag": {
+        "en": "Blog · Portfolio · SEO",
+        "fr": "Blog · Portfolio · SEO",
+        "zh": "博客 · 作品集 · 结构化数据"
+      },
+      "summary": {
+        "en": "Added architecture diagrams, TechArticle JSON-LD schema, and llms.txt to the engineering blog and refreshed the portfolio.",
+        "fr": "Ajout de schémas d'architecture, métadonnées JSON-LD TechArticle et llms.txt au blog technique.",
+        "zh": "为五篇核心工程复盘补齐架构图、TechArticle JSON-LD 结构化数据与 llms.txt，并同步刷新个人站。"
+      }
+    },
+    {
+      "date": "2026-10-28",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "Linger · Shader Tuning",
+        "fr": "Linger · Réglage shaders",
+        "zh": "Linger · 着色器调优"
+      },
+      "summary": {
+        "en": "Iterated on Linger's floating window hover-fade ergonomics and Metal frame pacing with Claude Code.",
+        "fr": "Itérations sur le fondu au survol et la cadence de rendu Metal de la fenêtre flottante Linger.",
+        "zh": "打磨 Linger 悬浮歌词窗的鼠标悬停渐隐手感与 Metal 帧率节流表现。"
+      }
+    },
+    {
+      "date": "2026-10-27",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Linger (<3% CPU) · Moontide",
+        "fr": "Linger (<3 % CPU) · Moontide",
+        "zh": "Linger 性能优化 · Moontide"
+      },
+      "summary": {
+        "en": "Brought Linger's active Metal lyrics rendering under 3% CPU with a smooth pause-dissolve effect, and wired interactive Live Activities into Moontide.",
+        "fr": "Réduction du rendu Metal de Linger sous 3 % CPU avec fondu en pause, et ajout des Live Activities interactives dans Moontide.",
+        "zh": "将 Linger 播放态 Metal 渲染占用压到 3% 以内并实现暂停柔和消散动效，同时为 Moontide 接入交互式锁屏实时活动。"
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "clawd-usage-weather · OSS",
+        "fr": "clawd-usage-weather · OSS",
+        "zh": "clawd-usage-weather · 开源"
+      },
+      "summary": {
+        "en": "Added a token burn-rate speedometer and top-session usage breakdown pane to clawd-usage-weather.",
+        "fr": "Ajout d'un indicateur de vitesse de consommation de tokens et du détail par session dans clawd-usage-weather.",
+        "zh": "为开源工具 clawd-usage-weather 新增 Token 消耗速率仪表与高消耗会话排行面板。"
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "agent-memory · OSS",
+        "fr": "agent-memory · OSS",
+        "zh": "agent-memory · 开源"
+      },
+      "summary": {
+        "en": "Tuned bloat-linter thresholds and session-start hooks in the open-source agent-memory toolkit.",
+        "fr": "Ajustement du linter anti-surpoids et des hooks de session dans l'outil open source agent-memory.",
+        "zh": "调优开源项目 agent-memory 的记忆膨胀检查器（bloat linter）阈值与会话启动 Hook。"
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "agent-memory · codex-delegate · Linger",
+        "fr": "agent-memory · codex-delegate · Linger",
+        "zh": "开源双发 · Linger 流光管线"
+      },
+      "summary": {
+        "en": "Open-sourced agent-memory and codex-delegate for Claude Code + Codex workflows, and built Linger's album-art palette extractor and word-level karaoke timing.",
+        "fr": "Publication open source d'agent-memory et codex-delegate, et création de l'extracteur de palette et synchro mot-à-mot dans Linger.",
+        "zh": "开源跨会话记忆工具 agent-memory 与派活闭环 Skill codex-delegate，并完成 Linger 专辑封面取色管线与逐字歌词时间轴解析。"
+      },
+      "link": {
+        "href": "https://github.com/LeiZiKang/agent-memory",
+        "label": {
+          "en": "View agent-memory on GitHub ↗",
+          "fr": "Voir agent-memory sur GitHub ↗",
+          "zh": "查看开源仓库 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "7 Engineering Essays Published",
+        "fr": "7 articles d'ingénierie publiés",
+        "zh": "连发 7 篇实战工程复盘"
+      },
+      "summary": {
+        "en": "Published seven bilingual production write-ups covering Azure Redis VNet NAT pitfalls, JMeter load testing, URLProtocol API mocking, FCM topic push, UIAlert queues, and CocoaPods/SPM.",
+        "fr": "Publication de sept retours d'expérience bilingues : NAT Azure Redis, tests de charge JMeter, mock URLProtocol, push FCM, file d'alertes iOS et SPM.",
+        "zh": "集中整理并发布 7 篇双语线上工程复盘：涵盖 Azure Redis 出站 IP 踩坑、JMeter 压测、URLProtocol Mock、FCM Topic 推送与 CocoaPods 迁回实录。"
+      },
+      "link": {
+        "href": "https://levi-blog.pages.dev/",
+        "label": {
+          "en": "Browse engineering blog ↗",
+          "fr": "Parcourir le blog technique ↗",
+          "zh": "浏览技术博客 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "Linger Day 1 · Swift Essays",
+        "fr": "Linger Jour 1 · Essais Swift",
+        "zh": "Linger 立项首日 · Swift 文章"
+      },
+      "summary": {
+        "en": "Built the initial LyricsCore + MediaRemote prototype for Linger on macOS, and published the UIControl swizzling double-tap guard and SwiftLint AST tooling posts.",
+        "fr": "Prototype initial LyricsCore + MediaRemote de Linger sur macOS et publication des articles Method Swizzling et SwiftLint.",
+        "zh": "搭建 Linger 首版 LyricsCore + MediaRemote 歌词数据管线原型，并上线 Method Swizzling 防连点与 SwiftLint 工具链文章。"
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "MindNotes · Release Docs",
+        "fr": "MindNotes · Notes de sortie",
+        "zh": "MindNotes · 上架归档"
+      },
+      "summary": {
+        "en": "Archived MindNotes 1.0 App Store launch metadata and local-first Markdown storage documentation.",
+        "fr": "Archivage des métadonnées de lancement App Store de MindNotes 1.0 et de sa documentation Markdown local-first.",
+        "zh": "整理归档 MindNotes 1.0 上架元数据与纯本地 Markdown 存储说明文档。"
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "MindNotes 1.0 · Mac App Store",
+        "fr": "MindNotes 1.0 · Mac App Store",
+        "zh": "MindNotes 1.0 · 正式上架"
+      },
+      "summary": {
+        "en": "MindNotes – Quick Capture 1.0 launched on the Mac App Store: a non-activating NSPanel floating Markdown notepad summoned via global hotkey.",
+        "fr": "Lancement de MindNotes 1.0 sur le Mac App Store : bloc-notes Markdown flottant via NSPanel non-activant et raccourci global.",
+        "zh": "悬浮速记工具 MindNotes 1.0 正式上架 Mac App Store：基于非激活式 NSPanel，全局快捷键随时呼出记录本地 Markdown。"
+      },
+      "link": {
+        "href": "https://apps.apple.com/app/id6819075811",
+        "label": {
+          "en": "View MindNotes on Mac App Store ↗",
+          "fr": "Voir MindNotes sur le Mac App Store ↗",
+          "zh": "在 Mac App Store 查看 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "MindNotes · App Review Fix",
+        "fr": "MindNotes · Correctif App Review",
+        "zh": "MindNotes · 提审细节修复"
+      },
+      "summary": {
+        "en": "Fixed sandboxed Markdown document persistence and added a discoverable quit control for Mac App Store review.",
+        "fr": "Correction de la sauvegarde Markdown en sandbox et ajout d'une commande Quitter explicite pour la revue Mac App Store.",
+        "zh": "修复沙盒环境下 Markdown 文档落盘细节并补充显式退出入口，顺利衔接 Mac App Store 审核要求。"
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "level": 2,
+      "tier": "public",
+      "tag": {
+        "en": "clawd-usage-weather · MindNotes",
+        "fr": "clawd-usage-weather · MindNotes",
+        "zh": "clawd-usage-weather · MindNotes"
+      },
+      "summary": {
+        "en": "Created and open-sourced clawd-usage-weather (an animated Clawd + token forecast bar for Claude Code) and verified MindNotes iCloud Drive migration.",
+        "fr": "Création et ouverture du code de clawd-usage-weather pour Claude Code, et vérification de la migration iCloud Drive de MindNotes.",
+        "zh": "编写并开源 Claude Code 终端动画与用量预测插件 clawd-usage-weather，同时完成 MindNotes iCloud 迁移验证。"
+      },
+      "link": {
+        "href": "https://github.com/LeiZiKang/clawd-usage-weather",
+        "label": {
+          "en": "View clawd-usage-weather ↗",
+          "fr": "Voir clawd-usage-weather ↗",
+          "zh": "查看开源仓库 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "MindNotes · Mac App Store Upload",
+        "fr": "MindNotes · Envoi Mac App Store",
+        "zh": "MindNotes · 提交审核"
+      },
+      "summary": {
+        "en": "Polished MindNotes' continuous timeline rail, added optional note lock & iCloud Drive sync, and uploaded v1.0 to Mac App Store review.",
+        "fr": "Polissage de la chronologie continue de MindNotes, verrouillage optionnel, synchro iCloud Drive et soumission v1.0 au Mac App Store.",
+        "zh": "打磨 MindNotes 连续时间轴交互、补齐可选加密锁与 iCloud 同步，并将 1.0 正式提交 Mac App Store 审核。"
+      }
+    },
+    {
+      "date": "2026-10-03",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "MindNotes · Public Beta",
+        "fr": "MindNotes · Bêta publique",
+        "zh": "MindNotes · 签名公测"
+      },
+      "summary": {
+        "en": "Named MindNotes, added bilingual preferences and appearance controls, and shipped its notarized macOS public beta.",
+        "fr": "Baptême de MindNotes, ajout des préférences bilingues et thèmes, et publication de la bêta publique macOS notarisée.",
+        "zh": "正式定名 MindNotes，完成中英双语偏好设置、外观切换与本地 Markdown 存储，发布公证签名公测版。"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Blog · 3 AI Essays",
+        "fr": "Blog · 3 essais IA",
+        "zh": "技术博客 · 3 篇 AI 随笔"
+      },
+      "summary": {
+        "en": "Published three bilingual essays reflecting on agent autonomy beyond step-by-step prompts, frontier model economics, and platform accountability.",
+        "fr": "Publication de trois essais bilingues sur l'autonomie des agents IA au-delà des instructions pas-à-pas et l'économie des modèles.",
+        "zh": "在博客连发三篇双语随笔，探讨「超越逐步指令的 Agent 自主性」、前沿模型能力成本曲线与平台治理。"
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Moontide · iOS & watchOS",
+        "fr": "Moontide · iOS & watchOS",
+        "zh": "Moontide · 双端架构初始化"
+      },
+      "summary": {
+        "en": "Initialized Moontide's modular app/site workspace, refined Apple Watch check-in interactions, and locked generated String Catalog localizations.",
+        "fr": "Initialisation de l'espace modulaire Moontide, affinage des check-ins Apple Watch et cohérence des String Catalogs localisés.",
+        "zh": "初始化 Moontide 模块化工程结构，打磨 Apple Watch 抬腕轻点记录体验与 String Catalog 双语本地化一致性。"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "Voltyn · Blog",
+        "fr": "Voltyn · Blog",
+        "zh": "Voltyn · 技术博客"
+      },
+      "summary": {
+        "en": "Shipped bilingual dark-mode marketing and support pages for Voltyn and published notes on cross-border developer billing risk reviews.",
+        "fr": "Mise en ligne des pages produit et support bilingues en mode sombre pour Voltyn et publication d'un retour sur les contrôles de paiement.",
+        "zh": "上线支持深色模式的中英双语 Voltyn 官网与支持页，并发布跨境订阅 AI 服务的支付风控踩坑记录。"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Blog · 4 Essays & Haptics UI",
+        "fr": "Blog · 4 articles & UI",
+        "zh": "博客改版 · 连发 4 篇笔记"
+      },
+      "summary": {
+        "en": "Published four bilingual essays (including 'Liquid Glass or liquid plastic?' and field notes on Codex workflows) and added system-following theme support to the blog.",
+        "fr": "Publication de quatre articles bilingues (dont Liquid Glass et retours terrain Codex) et thème système automatique sur le blog.",
+        "zh": "发布《Liquid Glass 还是 Liquid Plastic？》及三篇 Codex 实战长文，并为博客加上跟随系统深浅色切换与卡片列表。"
+      },
+      "link": {
+        "href": "https://levi-blog.pages.dev/blog/liquid-glass-or-liquid-plastic-en/",
+        "label": {
+          "en": "Read Liquid Glass note ↗",
+          "fr": "Lire l'article ↗",
+          "zh": "阅读文章 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Voltyn · Moontide · Blog",
+        "fr": "Voltyn · Moontide · Blog",
+        "zh": "Voltyn · Moontide · 博客"
+      },
+      "summary": {
+        "en": "Restyled Voltyn's power telemetry panel for macOS Liquid Glass, prototyped Moontide's iPhone + Watch companion flow, and published 'Codex Desktop vs. Claude Desktop'.",
+        "fr": "Adaptation Liquid Glass du panneau Voltyn, prototype iPhone + Watch de Moontide et article comparatif Codex Desktop vs Claude Desktop.",
+        "zh": "为 Voltyn 功耗面板适配 Liquid Glass 视觉并加入高功耗进程统计，搭建 Moontide 双端原型，并发文对比 Codex 与 Claude 桌面端体验。"
+      },
+      "link": {
+        "href": "https://levi-blog.pages.dev/blog/codex-vs-claude-desktop-en/",
+        "label": {
+          "en": "Read comparison ↗",
+          "fr": "Lire le comparatif ↗",
+          "zh": "阅读对比文章 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-09-12",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "Glasswitch v1.1 · Voltyn · Blog",
+        "fr": "Glasswitch v1.1 · Voltyn · Blog",
+        "zh": "Glasswitch v1.1 · Voltyn · 博客"
+      },
+      "summary": {
+        "en": "Shipped Glasswitch v1.1 on the Mac App Store, split Voltyn into modular source/site repositories, and refreshed the bilingual blog layout.",
+        "fr": "Sortie de Glasswitch v1.1 sur le Mac App Store, découpage modulaire des dépôts Voltyn et refonte du blog bilingue.",
+        "zh": "在 Mac App Store 发布 Glasswitch v1.1 更新，完成 Voltyn 代码与站点模块化仓拆分，并焕新双语博客排版。"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Voltyn 2.0 & Glasswitch 1.0 Launch",
+        "fr": "Sortie Voltyn 2.0 & Glasswitch 1.0",
+        "zh": "Voltyn 2.0 与 Glasswitch 双上架"
+      },
+      "summary": {
+        "en": "Double Mac App Store launch day: shipped Voltyn 2.0 (IOKit power telemetry + WidgetKit) and Glasswitch 1.0 (sandboxed Launch Services default-browser switcher).",
+        "fr": "Double lancement Mac App Store : Voltyn 2.0 (télémétrie IOKit + WidgetKit) et Glasswitch 1.0 (sélecteur de navigateur en sandbox).",
+        "zh": "Mac App Store 双应用同日上架：发布菜单栏功耗监控 Voltyn 2.0（IOKit + 桌面小组件）与沙盒默认浏览器切换器 Glasswitch 1.0。"
+      },
+      "link": {
+        "href": "https://apps.apple.com/app/id6809678536",
+        "label": {
+          "en": "View Glasswitch on Mac App Store ↗",
+          "fr": "Voir Glasswitch sur le Mac App Store ↗",
+          "zh": "在 Mac App Store 查看 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-09-08",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "UTC Time Looker 1.0 · Glasswitch",
+        "fr": "UTC Time Looker 1.0 · Glasswitch",
+        "zh": "UTC Time Looker 1.0 上架 · Glasswitch"
+      },
+      "summary": {
+        "en": "Shipped open-source UTC Time Looker 1.0 on the Mac App Store for instant production-log timestamp conversion, and prepared Glasswitch's review build.",
+        "fr": "Sortie de l'app open source UTC Time Looker 1.0 sur le Mac App Store et préparation du build de revue pour Glasswitch.",
+        "zh": "开源时间戳实时换算小工具 UTC Time Looker 1.0 上架 Mac App Store，并完成 Glasswitch 提审构建与截图渲染管线。"
+      },
+      "link": {
+        "href": "https://github.com/LeiZiKang/UTCTimeLooker",
+        "label": {
+          "en": "View UTC Time Looker source ↗",
+          "fr": "Voir le code source ↗",
+          "zh": "查看开源源码 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-09-05",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "Glasswitch · App Sandbox",
+        "fr": "Glasswitch · App Sandbox",
+        "zh": "Glasswitch · 沙盒方案验证"
+      },
+      "summary": {
+        "en": "Registered Glasswitch's bundle ID and verified Launch Services HTTP/HTTPS handler switching strictly inside the Mac App Store sandbox.",
+        "fr": "Enregistrement de l'identifiant Glasswitch et validation du changement de navigateur via Launch Services dans la sandbox Mac App Store.",
+        "zh": "完成 Glasswitch 标识注册，并在严格 Mac App Store 沙盒内验证通过基于 Launch Services 的 HTTP/HTTPS 默认浏览器切换。"
+      }
+    },
+    {
+      "date": "2026-08-23",
+      "level": 2,
+      "tier": "public",
+      "tag": {
+        "en": "Voltyn 2.0 · Architecture",
+        "fr": "Voltyn 2.0 · Architecture",
+        "zh": "Voltyn 2.0 · 正式定名与立项"
+      },
+      "summary": {
+        "en": "Renamed Ohm to Voltyn and finalized the v2.0 product spec around IOKit wattage sampling, SQLite history, and under-powered charger alerts.",
+        "fr": "Renommage d'Ohm en Voltyn et définition de la v2.0 : échantillonnage IOKit en watts, historique SQLite et alerte chargeur sous-dimensionné.",
+        "zh": "将菜单栏功耗工具由 Ohm 正式更名为 Voltyn，敲定 v2.0 IOKit 采样、SQLite 本地历史与「充电器功率不足」提醒方案。"
+      }
+    },
+    {
+      "date": "2026-08-22",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "GitHub Profile",
+        "fr": "Profil GitHub",
+        "zh": "GitHub 主页"
+      },
+      "summary": {
+        "en": "Refreshed GitHub Profile README structure for upcoming independent macOS app releases.",
+        "fr": "Mise à jour du profil GitHub en préparation des prochaines sorties d'applications macOS indépendantes.",
+        "zh": "更新 GitHub Profile 主页结构，为即将陆续发布的独立 macOS 原生作品做准备。"
+      }
+    },
+    {
+      "date": "2026-08-17",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "Engineering Blog · Scaffold",
+        "fr": "Blog technique · Socle",
+        "zh": "技术博客 · 建站上线"
+      },
+      "summary": {
+        "en": "Scaffolded and deployed the static bilingual engineering blog on Cloudflare Pages with clean typography and zero client-side bloat.",
+        "fr": "Création et déploiement du blog technique bilingue statique sur Cloudflare Pages avec typographie soignée.",
+        "zh": "搭建并部署零冗余脚本的双语静态技术博客至 Cloudflare Pages，确立中英对照写作工作流。"
+      }
+    },
+    {
+      "date": "2026-08-13",
+      "level": 2,
+      "tier": "public",
+      "tag": {
+        "en": "Swift Tooling · Essay",
+        "fr": "Outillage Swift · Article",
+        "zh": "Swift 工具链 · 博客"
+      },
+      "summary": {
+        "en": "Wrote up a small SwiftSyntax helper that enriches raw SwiftLint reports with enclosing function names for faster legacy iOS refactoring.",
+        "fr": "Rédaction d'un article sur un outil SwiftSyntax enrichissant les rapports SwiftLint avec le nom des fonctions englobantes.",
+        "zh": "撰写技术文章：用小巧的 Swift 工具为 SwiftLint 报告自动补上所属函数名，加速老牌 iOS 项目重构定位。"
+      },
+      "link": {
+        "href": "https://levi-blog.pages.dev/blog/swiftlint-tooling-zh/",
+        "label": {
+          "en": "Read post ↗",
+          "fr": "Lire l'article ↗",
+          "zh": "阅读文章 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-08-10",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "GitHub Profile",
+        "fr": "Profil GitHub",
+        "zh": "GitHub 主页"
+      },
+      "summary": {
+        "en": "Switched public developer contact routing to levileiwork@outlook.com across GitHub.",
+        "fr": "Mise à jour de l'adresse de contact publique développeur sur GitHub.",
+        "zh": "统一 GitHub 公开开发者联系邮箱为工作专用地址。"
+      }
+    },
+    {
+      "date": "2026-08-06",
+      "level": 2,
+      "tier": "public",
+      "tag": {
+        "en": "iOS Runtime · Essay",
+        "fr": "Runtime iOS · Article",
+        "zh": "iOS Runtime · 踩坑复盘"
+      },
+      "summary": {
+        "en": "Documented an Objective-C Runtime UIControl double-tap guard using Method Swizzling—and the subtle third-party responder crash it uncovered.",
+        "fr": "Retour d'expérience sur un anti-double-tap global UIControl via Method Swizzling Objective-C et le crash subtil découvert en production.",
+        "zh": "复盘基于 Objective-C Method Swizzling 的全局按钮防连点方案，以及由此排查出的一起隐蔽崩溃。"
+      },
+      "link": {
+        "href": "https://levi-blog.pages.dev/blog/swizzling-duplicate-taps-zh/",
+        "label": {
+          "en": "Read post ↗",
+          "fr": "Lire l'article ↗",
+          "zh": "阅读文章 ↗"
+        }
+      }
+    }
+  ]
+}

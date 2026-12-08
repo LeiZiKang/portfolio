@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Static Portfolio Integrity & i18n Check
+ * Static Portfolio Integrity, i18n & Privacy Firewall Check
  *
  * Usage:
  *   node scripts/check.mjs
@@ -25,7 +25,10 @@ const requiredFiles = [
   "styles/main.css",
   "scripts/apps-data.js",
   "scripts/app.js",
+  "scripts/seasonal.js",
+  "scripts/sync-activity.mjs",
   "apps.json",
+  "activity.json",
   "assets/og.jpg",
 ];
 for (const rel of requiredFiles) {
@@ -33,7 +36,21 @@ for (const rel of requiredFiles) {
 }
 
 // 2. JS syntax checks
-for (const jsFile of ["scripts/apps-data.js", "scripts/app.js", "scripts/seasonal.js", "scripts/sync-profile.mjs", "scripts/sync-banner.mjs", "scripts/sync-og.mjs"]) {
+const jsTargets = [
+  "scripts/apps-data.js",
+  "scripts/app.js",
+  "scripts/seasonal.js",
+  "scripts/sync-profile.mjs",
+  "scripts/sync-banner.mjs",
+  "scripts/sync-og.mjs",
+  "scripts/sync-activity.mjs",
+];
+const localCollector = ".agents/skills/curate-activity/scripts/collect-signals.mjs";
+if (existsSync(resolve(root, localCollector))) {
+  jsTargets.push(localCollector);
+}
+
+for (const jsFile of jsTargets) {
   try {
     execFileSync(process.execPath, ["--check", resolve(root, jsFile)], { stdio: "pipe" });
   } catch (err) {
@@ -41,7 +58,7 @@ for (const jsFile of ["scripts/apps-data.js", "scripts/app.js", "scripts/seasona
   }
 }
 
-// 3. index.html i18n coverage (EN / FR / ZH) & active banner check
+// 3. index.html i18n coverage (EN / FR / ZH), active banner & inline activity feed check
 const html = readFileSync(resolve(root, "index.html"), "utf8");
 
 const missingFr = [...html.matchAll(/data-en="([^"]*)"(?![^>]*data-fr=")/g)].map((m) => m[1]);
@@ -62,13 +79,90 @@ if (bannerMatch) {
   assert(existsSync(bannerPath), `Active banner file missing: banners/${activeSlug}.html`);
 }
 
+const actStart = html.indexOf("<!-- ACTIVITY_FEED:START -->");
+const actEnd = html.indexOf("<!-- ACTIVITY_FEED:END -->");
+assert(actStart !== -1 && actEnd > actStart, "Missing <!-- ACTIVITY_FEED:START/END --> markers in index.html");
+if (actStart !== -1 && actEnd > actStart) {
+  const actInner = html.slice(actStart, actEnd);
+  assert(actInner.includes("heatmap-shell") && actInner.includes("hm-cell"), "Activity heatmap block in index.html is empty — run `node scripts/sync-activity.mjs`");
+}
+
 // 4. apps.json i18n coverage
-const catalog = JSON.parse(readFileSync(resolve(root, "apps.json"), "utf8"));
+const appsRaw = readFileSync(resolve(root, "apps.json"), "utf8");
+const catalog = JSON.parse(appsRaw);
 for (const app of catalog.apps || []) {
   for (const field of ["name", "cat", "tag", "meta", "alt", "desc", "notes"]) {
     for (const lang of ["en", "fr", "zh"]) {
       assert(Boolean(app[field]?.[lang]), `apps.json: app "${app.id}" missing ${field}.${lang}`);
     }
+  }
+}
+
+// 5. activity.json 26-week heatmap schema & trilingual coverage
+const activityRaw = readFileSync(resolve(root, "activity.json"), "utf8");
+const activity = JSON.parse(activityRaw);
+assert(activity.schemaVersion === 2, "activity.json: expected schemaVersion === 2");
+assert(/^\d{4}-\d{2}-\d{2}$/.test(activity.windowStart || ""), "activity.json: invalid windowStart YYYY-MM-DD");
+assert(/^\d{4}-\d{2}-\d{2}$/.test(activity.windowEnd || ""), "activity.json: invalid windowEnd YYYY-MM-DD");
+for (const lang of ["en", "fr", "zh"]) {
+  assert(Boolean(activity.statusNote?.[lang]), `activity.json: missing statusNote.${lang}`);
+  assert(!activity.statusNote?.[lang]?.includes("`"), `activity.json: raw backtick in statusNote.${lang}`);
+}
+assert(Array.isArray(activity.days) && activity.days.length > 0, "activity.json: days must be a non-empty array");
+const seenDates = new Set();
+const validTiers = new Set(["public", "tech_redacted", "stealth"]);
+for (const day of activity.days || []) {
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(day.date || ""), `activity.json: invalid date "${day.date}"`);
+  assert(!seenDates.has(day.date), `activity.json: duplicate date "${day.date}"`);
+  seenDates.add(day.date);
+  assert(Number.isInteger(day.level) && day.level >= 1 && day.level <= 4, `activity.json: day "${day.date}" level must be 1..4`);
+  assert(validTiers.has(day.tier), `activity.json: day "${day.date}" invalid tier "${day.tier}"`);
+  for (const field of ["tag", "summary"]) {
+    for (const lang of ["en", "fr", "zh"]) {
+      const val = day[field]?.[lang];
+      assert(Boolean(val), `activity.json: day "${day.date}" missing ${field}.${lang}`);
+      assert(!String(val || "").includes("`"), `activity.json: day "${day.date}" ${field}.${lang} contains raw Markdown backticks`);
+    }
+  }
+  if (day.link) {
+    assert(Boolean(day.link.href), `activity.json: day "${day.date}" link missing href`);
+    for (const lang of ["en", "fr", "zh"]) {
+      assert(Boolean(day.link.label?.[lang]), `activity.json: day "${day.date}" missing link.label.${lang}`);
+    }
+  }
+}
+
+// 6. Deterministic Privacy & Secret Firewall (public patterns + optional local gitignored denylist)
+const publicTargets = [
+  ["index.html", html],
+  ["activity.json", activityRaw],
+  ["apps.json", appsRaw],
+];
+const genericPrivacyRules = [
+  { label: "local /Users/ path", re: /\/Users\/[A-Za-z0-9._-]+/ },
+  { label: "local ~/Desktop path", re: /~\/Desktop\b/ },
+  { label: "internal .agent-memory reference", re: /\.agent-memory\b/ },
+  { label: "internal .gemini path", re: /\.gemini\b/ },
+  { label: "private personal email", re: /[A-Za-z0-9._%+-]+@(icloud|qq|gmail)\.com\b/i },
+  { label: "API / secret token prefix", re: /\b(sk-[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{12,}|AKIA[0-9A-Z]{12,}|whsec_[A-Za-z0-9]{12,}|rk_live_[A-Za-z0-9]{12,})\b/ },
+];
+
+for (const [fileLabel, content] of publicTargets) {
+  for (const rule of genericPrivacyRules) {
+    assert(!rule.re.test(content), `Privacy firewall blocked ${fileLabel}: matched ${rule.label}`);
+  }
+}
+
+const localDenylistPath = resolve(root, ".agents/skills/curate-activity/private-denylist.json");
+if (existsSync(localDenylistPath)) {
+  const deny = JSON.parse(readFileSync(localDenylistPath, "utf8"));
+  for (const term of deny.globalForbidden || []) {
+    for (const [fileLabel, content] of publicTargets) {
+      assert(!content.toLowerCase().includes(String(term).toLowerCase()), `Privacy firewall (local denylist) blocked ${fileLabel}: contains forbidden private term`);
+    }
+  }
+  for (const term of deny.activityForbidden || []) {
+    assert(!activityRaw.toLowerCase().includes(String(term).toLowerCase()), "Privacy firewall (local denylist) blocked activity.json: contains stealth/confidential activity term");
   }
 }
 
@@ -78,5 +172,5 @@ if (errors.length) {
 }
 
 console.log(
-  `Portfolio check PASSED (${catalog.apps.length} apps, ${catalog.ossTools.length} OSS tools, active banner: ${bannerMatch[1]}, EN/FR/ZH 100%).`
+  `Portfolio check PASSED (${catalog.apps.length} apps, ${catalog.ossTools.length} OSS tools, ${activity.days.length} active heatmap days, active banner: ${bannerMatch[1]}, EN/FR/ZH 100%, privacy firewall clean).`
 );
