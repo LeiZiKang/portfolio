@@ -642,6 +642,20 @@ function packageAndSignPass({
         },
       ],
     },
+    barcode: {
+      format: "PKBarcodeFormatQR",
+      message: "https://leizikang.github.io/portfolio/",
+      messageEncoding: "iso-8859-1",
+      altText: "leizikang.github.io/portfolio",
+    },
+    barcodes: [
+      {
+        format: "PKBarcodeFormatQR",
+        message: "https://leizikang.github.io/portfolio/",
+        messageEncoding: "iso-8859-1",
+        altText: "leizikang.github.io/portfolio",
+      },
+    ],
   };
 
   writeFileSync(join(passDir, "pass.json"), JSON.stringify(passJson, null, 2) + "\n", "utf8");
