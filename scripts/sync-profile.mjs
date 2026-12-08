@@ -23,6 +23,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
 const catalogPath = resolve(rootDir, "apps.json");
 const htmlPath = resolve(rootDir, "index.html");
+const appsDataPath = resolve(rootDir, "scripts/apps-data.js");
 const rawPortfolioBase = "https://raw.githubusercontent.com/LeiZiKang/portfolio/main";
 
 const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
@@ -92,16 +93,19 @@ ${pts}
   })
   .join("\n\n");
 
-let html = readFileSync(htmlPath, "utf8");
-html = replaceBlock(
-  html,
+let appsDataJs = readFileSync(appsDataPath, "utf8");
+appsDataJs = replaceBlock(
+  appsDataJs,
   "// APPS_DATA:START",
   "// APPS_DATA:END",
   `var APPS_DATA = ${JSON.stringify(portfolioApps, null, 2)};`
 );
+writeFileSync(appsDataPath, appsDataJs, "utf8");
+
+let html = readFileSync(htmlPath, "utf8");
 html = replaceBlock(html, "<!-- OSS_GRID:START -->", "<!-- OSS_GRID:END -->", ossHtml);
 writeFileSync(htmlPath, html, "utf8");
-console.log(`Synced index.html: ${portfolioApps.length} apps, ${catalog.ossTools.length} OSS tools.`);
+console.log(`Synced scripts/apps-data.js & index.html: ${portfolioApps.length} apps, ${catalog.ossTools.length} OSS tools.`);
 
 // 2. Build self-contained Dark/Light Apple Bento Card SVGs + Dashed Section Dividers
 const SHORT_SUBS = {

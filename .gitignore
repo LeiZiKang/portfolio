@@ -1,0 +1,4 @@
+.DS_Store
+.agent-memory/
+*.log
+tmp/
