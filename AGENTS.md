@@ -8,6 +8,7 @@ Zero-build static personal portfolio hosted on GitHub Pages (`https://leizikang.
 - `styles/main.css` — Design tokens (warm paper light mode + warm obsidian dark mode) and layout styles.
 - `scripts/apps-data.js` — Auto-generated from `apps.json` via `node scripts/sync-profile.mjs`. Do not hand-edit.
 - `scripts/app.js` — Theme toggle, `EN / FR / 中` switcher, interactive app preview stage, and pluggable top banner loader.
+- `scripts/seasonal.js` — Auto date-triggered holiday effects (`christmas`: Dec 1–28 snowfall + Santa hats; `newyear`: Dec 29–Jan 5 gold confetti/fireworks + year badge; preview via `?season=christmas|newyear|off`).
 - `banners/<slug>.html` — Swappable top ad banners. Active banner is controlled by `#top-banner-slot[data-active]` in `index.html` and previewable via `?banner=<slug>`.
 - `apps.json` — Derived public catalog of shipped apps & open-source tools.
 - `assets/og.jpg` — 1200×630 Open Graph preview image, mirrored from the active top ad banner.
