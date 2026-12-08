@@ -1,6 +1,6 @@
 {
   "$comment": "Derived public catalog of shipped all-platform apps (macOS, iOS, watchOS) and open-source tools. Regenerated automatically from the studio master catalog.",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-08",
   "hubUrl": "https://leizikang.github.io/portfolio/#apps",
   "apps": [
     {
@@ -24,11 +24,11 @@
       },
       "year": "2026",
       "meta": {
-        "en": "v1.0.4 · macOS 14+ · Apple Silicon & Intel · 14-day trial / $4.99 one-time",
-        "zh": "v1.0.4 · macOS 14+ · Apple 芯片与 Intel · 14 天试用 / $4.99 买断"
+        "en": "v2.0.1 · macOS 14+ · Apple Silicon & Intel · 14-day trial / $4.99 one-time",
+        "zh": "v2.0.1 · macOS 14+ · Apple 芯片与 Intel · 14 天试用 / $4.99 买断"
       },
       "profileSummary": "floating desktop lyrics with Metal aurora & XDR HDR",
-      "profileSub": "macOS · v1.0.4 · Swift 6 + Metal · notarized download",
+      "profileSub": "macOS · v2.0.1 · Swift 6 + Metal · notarized download",
       "primaryUrl": "https://linger.levicraft.app/",
       "icon": "assets/icons/linger.png",
       "img": "assets/linger.jpg",
