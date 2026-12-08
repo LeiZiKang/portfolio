@@ -1,0 +1,159 @@
+<style>
+/* ---------- Better Hire Levi 2.0 (90s Late-Night TV / Highway Billboard Max Edition) ---------- */
+.b-saul-max-stage { perspective: 1100px; margin: 8px 0 44px; }
+.b-saul-max {
+  position: relative; padding: 38px 34px 26px; overflow: hidden;
+  color: #fff; text-align: center;
+  border: 4px solid #f6c52b; border-radius: 10px;
+  background:
+    radial-gradient(560px circle at var(--mx, 50%) var(--my, 18%), rgba(246, 197, 43, .24), transparent 56%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(115deg, rgba(255,255,255,.06) 0 24px, rgba(255,255,255,0) 24px 48px),
+    radial-gradient(125% 95% at 50% 0%, #3466ec 0%, #17389c 54%, #0b1c54 100%);
+  box-shadow:
+    inset 0 0 0 3px #c8102e,
+    inset 0 0 0 6px rgba(246, 197, 43, .45),
+    0 0 0 2px #0b1c54,
+    0 24px 58px rgba(14, 34, 96, .48);
+  transform-style: preserve-3d;
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), box-shadow .25s ease;
+  will-change: transform;
+}
+.b-saul-max:hover {
+  box-shadow:
+    inset 0 0 0 3px #c8102e,
+    inset 0 0 0 6px rgba(246, 197, 43, .72),
+    0 0 0 2px #0b1c54,
+    0 30px 72px rgba(20, 52, 150, .62);
+}
+/* Top utility strip: ON AIR live bug + AD disclosure */
+.b-saul-max-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  position: absolute; top: 14px; left: 20px; right: 20px; pointer-events: none; z-index: 2;
+}
+.b-onair {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 9px; border-radius: 4px;
+  background: #c8102e; border: 1.5px solid #f6c52b;
+  font: 800 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #fff;
+  box-shadow: 0 3px 10px rgba(200, 16, 46, .55);
+}
+.b-onair-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #fff;
+  animation: b-blink 1.1s steps(2, start) infinite;
+}
+@keyframes b-blink { to { opacity: .25; } }
+.b-ad-badge {
+  padding: 3px 9px; border-radius: 4px;
+  background: rgba(11, 28, 84, .75); border: 1px solid rgba(246, 197, 43, .55);
+  font: 700 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #f6c52b;
+}
+/* Tilted infomercial rubber-stamp sticker */
+.b-stamp {
+  position: absolute; top: 50px; right: 24px; z-index: 2; pointer-events: none;
+  padding: 8px 12px; border-radius: 8px;
+  background: #f6c52b; color: #0b1c54; border: 2.5px dashed #c8102e;
+  font: 900 11px/1.18 var(--sans); letter-spacing: .04em; text-transform: uppercase;
+  transform: rotate(9deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+}
+.b-stamp strong { display: block; font-size: 13px; color: #c8102e; }
+
+.b-saul-max .saul-q {
+  margin: 16px 0 6px; font: 900 clamp(14px, 2vw, 20px)/1.2 var(--sans); letter-spacing: .04em;
+  text-transform: uppercase; color: #f6c52b; text-shadow: 0 2px 0 rgba(0,0,0,.45);
+}
+.b-saul-max .saul-title {
+  margin: 0; font: 900 italic clamp(46px, 9.5vw, 108px)/.92 "Impact", "Arial Black", var(--sans);
+  letter-spacing: -.015em; text-transform: uppercase; color: #f6c52b;
+  text-shadow: 4px 4px 0 #c8102e, 8px 8px 0 #091642, 0 0 28px rgba(246, 197, 43, .35);
+}
+.b-saul-max .saul-title span:last-child {
+  color: #fff;
+  text-shadow: 4px 4px 0 #c8102e, 8px 8px 0 #091642, 0 0 24px rgba(255, 255, 255, .28);
+}
+.b-saul-max .saul-sub {
+  margin: 14px 0 18px; font: 700 clamp(14px, 1.7vw, 18px)/1.4 var(--sans); color: #e2ebff;
+}
+.b-saul-max .saul-cta {
+  position: relative; overflow: hidden;
+  display: inline-flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center;
+  padding: 12px 22px; border-radius: 6px;
+  background: linear-gradient(180deg, #df1939 0%, #b50c27 100%);
+  border: 2.5px solid #f6c52b;
+  font: 900 clamp(14px, 1.8vw, 18px)/1.2 var(--sans); letter-spacing: .03em; text-transform: uppercase; color: #fff;
+  box-shadow: 0 0 24px rgba(246, 197, 43, .28), 0 8px 20px rgba(0,0,0,.32);
+}
+.b-saul-max .saul-cta::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.26) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: b-shine 3.6s ease-in-out infinite;
+}
+@keyframes b-shine {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .b-onair-dot, .b-saul-max .saul-cta::after { animation: none; }
+}
+@media (max-width: 780px) {
+  .b-stamp { position: static; display: inline-block; transform: rotate(-2deg); margin: 26px auto 4px; }
+  .b-saul-max .saul-q { margin-top: 8px; }
+}
+@media (max-width: 640px) {
+  .b-saul-max { padding: 44px 16px 22px; }
+  .b-saul-max-bar { top: 10px; left: 12px; right: 12px; }
+}
+</style>
+
+<div class="b-saul-max-stage">
+  <section class="b-saul-max" id="saul-card" aria-label="Better Hire Levi">
+    <div class="b-saul-max-bar">
+      <span class="b-onair"><span class="b-onair-dot"></span><span data-en="ON AIR · 24/7" data-fr="EN DIRECT · 24/7" data-zh="直播热线 · 24/7">ON AIR · 24/7</span></span>
+      <span class="b-ad-badge" data-en="AD · SPONSORED BY LEVI" data-fr="PUB · SPONSORISÉ PAR LEVI" data-zh="广告 · 由 LEVI 自费赞助">AD · SPONSORED BY LEVI</span>
+    </div>
+
+    <div class="b-stamp" aria-hidden="true">
+      <strong data-en="NO BUGS, NO FEE!" data-fr="ZÉRO BUG GARANTI !" data-zh="修不好不要钱！">NO BUGS, NO FEE!</strong>
+      <span data-en="100% SWIFT 6 · GLOBAL REMOTE" data-fr="100% SWIFT 6 · REMOTE MONDIAL" data-zh="100% SWIFT 6 · 全球远程">100% SWIFT 6 · GLOBAL REMOTE</span>
+    </div>
+
+    <p class="saul-q"><span data-en="Production on fire? Legacy code haunting you?" data-fr="La prod est en feu ? Du code legacy vous hante ?" data-zh="线上着火了？祖传代码没人敢动？">Production on fire? Legacy code haunting you?</span></p>
+    <h2 class="saul-title"><span data-en="Better Hire" data-fr="Better Hire" data-zh="Better Hire">Better Hire</span> <span>Levi!</span></h2>
+    <p class="saul-sub" data-en="iOS &amp; macOS engineer · full-stack TypeScript developer" data-fr="Ingénieur iOS &amp; macOS · développeur full-stack TypeScript" data-zh="iOS / macOS 工程师 · TypeScript 全栈开发者">iOS &amp; macOS engineer · full-stack TypeScript developer</p>
+
+    <ul class="saul-list">
+      <li><a href="#apps" data-en="8 native Apple apps shipped on macOS, iOS and watchOS" data-fr="8 apps Apple natives publiées sur macOS, iOS et watchOS" data-zh="独立发布 8 款 macOS / iOS / watchOS 原生应用">8 native Apple apps shipped on macOS, iOS and watchOS</a></li>
+      <li><a href="#career" data-en="3 years of commercial iOS &amp; full-stack delivery" data-fr="3 ans de livraison commerciale iOS &amp; full-stack" data-zh="3 年商业 iOS 与全栈项目交付">3 years of commercial iOS &amp; full-stack delivery</a></li>
+      <li><a href="#push-service" data-en="49× traffic-spike 5xx outage fixed the same day" data-fr="Panne 5xx sous pic de trafic ×49 résolue le jour même" data-zh="49 倍突发流量 5xx 事故当天修复">49× traffic-spike 5xx outage fixed the same day</a></li>
+      <li><a href="#career" data-en="Daily English with Hong Kong banking and retail clients" data-fr="Anglais quotidien avec des clients banque &amp; retail à Hong Kong" data-zh="日常以英文对接香港银行与零售客户">Daily English with Hong Kong banking and retail clients</a></li>
+    </ul>
+
+    <div class="saul-cta">
+      <span data-en="⚡ Call now — résumé is free" data-fr="⚡ Appelez maintenant — le CV est gratuit" data-zh="⚡ 立即致电 — 简历免费">⚡ Call now — résumé is free</span>
+      <a href="mailto:levileiwork@outlook.com?subject=Resume%20request">levileiwork@outlook.com</a>
+      <button type="button" class="saul-copy" id="saul-copy-email" data-email="levileiwork@outlook.com" data-en="Copy" data-fr="Copier" data-zh="复制">Copy</button>
+    </div>
+
+    <nav class="saul-socials" aria-label="Links" data-aria-label-en="Links" data-aria-label-fr="Liens" data-aria-label-zh="外部链接">
+      <a class="saul-social" href="https://github.com/LeiZiKang" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="saul-social" href="https://www.linkedin.com/in/levi-lei-mobile" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a class="saul-social" href="https://x.com/LeviLeiDev" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>X</span>
+      </a>
+      <a class="saul-social" href="https://levi-blog.pages.dev/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4Zm2 4h5v2H6V8Zm0 4h12v2H6v-2Zm0 4h8v2H6v-2Z"/></svg>
+        <span data-en="Blog" data-fr="Blog" data-zh="技术博客">Blog</span>
+      </a>
+    </nav>
+    <small class="saul-fine" data-en="*Results may vary. Levi is not a lawyer, but he does read the fine print (and the stack traces)." data-fr="*Les résultats peuvent varier. Levi n&#39;est pas avocat, mais il lit les petits caractères (et les stack traces)." data-zh="*效果因项目而异。Levi 不是律师，但会认真读合同细则（和崩溃堆栈）。">*Results may vary. Levi is not a lawyer, but he does read the fine print (and the stack traces).</small>
+  </section>
+</div>
