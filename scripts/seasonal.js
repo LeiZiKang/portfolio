@@ -1011,8 +1011,10 @@
   var snowAudioPlaying = false, snowAudioLoading = false;
   var snowAudioCtx = null, snowAudioGain = null, snowAudioSrc = null, snowAudioBuf = null;
   var snowAudioFallback = null, snowAudioStopTimer = null;
+  // Field recording: "20221229 - Abisko Turiststation at night - Wind and snow"
+  // by Fabricio Cardenas (Wikimedia Commons, CC BY-SA 4.0), equal-power crossfaded for seamless looping.
   var SNOW_AUDIO_URL = "assets/audio/ambient-snowfall.m4a";
-  var SNOW_AUDIO_VOL = 0.55;
+  var SNOW_AUDIO_VOL = 0.52;
 
   function snowAudioLabel() {
     var l = (document.documentElement.lang || "en").toLowerCase();
