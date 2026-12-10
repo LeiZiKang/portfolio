@@ -707,19 +707,19 @@
       "lang": "Swift",
       "url": "https://github.com/LeiZiKang/iphone-mirror-use",
       "displayUrl": "github.com/LeiZiKang/iphone-mirror-use ↗",
-      "profileSummary": "fast, non-intrusive background macOS iPhone Mirroring & iOS-on-Mac automation for AI agents (MCP + CLI + Metal HUD + Experience Packs)",
+      "profileSummary": "fast, non-intrusive background macOS iPhone Mirroring & Mac app automation for AI agents (19 MCP tools + CLI + guarded managed clipboard + Metal HUD) · [Website](https://leizikang.github.io/iphone-mirror-use/)",
       "desc": {
-        "en": "Fast, non-intrusive background macOS iPhone Mirroring and iOS-on-Mac automation for AI agents—zero focus stealing, zero mouse hijacking.",
-        "zh": "面向 AI Agent 的后台无打扰 macOS iPhone Mirroring 与 Mac 上 iOS App 自动化工具——不抢焦点、不挪鼠标、不占剪贴板。"
+        "en": "Fast, non-intrusive background macOS iPhone Mirroring and Mac/iOS-on-Mac automation for AI agents—zero focus stealing, zero cursor hijacking, and conflict-checked managed clipboard pasting.",
+        "zh": "面向 AI Agent 的后台无打扰 macOS iPhone Mirroring 与 Mac/iOS-on-Mac App 自动化工具——零抢焦点、零动鼠标，内置防污染专属剪贴板原子粘贴。"
       },
       "points": [
         {
-          "en": "Warm daemon merging Vision OCR + Accessibility into @ref snapshots",
-          "zh": "常驻守护进程融合 Vision OCR 与无障碍树输出 @ref 快照"
+          "en": "Warm daemon merging Vision OCR + Accessibility into @ref snapshots, plus guarded private-slot clipboard paste",
+          "zh": "常驻守护进程融合 Vision OCR 与无障碍树输出 @ref 快照，内置私有槽位受保护原子粘贴"
         },
         {
-          "en": "MCP server, CLI, Metal activity HUD, and reusable Experience Packs",
-          "zh": "提供 MCP Server、CLI、Metal 活动光晕与可复用经验包"
+          "en": "19 MCP tools, CLI, unhideable Metal activity HUD + Touch ID Stop, and reusable Experience Packs",
+          "zh": "提供 19 个 MCP 工具、CLI、不可关闭 Metal 活动光晕 + Touch ID 急停与可复用经验包"
         }
       ]
     },
