@@ -85,8 +85,31 @@
     ".xmas-gl-neon-card .b-onair{margin-left:88px;}",
     "#billboard-gl-canvas{position:absolute;pointer-events:none;z-index:11;transition:opacity .35s ease;}",
     "#hat-gl-canvas{position:absolute;left:-68px;top:-66px;width:230px;height:210px;pointer-events:none;z-index:15;transition:opacity .35s ease;}",
-    "#billboard-gl-canvas.off,#hat-gl-canvas.off{opacity:0;}",
+    "#billboard-gl-canvas.off,#hat-gl-canvas.off,#xmas-snow-audio.off{opacity:0;pointer-events:none !important;}",
+    /* Tactile Billboard Snow Ambient Sound Switch (inside .b-saul-max-bar) */
+    ".xmas-bar-left{display:inline-flex;align-items:center;gap:8px;pointer-events:auto;}",
+    "#xmas-snow-audio{position:relative;z-index:16;pointer-events:auto;display:inline-flex;align-items:center;gap:7px;padding:3px 9px 3px 8px;border-radius:999px;cursor:pointer;appearance:none;-webkit-appearance:none;background:rgba(10,22,62,.84);border:1.5px solid rgba(246,197,43,.58);color:#e2ebff;font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 3px 10px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .18s ease,background .18s ease,box-shadow .18s ease,color .18s ease,opacity .25s ease;}",
+    "#xmas-snow-audio:hover{transform:translateY(-1px);border-color:#f6c52b;color:#fff;box-shadow:0 5px 14px rgba(0,0,0,.52),0 0 12px rgba(246,197,43,.28);}",
+    "#xmas-snow-audio:focus-visible{outline:2px solid #f6c52b;outline-offset:2px;}",
+    "#xmas-snow-audio.is-playing{background:linear-gradient(180deg,rgba(28,54,132,.95) 0%,rgba(12,28,78,.95) 100%);border-color:#f6c52b;color:#fff;box-shadow:0 0 16px rgba(246,197,43,.45),0 4px 14px rgba(0,0,0,.5),inset 0 0 10px rgba(186,230,253,.22);}",
+    "#xmas-snow-audio.is-loading{opacity:.78;cursor:wait;}",
+    "#xmas-snow-audio .xsa-icon{width:13px;height:13px;display:block;flex:0 0 auto;color:#bae6fd;transition:color .18s ease;}",
+    "#xmas-snow-audio.is-playing .xsa-icon{color:#f6c52b;}",
+    "#xmas-snow-audio .xsa-eq{display:none;align-items:flex-end;gap:1.5px;height:10px;width:11px;flex:0 0 auto;}",
+    "#xmas-snow-audio.is-playing .xsa-eq{display:inline-flex;}",
+    "#xmas-snow-audio .xsa-eq i{display:block;width:2px;border-radius:1px;background:#bae6fd;animation:xsa-bar 1.1s ease-in-out infinite alternate;}",
+    "#xmas-snow-audio .xsa-eq i:nth-child(1){height:4px;animation-delay:0s;}",
+    "#xmas-snow-audio .xsa-eq i:nth-child(2){height:9px;animation-delay:.22s;background:#f6c52b;}",
+    "#xmas-snow-audio .xsa-eq i:nth-child(3){height:6px;animation-delay:.44s;}",
+    "@keyframes xsa-bar{0%{transform:scaleY(.35);}100%{transform:scaleY(1);}}",
+    "#xmas-snow-audio .xsa-track{position:relative;width:22px;height:12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);flex:0 0 auto;transition:background .18s ease,border-color .18s ease;}",
+    "#xmas-snow-audio .xsa-thumb{position:absolute;top:1px;left:1px;width:8px;height:8px;border-radius:50%;background:#cbd5e1;transition:transform .18s cubic-bezier(.22,1,.36,1),background .18s ease,box-shadow .18s ease;}",
+    "#xmas-snow-audio.is-playing .xsa-track{background:rgba(246,197,43,.28);border-color:#f6c52b;}",
+    "#xmas-snow-audio.is-playing .xsa-thumb{transform:translateX(10px);background:#f6c52b;box-shadow:0 0 6px #f6c52b;}",
+    "#xmas-snow-audio.is-fallback-pos{position:absolute;top:14px;right:16px;}",
+    "@media(prefers-reduced-motion:reduce){#xmas-snow-audio .xsa-eq i{animation:none;}}",
     "@media(max-width:768px){#hat-gl-canvas{left:-36px;top:-42px;width:150px;height:138px;}.xmas-gl-neon-card .b-onair{margin-left:56px;}#xmas-shovel-dock{top:68px;right:14px;width:54px;height:54px;}#xmas-shovel-dock .shovel-icon-live{width:32px;height:32px;}#xmas-shovel-tip{display:none;}}",
+    "@media(max-width:680px){.xmas-gl-neon-card .b-ad-badge{display:none;}.xmas-bar-left{width:100%;justify-content:space-between;}#xmas-snow-audio{padding:3px 7px;gap:5px;font-size:9.5px;}}",
     "@media(max-width:560px){#hat-gl-canvas{left:-18px;top:-36px;width:130px;height:118px;}.xmas-gl-neon-card .b-onair{margin-left:48px;}}"
   ].join("");
   document.head.appendChild(style);
@@ -984,6 +1007,215 @@
   var partCanvas = null, pCtx = null;
   var shovelBtn = null;
   var shovelMode = false, shovelClearAnim = 0;
+  var snowAudioBtn = null;
+  var snowAudioPlaying = false, snowAudioLoading = false;
+  var snowAudioCtx = null, snowAudioGain = null, snowAudioSrc = null, snowAudioBuf = null;
+  var snowAudioFallback = null, snowAudioStopTimer = null;
+  var SNOW_AUDIO_URL = "assets/audio/ambient-snowfall.m4a";
+  var SNOW_AUDIO_VOL = 0.55;
+
+  function snowAudioLabel() {
+    var l = (document.documentElement.lang || "en").toLowerCase();
+    if (l.indexOf("zh") === 0) return "雪声";
+    if (l.indexOf("fr") === 0) return "Neige";
+    return "Snow";
+  }
+
+  function snowAudioTitle() {
+    var l = (document.documentElement.lang || "en").toLowerCase();
+    if (snowAudioPlaying) {
+      if (l.indexOf("zh") === 0) return "关闭真实雪声白噪音";
+      if (l.indexOf("fr") === 0) return "Couper le bruit de neige";
+      return "Mute ambient snow sound";
+    }
+    if (l.indexOf("zh") === 0) return "开启真实雪声白噪音";
+    if (l.indexOf("fr") === 0) return "Activer le bruit de neige";
+    return "Play ambient snow sound";
+  }
+
+  function buildSpeakerSvg(on) {
+    if (on) {
+      return '<svg class="xsa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity=".22"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    }
+    return '<svg class="xsa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity=".14"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
+  }
+
+  function refreshSnowAudioBtn() {
+    if (!snowAudioBtn) return;
+    snowAudioBtn.classList.toggle("is-playing", snowAudioPlaying);
+    snowAudioBtn.classList.toggle("is-loading", snowAudioLoading);
+    snowAudioBtn.setAttribute("aria-pressed", snowAudioPlaying ? "true" : "false");
+    var tip = snowAudioTitle();
+    snowAudioBtn.title = tip;
+    snowAudioBtn.setAttribute("aria-label", tip);
+    var iconWrap = snowAudioBtn.querySelector(".xsa-icon-wrap");
+    if (iconWrap) iconWrap.innerHTML = buildSpeakerSvg(snowAudioPlaying);
+    var lbl = snowAudioBtn.querySelector(".xsa-label");
+    if (lbl) lbl.textContent = snowAudioLabel();
+  }
+
+  function computeSeamlessLoopBounds(buffer) {
+    var sr = buffer.sampleRate || 44100;
+    var ch = buffer.getChannelData(0);
+    var len = ch.length;
+    var maxTrim = Math.min(Math.floor(sr * 0.15), Math.floor(len * 0.05));
+    var startSample = 0;
+    while (startSample < maxTrim && Math.abs(ch[startSample]) < 0.001) startSample++;
+    var endSample = len - 1;
+    var minEnd = Math.max(startSample + sr, len - maxTrim);
+    while (endSample > minEnd && Math.abs(ch[endSample]) < 0.001) endSample--;
+    return {
+      start: startSample / sr,
+      end: (endSample + 1) / sr
+    };
+  }
+
+  function startWebAudioLoop(buffer) {
+    if (!snowAudioCtx || !snowAudioGain) return;
+    if (snowAudioStopTimer) { clearTimeout(snowAudioStopTimer); snowAudioStopTimer = null; }
+    if (snowAudioSrc) {
+      try { snowAudioSrc.stop(); } catch (_) {}
+      try { snowAudioSrc.disconnect(); } catch (_) {}
+      snowAudioSrc = null;
+    }
+    var src = snowAudioCtx.createBufferSource();
+    src.buffer = buffer;
+    src.loop = true;
+    var bounds = computeSeamlessLoopBounds(buffer);
+    src.loopStart = bounds.start;
+    src.loopEnd = bounds.end;
+    src.connect(snowAudioGain);
+
+    var nowT = snowAudioCtx.currentTime;
+    snowAudioGain.gain.cancelScheduledValues(nowT);
+    snowAudioGain.gain.setValueAtTime(0.0001, nowT);
+    snowAudioGain.gain.linearRampToValueAtTime(SNOW_AUDIO_VOL, nowT + 0.8);
+    src.start(nowT, bounds.start);
+    snowAudioSrc = src;
+  }
+
+  function startFallbackAudio() {
+    if (!snowAudioFallback) {
+      snowAudioFallback = new Audio(SNOW_AUDIO_URL);
+      snowAudioFallback.loop = true;
+      snowAudioFallback.preload = "auto";
+    }
+    snowAudioFallback.volume = SNOW_AUDIO_VOL;
+    var p = snowAudioFallback.play();
+    if (p && typeof p.then === "function") {
+      p.then(function () {
+        snowAudioLoading = false;
+        snowAudioPlaying = true;
+        refreshSnowAudioBtn();
+      }).catch(function () {
+        snowAudioLoading = false;
+        snowAudioPlaying = false;
+        refreshSnowAudioBtn();
+      });
+    } else {
+      snowAudioLoading = false;
+      snowAudioPlaying = true;
+      refreshSnowAudioBtn();
+    }
+  }
+
+  function stopSnowAudio() {
+    snowAudioLoading = false;
+    snowAudioPlaying = false;
+    refreshSnowAudioBtn();
+    if (snowAudioFallback) {
+      try { snowAudioFallback.pause(); } catch (_) {}
+    }
+    if (snowAudioCtx && snowAudioGain) {
+      var nowT = snowAudioCtx.currentTime;
+      snowAudioGain.gain.cancelScheduledValues(nowT);
+      snowAudioGain.gain.setValueAtTime(Math.max(0.0001, snowAudioGain.gain.value), nowT);
+      snowAudioGain.gain.linearRampToValueAtTime(0.0001, nowT + 0.45);
+      var srcToStop = snowAudioSrc;
+      snowAudioSrc = null;
+      if (snowAudioStopTimer) clearTimeout(snowAudioStopTimer);
+      snowAudioStopTimer = setTimeout(function () {
+        snowAudioStopTimer = null;
+        if (srcToStop) {
+          try { srcToStop.stop(); } catch (_) {}
+          try { srcToStop.disconnect(); } catch (_) {}
+        }
+        if (!snowAudioPlaying && snowAudioCtx && snowAudioCtx.state === "running") {
+          snowAudioCtx.suspend().catch(function () {});
+        }
+      }, 480);
+    }
+  }
+
+  function playSnowAudio() {
+    if (snowAudioLoading || snowAudioPlaying) return;
+    var AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx || location.protocol === "file:") {
+      snowAudioLoading = true;
+      refreshSnowAudioBtn();
+      startFallbackAudio();
+      return;
+    }
+    try {
+      if (!snowAudioCtx) {
+        snowAudioCtx = new AudioCtx();
+        snowAudioGain = snowAudioCtx.createGain();
+        snowAudioGain.gain.value = 0.0001;
+        snowAudioGain.connect(snowAudioCtx.destination);
+      }
+      if (snowAudioCtx.state === "suspended") {
+        snowAudioCtx.resume().catch(function () {});
+      }
+    } catch (_) {
+      snowAudioLoading = true;
+      refreshSnowAudioBtn();
+      startFallbackAudio();
+      return;
+    }
+
+    if (snowAudioBuf) {
+      snowAudioPlaying = true;
+      refreshSnowAudioBtn();
+      startWebAudioLoop(snowAudioBuf);
+      return;
+    }
+
+    snowAudioLoading = true;
+    refreshSnowAudioBtn();
+    fetch(SNOW_AUDIO_URL)
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.arrayBuffer();
+      })
+      .then(function (ab) {
+        return snowAudioCtx.decodeAudioData(ab);
+      })
+      .then(function (decoded) {
+        snowAudioBuf = decoded;
+        if (!snowAudioLoading || !enabled) {
+          snowAudioLoading = false;
+          refreshSnowAudioBtn();
+          return;
+        }
+        snowAudioLoading = false;
+        snowAudioPlaying = true;
+        refreshSnowAudioBtn();
+        startWebAudioLoop(decoded);
+      })
+      .catch(function () {
+        if (!snowAudioLoading || !enabled) {
+          snowAudioLoading = false;
+          refreshSnowAudioBtn();
+          return;
+        }
+        startFallbackAudio();
+      });
+  }
+
+  function toggleSnowAudio() {
+    if (snowAudioPlaying || snowAudioLoading) stopSnowAudio();
+    else playSnowAudio();
+  }
 
   var outerSegs = [1, 1, 1, 1, 1];
   var innerSegs = [1, 1, 1, 1, 1];
@@ -1079,6 +1311,36 @@
         }
       }
 
+      // 2b. Tactile Snow Ambient Sound Switch on Billboard
+      if (!document.getElementById("xmas-snow-audio")) {
+        snowAudioBtn = document.createElement("button");
+        snowAudioBtn.id = "xmas-snow-audio";
+        snowAudioBtn.type = "button";
+        if (!enabled) snowAudioBtn.className = "off";
+        snowAudioBtn.innerHTML =
+          '<span class="xsa-icon-wrap">' + buildSpeakerSvg(false) + "</span>" +
+          '<span class="xsa-label">' + snowAudioLabel() + "</span>" +
+          '<span class="xsa-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+          '<span class="xsa-track" aria-hidden="true"><span class="xsa-thumb"></span></span>';
+        var barEl = cardEl.querySelector(".b-saul-max-bar");
+        var onAirEl = barEl ? barEl.querySelector(".b-onair") : null;
+        if (barEl && onAirEl) {
+          var leftGroup = document.createElement("span");
+          leftGroup.className = "xmas-bar-left";
+          barEl.insertBefore(leftGroup, onAirEl);
+          leftGroup.appendChild(onAirEl);
+          leftGroup.appendChild(snowAudioBtn);
+        } else {
+          snowAudioBtn.classList.add("is-fallback-pos");
+          cardEl.appendChild(snowAudioBtn);
+        }
+        refreshSnowAudioBtn();
+        snowAudioBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          toggleSnowAudio();
+        });
+      }
+
       // Authentic -15°C intermittent neon tube sputter
       if (!prefersReduced) {
         (function scheduleColdSputter() {
@@ -1152,6 +1414,7 @@
         setTimeout(function () {
           var tip = document.getElementById("xmas-shovel-tip");
           if (tip) tip.textContent = shovelTipText();
+          refreshSnowAudioBtn();
         }, 25);
       });
     }
@@ -1237,7 +1500,7 @@
     });
     window.addEventListener("click", function (e) {
       if (!shovelMode || !enabled) return;
-      if (e.target && e.target.closest && e.target.closest("#xmas-shovel-dock")) return;
+      if (e.target && e.target.closest && (e.target.closest("#xmas-shovel-dock") || e.target.closest("#xmas-snow-audio"))) return;
       var bin = Math.max(0, Math.min(BINS - 1, Math.floor((e.clientX / Math.max(1, W)) * BINS)));
       var bankH = Math.max(frontBank[bin], midBank[bin]);
       // Generous bottom snow-clearing zone (works effortlessly whether drift is thin frost or 200px deep!)
@@ -1687,6 +1950,8 @@
       if (billGlCanvas) billGlCanvas.classList.toggle("off", !enabled);
       if (hatGlCanvas) hatGlCanvas.classList.toggle("off", !enabled);
       if (shovelBtn) shovelBtn.classList.toggle("off", !enabled);
+      if (snowAudioBtn) snowAudioBtn.classList.toggle("off", !enabled);
+      if (!enabled && (snowAudioPlaying || snowAudioLoading)) stopSnowAudio();
       if (!enabled && shovelMode) setShovelMode(false);
       try { localStorage.setItem(storageKey, enabled ? "on" : "off"); } catch (_) {}
       if (enabled && !rafId) tick();
