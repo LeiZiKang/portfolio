@@ -1,6 +1,6 @@
 {
   "$comment": "Derived public catalog of shipped all-platform apps (macOS, iOS, watchOS) and open-source tools. Regenerated automatically from the studio master catalog.",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-10",
   "hubUrl": "https://leizikang.github.io/portfolio/#apps",
   "apps": [
     {
@@ -679,6 +679,30 @@
   ],
   "ossTools": [
     {
+      "name": "BuildBeacon",
+      "lang": "Swift",
+      "url": "https://github.com/LeiZiKang/BuildBeacon",
+      "displayUrl": "github.com/LeiZiKang/BuildBeacon ↗",
+      "profileSummary": "native macOS menu bar & Wallboard monitor for Xcode Cloud across all Apple projects, with agent-native CLI wakeup (`buildbeacon wait`) · [Live Demo](https://leizikang.github.io/BuildBeacon/)",
+      "desc": {
+        "en": "Native macOS 15+ menu bar monitor and secondary-screen Wallboard for Xcode Cloud builds across every app in your Apple Developer team—100% local, MIT open source.",
+        "fr": "Moniteur macOS 15+ dans la barre de menus et Wallboard multi-projets pour suivre tous vos builds Xcode Cloud en local, sous licence MIT.",
+        "zh": "原生 macOS 15+ 菜单栏与副屏 Wallboard 监控工具，一把只读 Key 覆盖全团队所有 Xcode Cloud 构建，100% 本机运行、MIT 开源。"
+      },
+      "points": [
+        {
+          "en": "Single read-only App Store Connect .p8 key in Keychain (CryptoKit ES256) + zero-config gh CLI fallback",
+          "fr": "Clé App Store Connect .p8 lecture seule dans le Trousseau (CryptoKit ES256) + repli gh CLI sans config",
+          "zh": "单一只读 App Store Connect .p8 私钥存本机 Keychain（CryptoKit ES256），支持免配置 gh CLI 兜底"
+        },
+        {
+          "en": "Agent-native completion wakeup: buildbeacon wait CLI, targeted webhooks & opt-in shell hooks with zero key exposure",
+          "fr": "Réveil natif pour agents IA : CLI buildbeacon wait, webhooks ciblés et hooks shell opt-in sans exposer la clé",
+          "zh": "精准唤醒 AI Agent：内置 buildbeacon wait 后台等待、定向 Webhook 与可选 Shell Hook，零私钥暴露"
+        }
+      ]
+    },
+    {
       "name": "iphone-mirror-use",
       "lang": "Swift",
       "url": "https://github.com/LeiZiKang/iphone-mirror-use",
@@ -686,19 +710,16 @@
       "profileSummary": "fast, non-intrusive background macOS iPhone Mirroring & iOS-on-Mac automation for AI agents (MCP + CLI + Metal HUD + Experience Packs)",
       "desc": {
         "en": "Fast, non-intrusive background macOS iPhone Mirroring and iOS-on-Mac automation for AI agents—zero focus stealing, zero mouse hijacking.",
-        "zh": "面向 AI Agent 的后台无打扰 macOS iPhone Mirroring 与 Mac 上 iOS App 自动化工具——不抢焦点、不挪鼠标、不占剪贴板。",
-        "fr": "Automatisation rapide et non intrusive en arrière-plan de l'iPhone Mirroring macOS et des apps iOS sur Mac pour agents IA — sans voler le focus ni la souris."
+        "zh": "面向 AI Agent 的后台无打扰 macOS iPhone Mirroring 与 Mac 上 iOS App 自动化工具——不抢焦点、不挪鼠标、不占剪贴板。"
       },
       "points": [
         {
           "en": "Warm daemon merging Vision OCR + Accessibility into @ref snapshots",
-          "zh": "常驻守护进程融合 Vision OCR 与无障碍树输出 @ref 快照",
-          "fr": "Démon persistant fusionnant Vision OCR et Accessibilité en snapshots @ref"
+          "zh": "常驻守护进程融合 Vision OCR 与无障碍树输出 @ref 快照"
         },
         {
           "en": "MCP server, CLI, Metal activity HUD, and reusable Experience Packs",
-          "zh": "提供 MCP Server、CLI、Metal 活动光晕与可复用经验包",
-          "fr": "Serveur MCP, CLI, HUD d'activité Metal et Experience Packs réutilisables"
+          "zh": "提供 MCP Server、CLI、Metal 活动光晕与可复用经验包"
         }
       ]
     },
@@ -710,19 +731,16 @@
       "profileSummary": "plain-file project memory + bloat linter shared by Claude Code and Codex",
       "desc": {
         "en": "Plain-file project memory shared by Claude Code and Codex across sessions.",
-        "zh": "基于纯文本文件实现的轻量项目记忆，供 Claude Code 与 Codex 跨会话共享。",
-        "fr": "Mémoire projet en fichiers texte brut partagée entre Claude Code et Codex d'une session à l'autre."
+        "zh": "基于纯文本文件实现的轻量项目记忆，供 Claude Code 与 Codex 跨会话共享。"
       },
       "points": [
         {
           "en": "About 25 lines of rules & session-start hook",
-          "zh": "约 25 行规则与会话启动 hook",
-          "fr": "Environ 25 lignes de règles et un hook de démarrage de session"
+          "zh": "约 25 行规则与会话启动 hook"
         },
         {
           "en": "Linter for bloat and stale state",
-          "zh": "检测内容冗余与陈旧状态的 Linter",
-          "fr": "Linter détectant le superflu et les états obsolètes"
+          "zh": "检测内容冗余与陈旧状态的 Linter"
         }
       ]
     },
@@ -734,19 +752,16 @@
       "profileSummary": "brief / build / review delegation workflow between Claude Code and local Codex CLI",
       "desc": {
         "en": "Claude Code skill: Claude writes the brief and reviews, the local Codex CLI builds.",
-        "zh": "Claude Code Skill：由 Claude 负责需求拆解与把关验收，本地 Codex CLI 负责编码实现。",
-        "fr": "Skill Claude Code : Claude rédige le brief et fait la revue, le CLI Codex local implémente."
+        "zh": "Claude Code Skill：由 Claude 负责需求拆解与把关验收，本地 Codex CLI 负责编码实现。"
       },
       "points": [
         {
           "en": "Brief → build → review delegation loop",
-          "zh": "需求拆解 → 编码实现 → 验收闭环",
-          "fr": "Boucle de délégation brief → build → revue"
+          "zh": "需求拆解 → 编码实现 → 验收闭环"
         },
         {
           "en": "Reduces Claude quota consumption on heavy edits",
-          "zh": "大幅节省高频编码时的 Claude 用量",
-          "fr": "Réduit la consommation de quota Claude sur les gros chantiers"
+          "zh": "大幅节省高频编码时的 Claude 用量"
         }
       ]
     },
@@ -758,19 +773,16 @@
       "profileSummary": "TypeScript status-line extension with local usage forecasting",
       "desc": {
         "en": "A hopping Clawd and a usage forecast rendered above the Claude Code prompt.",
-        "zh": "在 Claude Code 终端提示符上方显示跳跃的 Clawd 动画与 Token 用量预估。",
-        "fr": "Un Clawd animé et une prévision de consommation affichés au-dessus du prompt Claude Code."
+        "zh": "在 Claude Code 终端提示符上方显示跳跃的 Clawd 动画与 Token 用量预估。"
       },
       "points": [
         {
           "en": "Lightweight status-line extension",
-          "zh": "轻量终端状态栏扩展",
-          "fr": "Extension légère de barre d'état"
+          "zh": "轻量终端状态栏扩展"
         },
         {
           "en": "Usage forecast derived from local session data",
-          "zh": "基于本地历史会话数据的用量预估",
-          "fr": "Prévision calculée à partir des sessions locales"
+          "zh": "基于本地历史会话数据的用量预估"
         }
       ]
     }
