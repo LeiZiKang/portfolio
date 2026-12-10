@@ -7,6 +7,7 @@ Zero-build static personal portfolio hosted on GitHub Pages (`https://leizikang.
 - `index.html` — Semantic page skeleton (EN / FR / ZH via `data-en` / `data-fr` / `data-zh`).
 - `styles/main.css` — Design tokens (warm paper light mode + warm obsidian dark mode) and layout styles.
 - `profiles/identity.json` — Shared public identity (name, role, availability, contact, social handles, links, experience, writing, stack) driving all platforms.
+- `profiles/taxonomy.json` — Canonical 3-axis orthogonal project taxonomy (`tier` × `kind` × `distribution`, plus `domain`), enforced across `apps.json` by `scripts/check.mjs`.
 - `profiles/<platform>/` — Per-platform profile folders (`github/`, `portfolio/`, `wallet/`, `blog/`, `x/`, `linkedin/`), each owning its own `config.json`, `render.mjs`, and platform-specific `assets/`.
 - `scripts/profiles.mjs` — Unified Multi-Profile Hub CLI (`status`, `diff`, `preview`, `sync --target=... [--push]`).
 - `scripts/apps-data.js` — Auto-generated from `apps.json` via `node scripts/profiles.mjs sync --target=portfolio` (or `node scripts/sync-profile.mjs`). Do not hand-edit.
@@ -31,6 +32,9 @@ Zero-build static personal portfolio hosted on GitHub Pages (`https://leizikang.
 ```bash
 # 1. Check cross-platform profile health & live GitHub README / Pinned Repos drift
 node scripts/profiles.mjs status
+
+# 1b. Inspect full 3-axis project taxonomy (tier × kind × distribution)
+node scripts/profiles.mjs taxonomy
 
 # 2. Diff desired profiles/github layout against live github.com/LeiZiKang
 node scripts/profiles.mjs diff

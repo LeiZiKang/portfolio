@@ -41,14 +41,20 @@ export function loadJson(filePath) {
   return JSON.parse(readFileSync(filePath, "utf8"));
 }
 
+export function loadTaxonomy(rootDir) {
+  return loadJson(resolve(rootDir, "profiles/taxonomy.json"));
+}
+
 export function loadSharedContext(rootDir) {
   const identity = loadJson(resolve(rootDir, "profiles/identity.json"));
+  const taxonomy = loadTaxonomy(rootDir);
   const catalog = loadJson(resolve(rootDir, "apps.json"));
   const appCount = (catalog.apps || []).length;
   const ossCount = (catalog.ossTools || []).length;
   return {
     rootDir,
     identity,
+    taxonomy,
     catalog,
     vars: {
       appCount,
@@ -61,6 +67,33 @@ export function loadSharedContext(rootDir) {
       timezone: identity.availability.timezone,
     },
   };
+}
+
+export function getUnifiedProjects(ctx) {
+  const { catalog } = ctx;
+  const appItems = (catalog.apps || []).map((a) => ({
+    id: a.id,
+    name: a.name.en,
+    tier: a.tier,
+    kind: a.kind,
+    domain: a.domain,
+    platforms: a.platforms || [],
+    distribution: a.distribution || [],
+    url: a.websiteUrl || a.primaryUrl,
+    source: "apps",
+  }));
+  const ossItems = (catalog.ossTools || []).map((t) => ({
+    id: t.name.toLowerCase(),
+    name: t.name,
+    tier: t.tier,
+    kind: t.kind,
+    domain: t.domain,
+    platforms: t.platforms || [],
+    distribution: t.distribution || [],
+    url: t.websiteUrl || t.url,
+    source: "ossTools",
+  }));
+  return [...appItems, ...ossItems];
 }
 
 export function writeFileEnsureDir(filePath, content) {

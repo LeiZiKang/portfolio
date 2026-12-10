@@ -22,7 +22,12 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { arraysEqual, loadSharedContext, writeFileEnsureDir } from "../profiles/shared/utils.mjs";
+import {
+  arraysEqual,
+  getUnifiedProjects,
+  loadSharedContext,
+  writeFileEnsureDir,
+} from "../profiles/shared/utils.mjs";
 import * as githubProfile from "../profiles/github/render.mjs";
 import * as portfolioProfile from "../profiles/portfolio/render.mjs";
 import * as walletProfile from "../profiles/wallet/render.mjs";
@@ -73,6 +78,7 @@ function printHelp() {
 
 Usage:
   node scripts/profiles.mjs status [--offline]
+  node scripts/profiles.mjs taxonomy
   node scripts/profiles.mjs diff [--target=github]
   node scripts/profiles.mjs preview [--target=x,linkedin,blog,github]
   node scripts/profiles.mjs sync [--target=all|portfolio|github|wallet|blog|x|linkedin|social] [--push] [--blog-dir=<path>]
@@ -101,6 +107,32 @@ if (flags.help || cmd === "help") {
 }
 
 const ctx = loadSharedContext(rootDir);
+
+if (cmd === "taxonomy") {
+  const projects = getUnifiedProjects(ctx);
+  const byTier = {};
+  const byKind = {};
+  for (const p of projects) {
+    byTier[p.tier] = (byTier[p.tier] || 0) + 1;
+    byKind[p.kind] = (byKind[p.kind] || 0) + 1;
+  }
+  console.log(`Project Taxonomy (${projects.length} cataloged projects)`);
+  console.log(
+    `  tier : ${Object.entries(byTier).map(([k, v]) => `${k}=${v}`).join(" · ")}`
+  );
+  console.log(
+    `  kind : ${Object.entries(byKind).map(([k, v]) => `${k}=${v}`).join(" · ")}`
+  );
+  console.log("─".repeat(92));
+  console.log(`${"PROJECT".padEnd(24)} ${"TIER".padEnd(13)} ${"KIND".padEnd(12)} ${"DOMAIN".padEnd(13)} DISTRIBUTION`);
+  console.log("─".repeat(92));
+  for (const p of projects) {
+    console.log(
+      `${p.name.padEnd(24)} ${p.tier.padEnd(13)} ${p.kind.padEnd(12)} ${p.domain.padEnd(13)} ${p.distribution.join(", ")}`
+    );
+  }
+  process.exit(0);
+}
 
 if (cmd === "status") {
   const pCfg = portfolioProfile.loadConfig(rootDir);

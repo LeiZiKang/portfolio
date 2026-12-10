@@ -29,6 +29,7 @@ const requiredFiles = [
   "scripts/sync-activity.mjs",
   "scripts/profiles.mjs",
   "profiles/identity.json",
+  "profiles/taxonomy.json",
   "profiles/shared/utils.mjs",
   "profiles/github/config.json",
   "profiles/github/render.mjs",
@@ -156,9 +157,10 @@ for (const day of activity.days || []) {
   }
 }
 
-// 6. Multi-profile config validation (char limits, icons, pinned repos)
+// 6. Multi-profile & 3-axis taxonomy validation (char limits, icons, pinned repos, tier/kind/distribution/domain)
 const profileJsonFiles = [
   "profiles/identity.json",
+  "profiles/taxonomy.json",
   "profiles/github/config.json",
   "profiles/portfolio/config.json",
   "profiles/wallet/config.json",
@@ -168,9 +170,26 @@ const profileJsonFiles = [
 ];
 const profileRawPairs = profileJsonFiles.map((rel) => [rel, readFileSync(resolve(root, rel), "utf8")]);
 const identity = JSON.parse(profileRawPairs[0][1]);
-const ghCfg = JSON.parse(profileRawPairs[1][1]);
-const xCfg = JSON.parse(profileRawPairs[5][1]);
-const liCfg = JSON.parse(profileRawPairs[6][1]);
+const taxonomy = JSON.parse(profileRawPairs[1][1]);
+const ghCfg = JSON.parse(profileRawPairs[2][1]);
+const xCfg = JSON.parse(profileRawPairs[6][1]);
+const liCfg = JSON.parse(profileRawPairs[7][1]);
+
+const validProjectTiers = new Set(Object.keys(taxonomy.axes?.tier?.values || {}));
+const validKinds = new Set(Object.keys(taxonomy.axes?.kind?.values || {}));
+const validDists = new Set(taxonomy.axes?.distribution?.values || []);
+const validDomains = new Set(taxonomy.axes?.domain?.values || []);
+
+for (const item of [...(catalog.apps || []), ...(catalog.ossTools || [])]) {
+  const label = item.id || item.name;
+  assert(validProjectTiers.has(item.tier), `apps.json: "${label}" has invalid tier "${item.tier}"`);
+  assert(validKinds.has(item.kind), `apps.json: "${label}" has invalid kind "${item.kind}"`);
+  assert(validDomains.has(item.domain), `apps.json: "${label}" has invalid domain "${item.domain}"`);
+  assert(
+    Array.isArray(item.distribution) && item.distribution.length > 0 && item.distribution.every((d) => validDists.has(d)),
+    `apps.json: "${label}" has invalid distribution ${JSON.stringify(item.distribution)}`
+  );
+}
 
 assert(Boolean(identity.name && identity.contact?.email), "profiles/identity.json: missing name or contact.email");
 assert(Array.isArray(ghCfg.pinnedRepos) && ghCfg.pinnedRepos.length <= 6, "profiles/github/config.json: pinnedRepos must have at most 6 entries");

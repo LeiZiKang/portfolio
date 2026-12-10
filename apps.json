@@ -6,10 +6,15 @@
     {
       "id": "linger",
       "num": "01",
+      "tier": "commercial",
+      "kind": "app",
+      "domain": "media",
       "platforms": [
         "macOS"
       ],
-      "distribution": "direct",
+      "distribution": [
+        "direct_dmg"
+      ],
       "name": {
         "en": "Linger",
         "zh": "Linger 余音",
@@ -109,12 +114,17 @@
     {
       "id": "sugarwatt",
       "num": "02",
+      "tier": "commercial",
+      "kind": "app",
+      "domain": "hardware",
       "platforms": [
         "iOS",
         "watchOS",
         "macOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store"
+      ],
       "name": {
         "en": "SugarWatt",
         "zh": "SugarWatt",
@@ -202,11 +212,16 @@
     {
       "id": "moontide",
       "num": "03",
+      "tier": "commercial",
+      "kind": "app",
+      "domain": "health",
       "platforms": [
         "iOS",
         "watchOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store"
+      ],
       "name": {
         "en": "Moontide",
         "zh": "Moontide 月汐",
@@ -288,10 +303,15 @@
     {
       "id": "voltyn",
       "num": "04",
+      "tier": "commercial",
+      "kind": "app",
+      "domain": "system",
       "platforms": [
         "macOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store"
+      ],
       "name": {
         "en": "Voltyn",
         "zh": "Voltyn",
@@ -369,10 +389,15 @@
     {
       "id": "glasswitch",
       "num": "05",
+      "tier": "commercial",
+      "kind": "app",
+      "domain": "system",
       "platforms": [
         "macOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store"
+      ],
       "name": {
         "en": "Glasswitch",
         "zh": "Glasswitch",
@@ -449,10 +474,16 @@
     {
       "id": "codex-viewer",
       "num": "06",
+      "tier": "hybrid",
+      "kind": "app",
+      "domain": "devtools",
       "platforms": [
         "macOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store",
+        "github_releases"
+      ],
       "name": {
         "en": "Codex Session Viewer",
         "zh": "Codex Session Viewer",
@@ -508,6 +539,14 @@
       "links": [
         {
           "label": {
+            "en": "Website ↗",
+            "zh": "项目官网 ↗",
+            "fr": "Site web ↗"
+          },
+          "href": "https://leizikang.github.io/CodexSessionViewer/"
+        },
+        {
+          "label": {
             "en": "Mac App Store ↗",
             "zh": "Mac App Store ↗",
             "fr": "Mac App Store ↗"
@@ -523,15 +562,21 @@
           },
           "href": "https://github.com/LeiZiKang/CodexSessionViewer"
         }
-      ]
+      ],
+      "websiteUrl": "https://leizikang.github.io/CodexSessionViewer/"
     },
     {
       "id": "mindnotes",
       "num": "07",
+      "tier": "commercial",
+      "kind": "app",
+      "domain": "productivity",
       "platforms": [
         "macOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store"
+      ],
       "name": {
         "en": "MindNotes – Quick Capture",
         "zh": "MindNotes 悬浮速记",
@@ -600,10 +645,16 @@
     {
       "id": "utc-time-looker",
       "num": "08",
+      "tier": "hybrid",
+      "kind": "app",
+      "domain": "devtools",
       "platforms": [
         "macOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store",
+        "github_releases"
+      ],
       "name": {
         "en": "UTC Time Looker",
         "zh": "UTC Time Looker",
@@ -680,8 +731,19 @@
   "ossTools": [
     {
       "name": "BuildBeacon",
+      "tier": "open_source",
+      "kind": "app",
+      "domain": "devtools",
+      "platforms": [
+        "macOS"
+      ],
+      "distribution": [
+        "homebrew",
+        "github_releases"
+      ],
       "lang": "Swift",
       "url": "https://github.com/LeiZiKang/BuildBeacon",
+      "websiteUrl": "https://leizikang.github.io/BuildBeacon/",
       "displayUrl": "github.com/LeiZiKang/BuildBeacon ↗",
       "profileSummary": "native macOS menu bar & Wallboard monitor for Xcode Cloud across all Apple projects, with agent-native CLI wakeup (`buildbeacon wait`) · [Live Demo](https://leizikang.github.io/BuildBeacon/)",
       "desc": {
@@ -704,85 +766,176 @@
     },
     {
       "name": "iphone-mirror-use",
+      "tier": "open_source",
+      "kind": "agent_tool",
+      "domain": "ai_agents",
+      "platforms": [
+        "macOS",
+        "CLI"
+      ],
+      "distribution": [
+        "homebrew",
+        "github_releases"
+      ],
       "lang": "Swift",
       "url": "https://github.com/LeiZiKang/iphone-mirror-use",
+      "websiteUrl": "https://leizikang.github.io/iphone-mirror-use/",
       "displayUrl": "github.com/LeiZiKang/iphone-mirror-use ↗",
       "profileSummary": "fast, non-intrusive background macOS iPhone Mirroring & Mac app automation for AI agents (19 MCP tools + CLI + guarded managed clipboard + Metal HUD) · [Website](https://leizikang.github.io/iphone-mirror-use/)",
       "desc": {
         "en": "Fast, non-intrusive background macOS iPhone Mirroring and Mac/iOS-on-Mac automation for AI agents—zero focus stealing, zero cursor hijacking, and conflict-checked managed clipboard pasting.",
-        "zh": "面向 AI Agent 的后台无打扰 macOS iPhone Mirroring 与 Mac/iOS-on-Mac App 自动化工具——零抢焦点、零动鼠标，内置防污染专属剪贴板原子粘贴。"
+        "zh": "面向 AI Agent 的后台无打扰 macOS iPhone Mirroring 与 Mac/iOS-on-Mac App 自动化工具——零抢焦点、零动鼠标，内置防污染专属剪贴板原子粘贴。",
+        "fr": "Automatisation rapide et non intrusive en arrière-plan de l'iPhone Mirroring macOS et des apps Mac/iOS pour agents IA — zéro vol de focus ni de curseur."
       },
       "points": [
         {
           "en": "Warm daemon merging Vision OCR + Accessibility into @ref snapshots, plus guarded private-slot clipboard paste",
-          "zh": "常驻守护进程融合 Vision OCR 与无障碍树输出 @ref 快照，内置私有槽位受保护原子粘贴"
+          "zh": "常驻守护进程融合 Vision OCR 与无障碍树输出 @ref 快照，内置私有槽位受保护原子粘贴",
+          "fr": "Démon persistant fusionnant Vision OCR et Accessibilité en snapshots @ref, avec collage presse-papiers protégé"
         },
         {
           "en": "19 MCP tools, CLI, unhideable Metal activity HUD + Touch ID Stop, and reusable Experience Packs",
-          "zh": "提供 19 个 MCP 工具、CLI、不可关闭 Metal 活动光晕 + Touch ID 急停与可复用经验包"
+          "zh": "提供 19 个 MCP 工具、CLI、不可关闭 Metal 活动光晕 + Touch ID 急停与可复用经验包",
+          "fr": "19 outils MCP, CLI, HUD d'activité Metal impossible à masquer + arrêt Touch ID et Experience Packs réutilisables"
+        }
+      ]
+    },
+    {
+      "name": "fuck-anthropic-guard",
+      "tier": "open_source",
+      "kind": "app",
+      "domain": "system",
+      "platforms": [
+        "macOS"
+      ],
+      "distribution": [
+        "homebrew",
+        "github_releases"
+      ],
+      "lang": "Swift",
+      "url": "https://github.com/LeiZiKang/fuck-anthropic-guard",
+      "websiteUrl": "https://leizikang.github.io/fuck-anthropic-guard/",
+      "displayUrl": "github.com/LeiZiKang/fuck-anthropic-guard ↗",
+      "profileSummary": "native macOS Network System Extension (NEFilterDataProvider), Menu Bar & Dock guard with BSM audit_token & Mach XPC leases · [Website](https://leizikang.github.io/fuck-anthropic-guard/)",
+      "desc": {
+        "en": "Native macOS Network System Extension, Menu Bar & Dock guard that pins recognized Claude Desktop and Claude Code sockets to a verified local Surge route—with BSM audit_token attribution and 6-second Mach XPC leases.",
+        "fr": "Extension système réseau macOS native (NEFilterDataProvider) avec barre de menus et Dock vérifiant les sockets Claude via BSM audit_token et baux Mach XPC de 6 secondes.",
+        "zh": "原生 macOS 网络系统扩展（NEFilterDataProvider）+ 菜单栏与 Dock 护盾：基于内核 BSM audit_token 进程归因与 6 秒 Mach XPC 租约校验 Claude 本地路由。"
+      },
+      "points": [
+        {
+          "en": "Kernel BSM audit_token attribution + NEFilterDataProvider loopback TCP pinning with immediate mid-stream revocation",
+          "fr": "Attribution noyau BSM audit_token + filtrage TCP NEFilterDataProvider avec révocation immédiate en cours de flux",
+          "zh": "内核 BSM audit_token 进程归因 + NEFilterDataProvider 环回 TCP 固定与流中即时吊销"
+        },
+        {
+          "en": "Synchronized 6-state Menu Bar & Dock badges, Universal 2 notarized Homebrew Cask, and 925 offline unit assertions",
+          "fr": "Badges barre de menus et Dock à 6 états synchronisés, Homebrew Cask Universal 2 notarisé et 925 assertions hors ligne",
+          "zh": "菜单栏与 Dock 六态同步指示器、Universal 2 公证 Homebrew Cask 与 925 项离线单测断言"
         }
       ]
     },
     {
       "name": "agent-memory",
+      "tier": "open_source",
+      "kind": "agent_tool",
+      "domain": "ai_agents",
+      "platforms": [
+        "CLI"
+      ],
+      "distribution": [
+        "github_releases"
+      ],
       "lang": "Shell",
       "url": "https://github.com/LeiZiKang/agent-memory",
+      "websiteUrl": "https://leizikang.github.io/agent-memory/",
       "displayUrl": "github.com/LeiZiKang/agent-memory ↗",
       "profileSummary": "plain-file project memory + bloat linter shared by Claude Code and Codex",
       "desc": {
         "en": "Plain-file project memory shared by Claude Code and Codex across sessions.",
-        "zh": "基于纯文本文件实现的轻量项目记忆，供 Claude Code 与 Codex 跨会话共享。"
+        "zh": "基于纯文本文件实现的轻量项目记忆，供 Claude Code 与 Codex 跨会话共享。",
+        "fr": "Mémoire projet en fichiers texte brut partagée entre Claude Code et Codex d'une session à l'autre."
       },
       "points": [
         {
           "en": "About 25 lines of rules & session-start hook",
-          "zh": "约 25 行规则与会话启动 hook"
+          "zh": "约 25 行规则与会话启动 hook",
+          "fr": "Environ 25 lignes de règles et un hook de démarrage de session"
         },
         {
           "en": "Linter for bloat and stale state",
-          "zh": "检测内容冗余与陈旧状态的 Linter"
+          "zh": "检测内容冗余与陈旧状态的 Linter",
+          "fr": "Linter détectant le superflu et les états obsolètes"
         }
       ]
     },
     {
       "name": "codex-delegate",
+      "tier": "open_source",
+      "kind": "agent_tool",
+      "domain": "ai_agents",
+      "platforms": [
+        "CLI"
+      ],
+      "distribution": [
+        "claude_plugin",
+        "github_releases"
+      ],
       "lang": "Shell",
       "url": "https://github.com/LeiZiKang/codex-delegate",
+      "websiteUrl": "https://leizikang.github.io/codex-delegate/",
       "displayUrl": "github.com/LeiZiKang/codex-delegate ↗",
       "profileSummary": "brief / build / review delegation workflow between Claude Code and local Codex CLI",
       "desc": {
         "en": "Claude Code skill: Claude writes the brief and reviews, the local Codex CLI builds.",
-        "zh": "Claude Code Skill：由 Claude 负责需求拆解与把关验收，本地 Codex CLI 负责编码实现。"
+        "zh": "Claude Code Skill：由 Claude 负责需求拆解与把关验收，本地 Codex CLI 负责编码实现。",
+        "fr": "Skill Claude Code : Claude rédige le brief et fait la revue, le CLI Codex local implémente."
       },
       "points": [
         {
           "en": "Brief → build → review delegation loop",
-          "zh": "需求拆解 → 编码实现 → 验收闭环"
+          "zh": "需求拆解 → 编码实现 → 验收闭环",
+          "fr": "Boucle de délégation brief → build → revue"
         },
         {
           "en": "Reduces Claude quota consumption on heavy edits",
-          "zh": "大幅节省高频编码时的 Claude 用量"
+          "zh": "大幅节省高频编码时的 Claude 用量",
+          "fr": "Réduit la consommation de quota Claude sur les gros chantiers"
         }
       ]
     },
     {
       "name": "clawd-usage-weather",
+      "tier": "open_source",
+      "kind": "agent_tool",
+      "domain": "ai_agents",
+      "platforms": [
+        "CLI"
+      ],
+      "distribution": [
+        "claude_plugin",
+        "github_releases"
+      ],
       "lang": "TypeScript",
       "url": "https://github.com/LeiZiKang/clawd-usage-weather",
+      "websiteUrl": "https://leizikang.github.io/clawd-usage-weather/",
       "displayUrl": "github.com/LeiZiKang/clawd-usage-weather ↗",
       "profileSummary": "TypeScript status-line extension with local usage forecasting",
       "desc": {
         "en": "A hopping Clawd and a usage forecast rendered above the Claude Code prompt.",
-        "zh": "在 Claude Code 终端提示符上方显示跳跃的 Clawd 动画与 Token 用量预估。"
+        "zh": "在 Claude Code 终端提示符上方显示跳跃的 Clawd 动画与 Token 用量预估。",
+        "fr": "Un Clawd animé et une prévision météo de consommation au-dessus du prompt Claude Code."
       },
       "points": [
         {
           "en": "Lightweight status-line extension",
-          "zh": "轻量终端状态栏扩展"
+          "zh": "轻量终端状态栏扩展",
+          "fr": "Extension légère de barre d'état avec jauge de vitesse et heatmap 26 semaines"
         },
         {
           "en": "Usage forecast derived from local session data",
-          "zh": "基于本地历史会话数据的用量预估"
+          "zh": "基于本地历史会话数据的用量预估",
+          "fr": "Prévision calculée 100 % en local à partir des sessions"
         }
       ]
     }

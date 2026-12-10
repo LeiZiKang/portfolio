@@ -4,8 +4,14 @@ var APPS_DATA = [
   {
     "id": "linger",
     "num": "01",
+    "tier": "commercial",
+    "kind": "app",
+    "domain": "media",
     "platforms": [
       "macOS"
+    ],
+    "distribution": [
+      "direct_dmg"
     ],
     "name": {
       "en": "Linger",
@@ -103,10 +109,16 @@ var APPS_DATA = [
   {
     "id": "sugarwatt",
     "num": "02",
+    "tier": "commercial",
+    "kind": "app",
+    "domain": "hardware",
     "platforms": [
       "iOS",
       "watchOS",
       "macOS"
+    ],
+    "distribution": [
+      "app_store"
     ],
     "name": {
       "en": "SugarWatt",
@@ -192,9 +204,15 @@ var APPS_DATA = [
   {
     "id": "moontide",
     "num": "03",
+    "tier": "commercial",
+    "kind": "app",
+    "domain": "health",
     "platforms": [
       "iOS",
       "watchOS"
+    ],
+    "distribution": [
+      "app_store"
     ],
     "name": {
       "en": "Moontide",
@@ -274,8 +292,14 @@ var APPS_DATA = [
   {
     "id": "voltyn",
     "num": "04",
+    "tier": "commercial",
+    "kind": "app",
+    "domain": "system",
     "platforms": [
       "macOS"
+    ],
+    "distribution": [
+      "app_store"
     ],
     "name": {
       "en": "Voltyn",
@@ -351,8 +375,14 @@ var APPS_DATA = [
   {
     "id": "glasswitch",
     "num": "05",
+    "tier": "commercial",
+    "kind": "app",
+    "domain": "system",
     "platforms": [
       "macOS"
+    ],
+    "distribution": [
+      "app_store"
     ],
     "name": {
       "en": "Glasswitch",
@@ -427,8 +457,15 @@ var APPS_DATA = [
   {
     "id": "codex-viewer",
     "num": "06",
+    "tier": "hybrid",
+    "kind": "app",
+    "domain": "devtools",
     "platforms": [
       "macOS"
+    ],
+    "distribution": [
+      "app_store",
+      "github_releases"
     ],
     "name": {
       "en": "Codex Session Viewer",
@@ -482,6 +519,14 @@ var APPS_DATA = [
     "links": [
       {
         "label": {
+          "en": "Website ↗",
+          "zh": "项目官网 ↗",
+          "fr": "Site web ↗"
+        },
+        "href": "https://leizikang.github.io/CodexSessionViewer/"
+      },
+      {
+        "label": {
           "en": "Mac App Store ↗",
           "zh": "Mac App Store ↗",
           "fr": "Mac App Store ↗"
@@ -502,8 +547,14 @@ var APPS_DATA = [
   {
     "id": "mindnotes",
     "num": "07",
+    "tier": "commercial",
+    "kind": "app",
+    "domain": "productivity",
     "platforms": [
       "macOS"
+    ],
+    "distribution": [
+      "app_store"
     ],
     "name": {
       "en": "MindNotes – Quick Capture",
@@ -570,8 +621,15 @@ var APPS_DATA = [
   {
     "id": "utc-time-looker",
     "num": "08",
+    "tier": "hybrid",
+    "kind": "app",
+    "domain": "devtools",
     "platforms": [
       "macOS"
+    ],
+    "distribution": [
+      "app_store",
+      "github_releases"
     ],
     "name": {
       "en": "UTC Time Looker",

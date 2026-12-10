@@ -1,0 +1,64 @@
+{
+  "$comment": "Canonical 3-axis orthogonal project taxonomy shared across Portfolio, GitHub Profile, Blog, Wallet, and cross-agent repo status.json.",
+  "schemaVersion": 1,
+  "axes": {
+    "tier": {
+      "description": "Business model & engineering baseline routing",
+      "values": {
+        "commercial": {
+          "label": { "en": "Commercial", "fr": "Commercial", "zh": "商业应用" },
+          "baseline": "commercial-app-baseline"
+        },
+        "open_source": {
+          "label": { "en": "Open Source", "fr": "Open Source", "zh": "开源项目" },
+          "baseline": "open-source-repo-baseline"
+        },
+        "hybrid": {
+          "label": { "en": "Open Source + Store", "fr": "Open Source + Store", "zh": "开源 + 商店双栖" },
+          "baseline": "open-source-repo-baseline + app-store"
+        }
+      }
+    },
+    "kind": {
+      "description": "Primary product form factor",
+      "values": {
+        "app": {
+          "label": { "en": "Native Apple App", "fr": "App Apple native", "zh": "原生 Apple 应用" }
+        },
+        "agent_tool": {
+          "label": { "en": "AI Agent Tool", "fr": "Outil Agent IA", "zh": "AI Agent 工具" }
+        },
+        "library": {
+          "label": { "en": "Library & Demo", "fr": "Bibliothèque & Démo", "zh": "组件库与示例" }
+        },
+        "web": {
+          "label": { "en": "Web & Digital Card", "fr": "Web & Carte digitale", "zh": "网站与电子名片" }
+        }
+      }
+    },
+    "distribution": {
+      "description": "Release & delivery channels (multi-select)",
+      "values": [
+        "app_store",
+        "direct_dmg",
+        "homebrew",
+        "github_releases",
+        "claude_plugin",
+        "web"
+      ]
+    },
+    "domain": {
+      "description": "Functional product domain",
+      "values": [
+        "media",
+        "hardware",
+        "health",
+        "system",
+        "productivity",
+        "devtools",
+        "ai_agents",
+        "web"
+      ]
+    }
+  }
+}

@@ -21,7 +21,11 @@ export function sync(ctx) {
   const portfolioApps = catalog.apps.map((app) => ({
     id: app.id,
     num: app.num,
+    tier: app.tier,
+    kind: app.kind,
+    domain: app.domain,
     platforms: app.platforms,
+    distribution: app.distribution,
     name: app.name,
     cat: app.cat,
     tag: app.tag,

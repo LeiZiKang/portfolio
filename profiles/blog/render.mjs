@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { loadJson, writeFileEnsureDir } from "../shared/utils.mjs";
+import { getUnifiedProjects, loadJson, writeFileEnsureDir } from "../shared/utils.mjs";
 import { loadConfig as loadGithubConfig } from "../github/render.mjs";
 
 export function loadConfig(rootDir) {
@@ -8,11 +8,12 @@ export function loadConfig(rootDir) {
 }
 
 export function renderPayload(ctx) {
-  const { identity, catalog } = ctx;
+  const { identity, taxonomy, catalog } = ctx;
   const ghCfg = loadGithubConfig(ctx.rootDir);
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     generatedFrom: "portfolio/profiles",
+    taxonomy: taxonomy.axes,
     identity: {
       name: identity.name,
       shortName: identity.shortName,
@@ -24,6 +25,7 @@ export function renderPayload(ctx) {
       links: identity.links,
       bio: identity.bio,
     },
+    projects: getUnifiedProjects(ctx),
     featuredOpenSource: (ghCfg.openSource?.featured || []).map((p) => ({
       name: p.name,
       slug: p.slug,
@@ -37,15 +39,26 @@ export function renderPayload(ctx) {
     apps: (catalog.apps || []).map((a) => ({
       id: a.id,
       name: a.name,
+      tier: a.tier,
+      kind: a.kind,
+      domain: a.domain,
       platforms: a.platforms,
+      distribution: a.distribution,
       primaryUrl: a.primaryUrl,
+      websiteUrl: a.websiteUrl || null,
       summary: a.profileSummary,
       tag: a.tag,
     })),
     ossTools: (catalog.ossTools || []).map((t) => ({
       name: t.name,
+      tier: t.tier,
+      kind: t.kind,
+      domain: t.domain,
+      platforms: t.platforms,
+      distribution: t.distribution,
       lang: t.lang,
       url: t.url,
+      websiteUrl: t.websiteUrl || null,
       summary: t.profileSummary,
       desc: t.desc,
     })),
