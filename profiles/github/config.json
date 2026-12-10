@@ -1,0 +1,195 @@
+{
+  "$comment": "GitHub Profile (github.com/LeiZiKang) layout, Bento cards, collapsible Shipped Apps & declarative Pinned Repos.",
+  "schemaVersion": 1,
+  "repo": "LeiZiKang/LeiZiKang",
+  "sectionsOrder": [
+    "openSource",
+    "shippedApps",
+    "experience",
+    "writing",
+    "stack"
+  ],
+  "shippedApps": {
+    "collapsible": true,
+    "defaultOpen": false
+  },
+  "openSource": {
+    "title": "### 🧩 Open Source Projects",
+    "moreSummary": "🛠️ More open-source developer tools",
+    "featured": [
+      {
+        "name": "BuildBeacon",
+        "slug": "buildbeacon",
+        "repoUrl": "https://github.com/LeiZiKang/BuildBeacon",
+        "demoLabel": "Live Demo ↗",
+        "demoUrl": "https://leizikang.github.io/BuildBeacon/",
+        "icon": "profiles/github/assets/buildbeacon.png",
+        "iconBox": { "x": 20, "y": 20, "size": 64 },
+        "badge": "OSS · Swift",
+        "titleTooltip": "BuildBeacon v0.3.1 — native macOS Main Window & Dock-only / menu bar monitor for Xcode Cloud, with project app icons, search & agent wakeup",
+        "line1": "macOS Main Window, Dock & menu bar monitor",
+        "line2": "for Xcode Cloud, with project icons & CLI wakeup",
+        "pills": ["macOS", "Xcode Cloud", "Main Window", "CLI · wait"],
+        "accent": {
+          "dark": {
+            "bg": "rgba(56,139,253,0.16)",
+            "border": "rgba(88,166,255,0.38)",
+            "text": "#79c0ff",
+            "glow": "#388bfd"
+          },
+          "light": {
+            "bg": "rgba(9,105,218,0.09)",
+            "border": "rgba(9,105,218,0.28)",
+            "text": "#0969da",
+            "glow": "#0969da"
+          }
+        }
+      },
+      {
+        "name": "iphone-mirror-use",
+        "slug": "iphone-mirror-use",
+        "repoUrl": "https://github.com/LeiZiKang/iphone-mirror-use",
+        "demoLabel": "Website ↗",
+        "demoUrl": "https://leizikang.github.io/iphone-mirror-use/",
+        "icon": "profiles/github/assets/iphone-mirror-use.png",
+        "iconBox": { "x": 14, "y": 14, "size": 76 },
+        "badge": "OSS · Swift",
+        "titleTooltip": "iphone-mirror-use — fast, non-intrusive background macOS iPhone Mirroring & Mac app automation for AI agents",
+        "line1": "Background macOS iPhone Mirroring & Mac",
+        "line2": "app automation for AI agents — no focus steal",
+        "pills": ["19 MCP Tools", "CLI", "Metal HUD", "Managed Clipboard"],
+        "accent": {
+          "dark": {
+            "bg": "rgba(163,113,247,0.16)",
+            "border": "rgba(188,140,255,0.38)",
+            "text": "#d2a8ff",
+            "glow": "#a371f7"
+          },
+          "light": {
+            "bg": "rgba(130,80,223,0.09)",
+            "border": "rgba(130,80,223,0.28)",
+            "text": "#8250df",
+            "glow": "#8250df"
+          }
+        }
+      },
+      {
+        "name": "fuck-anthropic-guard",
+        "slug": "fuck-anthropic-guard",
+        "repoUrl": "https://github.com/LeiZiKang/fuck-anthropic-guard",
+        "demoLabel": "Website ↗",
+        "demoUrl": "https://leizikang.github.io/fuck-anthropic-guard/",
+        "icon": "profiles/github/assets/fuck-anthropic-guard.png",
+        "iconBox": { "x": 17, "y": 17, "size": 70 },
+        "badge": "OSS · Swift",
+        "titleTooltip": "fuck-anthropic-guard v0.5.0 — Native macOS Network System Extension (NEFilterDataProvider), BSM audit_token & Mach XPC guard",
+        "line1": "macOS Network System Extension, Menu Bar",
+        "line2": "& Dock guard with BSM audit & Mach XPC",
+        "pills": ["Network Ext", "BSM Audit", "Mach XPC", "macOS 14+"],
+        "accent": {
+          "dark": {
+            "bg": "rgba(218,107,74,0.18)",
+            "border": "rgba(235,134,102,0.42)",
+            "text": "#f3a286",
+            "glow": "#da6b4a"
+          },
+          "light": {
+            "bg": "rgba(196,86,52,0.10)",
+            "border": "rgba(196,86,52,0.30)",
+            "text": "#b84423",
+            "glow": "#c45634"
+          }
+        }
+      },
+      {
+        "name": "agent-memory",
+        "slug": "agent-memory",
+        "repoUrl": "https://github.com/LeiZiKang/agent-memory",
+        "demoLabel": "Website ↗",
+        "demoUrl": "https://leizikang.github.io/agent-memory/",
+        "vectorIcon": "agent-memory",
+        "badge": "OSS · Shell",
+        "titleTooltip": "agent-memory — plain-file project memory + bloat linter shared by Claude Code and Codex",
+        "line1": "Plain-file project memory & session hooks",
+        "line2": "shared across Claude Code and Codex",
+        "pills": ["AI Agents", "Bloat Linter", "Hooks", "Zero-Deps"],
+        "accent": {
+          "dark": {
+            "bg": "rgba(46,160,67,0.16)",
+            "border": "rgba(63,185,80,0.38)",
+            "text": "#56d364",
+            "glow": "#2ea043"
+          },
+          "light": {
+            "bg": "rgba(26,127,55,0.09)",
+            "border": "rgba(26,127,55,0.28)",
+            "text": "#1a7f37",
+            "glow": "#1a7f37"
+          }
+        }
+      },
+      {
+        "name": "codex-delegate",
+        "slug": "codex-delegate",
+        "repoUrl": "https://github.com/LeiZiKang/codex-delegate",
+        "demoLabel": "Website ↗",
+        "demoUrl": "https://leizikang.github.io/codex-delegate/",
+        "vectorIcon": "codex-delegate",
+        "badge": "OSS · Shell",
+        "titleTooltip": "codex-delegate — brief / build / review delegation workflow between Claude Code and local Codex CLI",
+        "line1": "Brief -> build -> review delegation loop",
+        "line2": "between Claude Code and local Codex CLI",
+        "pills": ["Claude -> Codex", "Delegation", "Skill", "Quota Saver"],
+        "accent": {
+          "dark": {
+            "bg": "rgba(210,153,34,0.16)",
+            "border": "rgba(227,179,65,0.38)",
+            "text": "#e3b341",
+            "glow": "#d29922"
+          },
+          "light": {
+            "bg": "rgba(154,103,0,0.09)",
+            "border": "rgba(154,103,0,0.28)",
+            "text": "#9a6700",
+            "glow": "#9a6700"
+          }
+        }
+      },
+      {
+        "name": "clawd-usage-weather",
+        "slug": "clawd-usage-weather",
+        "repoUrl": "https://github.com/LeiZiKang/clawd-usage-weather",
+        "demoLabel": "Website ↗",
+        "demoUrl": "https://leizikang.github.io/clawd-usage-weather/",
+        "vectorIcon": "clawd-usage-weather",
+        "badge": "OSS · TS",
+        "titleTooltip": "clawd-usage-weather — TypeScript status-line extension with hopping Clawd & local usage forecast",
+        "line1": "Hopping Clawd & local token usage weather",
+        "line2": "forecast above your Claude Code prompt",
+        "pills": ["TypeScript", "Status Line", "Forecast", "Claude Code"],
+        "accent": {
+          "dark": {
+            "bg": "rgba(247,129,102,0.16)",
+            "border": "rgba(255,161,152,0.38)",
+            "text": "#ffa198",
+            "glow": "#f78166"
+          },
+          "light": {
+            "bg": "rgba(207,34,46,0.08)",
+            "border": "rgba(207,34,46,0.26)",
+            "text": "#cf222e",
+            "glow": "#cf222e"
+          }
+        }
+      }
+    ]
+  },
+  "pinnedRepos": [
+    "BuildBeacon",
+    "iphone-mirror-use",
+    "fuck-anthropic-guard",
+    "clawd-usage-weather",
+    "SugarWatt",
+    "agent-memory"
+  ]
+}

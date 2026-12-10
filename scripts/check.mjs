@@ -27,6 +27,22 @@ const requiredFiles = [
   "scripts/app.js",
   "scripts/seasonal.js",
   "scripts/sync-activity.mjs",
+  "scripts/profiles.mjs",
+  "profiles/identity.json",
+  "profiles/taxonomy.json",
+  "profiles/shared/utils.mjs",
+  "profiles/github/config.json",
+  "profiles/github/render.mjs",
+  "profiles/portfolio/config.json",
+  "profiles/portfolio/render.mjs",
+  "profiles/wallet/config.json",
+  "profiles/wallet/render.mjs",
+  "profiles/blog/config.json",
+  "profiles/blog/render.mjs",
+  "profiles/x/config.json",
+  "profiles/x/render.mjs",
+  "profiles/linkedin/config.json",
+  "profiles/linkedin/render.mjs",
   "apps.json",
   "activity.json",
   "assets/og.jpg",
@@ -41,6 +57,14 @@ const jsTargets = [
   "scripts/app.js",
   "scripts/seasonal.js",
   "scripts/sync-profile.mjs",
+  "scripts/profiles.mjs",
+  "profiles/shared/utils.mjs",
+  "profiles/github/render.mjs",
+  "profiles/portfolio/render.mjs",
+  "profiles/wallet/render.mjs",
+  "profiles/blog/render.mjs",
+  "profiles/x/render.mjs",
+  "profiles/linkedin/render.mjs",
   "scripts/sync-banner.mjs",
   "scripts/sync-og.mjs",
   "scripts/sync-activity.mjs",
@@ -133,11 +157,61 @@ for (const day of activity.days || []) {
   }
 }
 
-// 6. Deterministic Privacy & Secret Firewall (public patterns + optional local gitignored denylist)
+// 6. Multi-profile & 3-axis taxonomy validation (char limits, icons, pinned repos, tier/kind/distribution/domain)
+const profileJsonFiles = [
+  "profiles/identity.json",
+  "profiles/taxonomy.json",
+  "profiles/github/config.json",
+  "profiles/portfolio/config.json",
+  "profiles/wallet/config.json",
+  "profiles/blog/config.json",
+  "profiles/x/config.json",
+  "profiles/linkedin/config.json",
+];
+const profileRawPairs = profileJsonFiles.map((rel) => [rel, readFileSync(resolve(root, rel), "utf8")]);
+const identity = JSON.parse(profileRawPairs[0][1]);
+const taxonomy = JSON.parse(profileRawPairs[1][1]);
+const ghCfg = JSON.parse(profileRawPairs[2][1]);
+const xCfg = JSON.parse(profileRawPairs[6][1]);
+const liCfg = JSON.parse(profileRawPairs[7][1]);
+
+const validProjectTiers = new Set(Object.keys(taxonomy.axes?.tier?.values || {}));
+const validKinds = new Set(Object.keys(taxonomy.axes?.kind?.values || {}));
+const validDists = new Set(taxonomy.axes?.distribution?.values || []);
+const validDomains = new Set(taxonomy.axes?.domain?.values || []);
+
+for (const item of [...(catalog.apps || []), ...(catalog.ossTools || [])]) {
+  const label = item.id || item.name;
+  assert(validProjectTiers.has(item.tier), `apps.json: "${label}" has invalid tier "${item.tier}"`);
+  assert(validKinds.has(item.kind), `apps.json: "${label}" has invalid kind "${item.kind}"`);
+  assert(validDomains.has(item.domain), `apps.json: "${label}" has invalid domain "${item.domain}"`);
+  assert(
+    Array.isArray(item.distribution) && item.distribution.length > 0 && item.distribution.every((d) => validDists.has(d)),
+    `apps.json: "${label}" has invalid distribution ${JSON.stringify(item.distribution)}`
+  );
+}
+
+assert(Boolean(identity.name && identity.contact?.email), "profiles/identity.json: missing name or contact.email");
+assert(Array.isArray(ghCfg.pinnedRepos) && ghCfg.pinnedRepos.length <= 6, "profiles/github/config.json: pinnedRepos must have at most 6 entries");
+assert(new Set(ghCfg.pinnedRepos || []).size === (ghCfg.pinnedRepos || []).length, "profiles/github/config.json: duplicate entries in pinnedRepos");
+for (const proj of ghCfg.openSource?.featured || []) {
+  if (proj.icon) {
+    assert(existsSync(resolve(root, proj.icon)), `profiles/github/config.json: missing icon "${proj.icon}" for ${proj.name}`);
+  } else {
+    assert(Boolean(proj.vectorIcon), `profiles/github/config.json: featured OSS "${proj.name}" must specify icon or vectorIcon`);
+  }
+}
+const renderedXBio = String(xCfg.bio || "").replace(/\{appCount\}/g, String((catalog.apps || []).length));
+assert(renderedXBio.length <= xCfg.maxBioChars, `profiles/x/config.json: bio length ${renderedXBio.length} exceeds ${xCfg.maxBioChars}`);
+const renderedLiHeadline = String(liCfg.headline || "").replace(/\{appCount\}/g, String((catalog.apps || []).length));
+assert(renderedLiHeadline.length <= liCfg.maxHeadlineChars, `profiles/linkedin/config.json: headline length ${renderedLiHeadline.length} exceeds ${liCfg.maxHeadlineChars}`);
+
+// 7. Deterministic Privacy & Secret Firewall (public patterns + optional local gitignored denylist)
 const publicTargets = [
   ["index.html", html],
   ["activity.json", activityRaw],
   ["apps.json", appsRaw],
+  ...profileRawPairs,
 ];
 const genericPrivacyRules = [
   { label: "local /Users/ path", re: /\/Users\/[A-Za-z0-9._-]+/ },
@@ -173,5 +247,5 @@ if (errors.length) {
 }
 
 console.log(
-  `Portfolio check PASSED (${catalog.apps.length} apps, ${catalog.ossTools.length} OSS tools, ${activity.days.length} active heatmap days, active banner: ${bannerMatch[1]}, EN/FR/ZH 100%, privacy firewall clean).`
+  `Portfolio check PASSED (${catalog.apps.length} apps, ${catalog.ossTools.length} OSS tools, ${ghCfg.openSource.featured.length} GitHub OSS cards, 6 platform profiles, ${activity.days.length} active heatmap days, active banner: ${bannerMatch[1]}, EN/FR/ZH 100%, privacy firewall clean).`
 );

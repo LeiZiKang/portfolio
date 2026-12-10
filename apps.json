@@ -6,26 +6,35 @@
     {
       "id": "linger",
       "num": "01",
+      "tier": "commercial",
+      "kind": "app",
+      "domain": "media",
       "platforms": [
         "macOS"
       ],
-      "distribution": "direct",
+      "distribution": [
+        "direct_dmg"
+      ],
       "name": {
         "en": "Linger",
-        "zh": "Linger 余音"
+        "zh": "Linger 余音",
+        "fr": "Linger"
       },
       "cat": {
         "en": "macOS · Menu bar",
-        "zh": "macOS · 菜单栏"
+        "zh": "macOS · 菜单栏",
+        "fr": "macOS · Barre des menus"
       },
       "tag": {
         "en": "Floating desktop lyrics · Swift 6 · Metal + XDR HDR",
-        "zh": "桌面悬浮歌词 · Swift 6 · Metal 流光 + XDR HDR"
+        "zh": "桌面悬浮歌词 · Swift 6 · Metal 流光 + XDR HDR",
+        "fr": "Paroles flottantes sur le bureau · Swift 6 · Metal + XDR HDR"
       },
       "year": "2026",
       "meta": {
         "en": "v2.0.1 · macOS 14+ · Apple Silicon & Intel · 14-day trial / $4.99 one-time",
-        "zh": "v2.0.1 · macOS 14+ · Apple 芯片与 Intel · 14 天试用 / $4.99 买断"
+        "zh": "v2.0.1 · macOS 14+ · Apple 芯片与 Intel · 14 天试用 / $4.99 买断",
+        "fr": "v2.0.1 · macOS 14+ · Apple Silicon & Intel · Essai 14 jours / 4,99 $ à vie"
       },
       "profileSummary": "floating desktop lyrics with Metal aurora & XDR HDR",
       "profileSub": "macOS · v2.0.1 · Swift 6 + Metal · notarized download",
@@ -34,11 +43,13 @@
       "img": "assets/linger.jpg",
       "alt": {
         "en": "Linger floating lyrics window",
-        "zh": "Linger 悬浮歌词窗口"
+        "zh": "Linger 悬浮歌词窗口",
+        "fr": "Fenêtre de paroles flottantes Linger"
       },
       "desc": {
         "en": "Floating desktop lyrics companion for Apple Music, Spotify, and macOS Now Playing. Extracts live palettes from album art to drive a low-GPU Metal aurora backdrop, syllable-synced XDR HDR glow, and click-through window ergonomics.",
-        "zh": "面向 Apple Music、Spotify 与 macOS 媒体播放器的原生悬浮桌面歌词。实时提取专辑封面主色驱动低功耗 Metal 流光背景、逐字 XDR HDR 发光高亮与鼠标穿透交互。"
+        "zh": "面向 Apple Music、Spotify 与 macOS 媒体播放器的原生悬浮桌面歌词。实时提取专辑封面主色驱动低功耗 Metal 流光背景、逐字 XDR HDR 发光高亮与鼠标穿透交互。",
+        "fr": "Compagnon de paroles flottantes natif pour Apple Music, Spotify et Now Playing sur macOS. Extrait en direct la palette de la pochette pour animer une aurore Metal basse consommation, un éclat XDR HDR syllabe par syllabe et une fenêtre transparente aux clics."
       },
       "tech": [
         "Swift 6",
@@ -58,13 +69,18 @@
         "zh": [
           "基于 Swift 6 严格并发构建（播放期 CPU/GPU 占用约 2.6%）：自定义 Metal 片段着色器实时渲染封面流光渐变，配合 EDR 图层实现逐字 XDR HDR 发光高亮、暂停溶解与全穿透不抢焦点交互。",
           "独立于 Mac App Store 直装分发：Developer ID 签名与 Apple 公证、无弹窗后台静默 Sparkle 更新与内置 What's new 更新日志，搭配零固定成本的 Cloudflare Workers + D1 + Stripe 授权后端与 14 天自助全额退款。"
+        ],
+        "fr": [
+          "Construit en Swift 6 avec concurrence stricte (~2,6 % CPU / GPU en lecture) : des shaders Metal dédiés génèrent les dégradés d'aurore à partir de la pochette tandis qu'une couche EDR pilote les surbrillances XDR HDR syllabe par syllabe sans voler le focus.",
+          "Distribué en direct hors Mac App Store : signature Developer ID, notarisation Apple, mises à jour silencieuses Sparkle avec journal intégré, et backend de licences Cloudflare Workers + D1 + Stripe sans coût fixe avec remboursement autonome sous 14 jours."
         ]
       },
       "links": [
         {
           "label": {
             "en": "Website & 14-day trial ↗",
-            "zh": "官网与 14 天免费试用 ↗"
+            "zh": "官网与 14 天免费试用 ↗",
+            "fr": "Site & essai 14 jours ↗"
           },
           "href": "https://linger.levicraft.app/",
           "primary": true
@@ -72,21 +88,24 @@
         {
           "label": {
             "en": "Releases ↗",
-            "zh": "更新日志 ↗"
+            "zh": "更新日志 ↗",
+            "fr": "Versions ↗"
           },
           "href": "https://linger.levicraft.app/releases/"
         },
         {
           "label": {
             "en": "User Guide ↗",
-            "zh": "使用指南 ↗"
+            "zh": "使用指南 ↗",
+            "fr": "Guide ↗"
           },
           "href": "https://linger.levicraft.app/guide/"
         },
         {
           "label": {
             "en": "Engineering post ↗",
-            "zh": "技术复盘 ↗"
+            "zh": "技术复盘 ↗",
+            "fr": "Article technique ↗"
           },
           "href": "https://levi-blog.pages.dev/blog/linger-macos-metal-hdr-lyrics-en/"
         }
@@ -95,28 +114,37 @@
     {
       "id": "sugarwatt",
       "num": "02",
+      "tier": "commercial",
+      "kind": "app",
+      "domain": "hardware",
       "platforms": [
         "iOS",
         "watchOS",
         "macOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store"
+      ],
       "name": {
         "en": "SugarWatt",
-        "zh": "SugarWatt"
+        "zh": "SugarWatt",
+        "fr": "SugarWatt"
       },
       "cat": {
         "en": "iOS · watchOS · macOS",
-        "zh": "iOS · watchOS · macOS"
+        "zh": "iOS · watchOS · macOS",
+        "fr": "iOS · watchOS · macOS"
       },
       "tag": {
         "en": "Smart charger telemetry & control · iOS / watchOS / macOS",
-        "zh": "智能充电器三端功耗监测与控制 · iOS / watchOS / macOS"
+        "zh": "智能充电器三端功耗监测与控制 · iOS / watchOS / macOS",
+        "fr": "Télémétrie & contrôle de chargeur · iOS / watchOS / macOS"
       },
       "year": "2026",
       "meta": {
         "en": "iOS & watchOS v1.3 (App Store) · macOS v2.0 (in review)",
-        "zh": "iOS & watchOS v1.3（App Store 已上架）· macOS v2.0（审核中）"
+        "zh": "iOS & watchOS v1.3（App Store 已上架）· macOS v2.0（审核中）",
+        "fr": "iOS & watchOS v1.3 (App Store) · macOS v2.0 (en revue)"
       },
       "profileSummary": "smart charger telemetry & port control across Apple devices",
       "profileSub": "iOS & watchOS v1.3 on [App Store](https://apps.apple.com/app/id6838418277) · macOS v2.0 in review",
@@ -125,11 +153,13 @@
       "img": "assets/sugarwatt.jpg",
       "alt": {
         "en": "SugarWatt live telemetry dashboard",
-        "zh": "SugarWatt 实时功耗监测界面"
+        "zh": "SugarWatt 实时功耗监测界面",
+        "fr": "Tableau de bord temps réel SugarWatt"
       },
       "desc": {
         "en": "Cross-platform Apple ecosystem app for CANDYSIGN smart chargers—live circular load ring, per-port wattage telemetry, port controls, and draggable WidgetKit boards across iOS, watchOS, and macOS (succeeding archived open-source KangCharge).",
-        "zh": "面向制糖工厂智能充电器的苹果全平台原生应用：环形实时功率仪表、分口功耗遥测、端口控制与可拖拽 WidgetKit 小组件，覆盖 iOS、watchOS 与 macOS（接替已归档的开源项目 KangCharge）。"
+        "zh": "面向制糖工厂智能充电器的苹果全平台原生应用：环形实时功率仪表、分口功耗遥测、端口控制与可拖拽 WidgetKit 小组件，覆盖 iOS、watchOS 与 macOS（接替已归档的开源项目 KangCharge）。",
+        "fr": "Application Apple multiplateforme pour chargeurs intelligents CANDYSIGN : anneau de charge en direct, télémétrie en watts par port, contrôle des ports et widgets WidgetKit déplaçables sur iOS, watchOS et macOS (successeur de KangCharge)."
       },
       "tech": [
         "SwiftUI",
@@ -146,13 +176,17 @@
         ],
         "zh": [
           "基于共享 Swift Core Monorepo 同步覆盖 iOS、watchOS 与 macOS，通过官方 MCP 协议实现分口实时功耗遥测、8 段硬件负载指示与端口控制。"
+        ],
+        "fr": [
+          "Basé sur un monorepo Swift Core partagé ciblant iOS, watchOS et macOS, avec télémétrie par port en temps réel, jauges LED 8 segments et contrôle matériel via le protocole MCP officiel."
         ]
       },
       "links": [
         {
           "label": {
             "en": "iOS & watchOS App Store ↗",
-            "zh": "iOS / watchOS App Store ↗"
+            "zh": "iOS / watchOS App Store ↗",
+            "fr": "App Store iOS & watchOS ↗"
           },
           "href": "https://apps.apple.com/app/id6838418277",
           "primary": true
@@ -160,14 +194,16 @@
         {
           "label": {
             "en": "Website ↗",
-            "zh": "官网 ↗"
+            "zh": "官网 ↗",
+            "fr": "Site web ↗"
           },
           "href": "https://sugarwatt.levicraft.app/"
         },
         {
           "label": {
             "en": "Source ↗",
-            "zh": "源码 ↗"
+            "zh": "源码 ↗",
+            "fr": "Code source ↗"
           },
           "href": "https://github.com/LeiZiKang/SugarWatt"
         }
@@ -176,27 +212,36 @@
     {
       "id": "moontide",
       "num": "03",
+      "tier": "commercial",
+      "kind": "app",
+      "domain": "health",
       "platforms": [
         "iOS",
         "watchOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store"
+      ],
       "name": {
         "en": "Moontide",
-        "zh": "Moontide 月汐"
+        "zh": "Moontide 月汐",
+        "fr": "Moontide"
       },
       "cat": {
         "en": "iOS · watchOS",
-        "zh": "iOS · watchOS"
+        "zh": "iOS · watchOS",
+        "fr": "iOS · watchOS"
       },
       "tag": {
         "en": "Privacy-first period companion · Live Activities · Apple Watch",
-        "zh": "隐私优先的经期陪伴 · 灵动岛实时活动 · Apple Watch"
+        "zh": "隐私优先的经期陪伴 · 灵动岛实时活动 · Apple Watch",
+        "fr": "Suivi de cycle respectueux de la vie privée · Live Activities · Apple Watch"
       },
       "year": "2026",
       "meta": {
         "en": "v1.0 · iOS & watchOS · App Store · On-device Apple Health",
-        "zh": "v1.0 · iOS & watchOS · App Store · 纯本地 Apple Health 同步"
+        "zh": "v1.0 · iOS & watchOS · App Store · 纯本地 Apple Health 同步",
+        "fr": "v1.0 · iOS & watchOS · App Store · Apple Santé en local"
       },
       "profileSummary": "warm, privacy-first cycle companion with Live Activities & Apple Watch check-ins",
       "profileSub": "iOS & watchOS v1.0 · [App Store](https://apps.apple.com/app/id6813858427) · HealthKit + Live Activities",
@@ -205,11 +250,13 @@
       "img": "assets/moontide.jpg",
       "alt": {
         "en": "Moontide iPhone check-in, cycle insights, and Apple Watch screens",
-        "zh": "Moontide 月汐 iPhone 今日卡片、周期洞察与 Apple Watch 界面"
+        "zh": "Moontide 月汐 iPhone 今日卡片、周期洞察与 Apple Watch 界面",
+        "fr": "Écrans Moontide sur iPhone et Apple Watch"
       },
       "desc": {
         "en": "Warm, privacy-first cycle logging companion for iPhone and Apple Watch. Plans gentle on-device check-ins near predicted dates so a single tap on the Dynamic Island, Lock Screen Live Activity, or Apple Watch logs straight to Apple Health.",
-        "zh": "面向 iPhone 与 Apple Watch 的温和、隐私优先经期记录伴侣。预测期临近时在灵动岛、锁屏实时活动或手表上轻点即可完成记录，数据直接保存在本地 Apple Health，无账号、无云端上传。"
+        "zh": "面向 iPhone 与 Apple Watch 的温和、隐私优先经期记录伴侣。预测期临近时在灵动岛、锁屏实时活动或手表上轻点即可完成记录，数据直接保存在本地 Apple Health，无账号、无云端上传。",
+        "fr": "Compagnon de suivi de cycle doux et 100 % privé pour iPhone et Apple Watch. Planifie des check-ins discrets à l'approche des dates prévues : un simple tap sur la Dynamic Island, l'écran verrouillé ou l'Apple Watch enregistre directement dans Apple Santé."
       },
       "tech": [
         "SwiftUI",
@@ -227,13 +274,18 @@
         "zh": [
           "全部周期数据完全留在设备本地的 Apple Health 中，通过系统原生机制同步 iPhone 与 Apple Watch，无需注册账号或上传云端。",
           "结合 ActivityKit 灵动岛/锁屏实时活动、App Intents 一键记录与原生 watchOS 表盘端交互，完整支持中英双语。"
+        ],
+        "fr": [
+          "Tout l'historique reste localement dans Apple Santé, synchronisant iPhone et Apple Watch sans compte utilisateur ni stockage cloud de données de santé.",
+          "Combine ActivityKit (Live Activities), App Intents en un tap et écrans watchOS natifs avec localisation soignée."
         ]
       },
       "links": [
         {
           "label": {
             "en": "iOS & watchOS App Store ↗",
-            "zh": "iOS / watchOS App Store ↗"
+            "zh": "iOS / watchOS App Store ↗",
+            "fr": "App Store iOS & watchOS ↗"
           },
           "href": "https://apps.apple.com/app/id6813858427",
           "primary": true
@@ -241,7 +293,8 @@
         {
           "label": {
             "en": "Website ↗",
-            "zh": "官网 ↗"
+            "zh": "官网 ↗",
+            "fr": "Site web ↗"
           },
           "href": "https://moontide-site.pages.dev/"
         }
@@ -250,26 +303,35 @@
     {
       "id": "voltyn",
       "num": "04",
+      "tier": "commercial",
+      "kind": "app",
+      "domain": "system",
       "platforms": [
         "macOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store"
+      ],
       "name": {
         "en": "Voltyn",
-        "zh": "Voltyn"
+        "zh": "Voltyn",
+        "fr": "Voltyn"
       },
       "cat": {
         "en": "macOS · Menu bar",
-        "zh": "macOS · 菜单栏"
+        "zh": "macOS · 菜单栏",
+        "fr": "macOS · Barre des menus"
       },
       "tag": {
         "en": "Power & battery telemetry · IOKit · WidgetKit",
-        "zh": "菜单栏功耗监测 · IOKit · 桌面小组件"
+        "zh": "菜单栏功耗监测 · IOKit · 桌面小组件",
+        "fr": "Télémétrie énergie & batterie · IOKit · WidgetKit"
       },
       "year": "2026",
       "meta": {
         "en": "v2.1 · macOS 14+ · Apple Silicon MacBooks · Mac App Store",
-        "zh": "v2.1 · macOS 14+ · Apple Silicon MacBook · Mac App Store"
+        "zh": "v2.1 · macOS 14+ · Apple Silicon MacBook · Mac App Store",
+        "fr": "v2.1 · macOS 14+ · MacBook Apple Silicon · Mac App Store"
       },
       "profileSummary": "Apple Silicon power & battery monitor",
       "profileSub": "macOS · v2.1 · [Mac App Store](https://apps.apple.com/app/id6804302267) · WidgetKit + IOKit",
@@ -278,11 +340,13 @@
       "img": "assets/voltyn.jpg",
       "alt": {
         "en": "Voltyn screenshot from the Mac App Store",
-        "zh": "Voltyn 的 Mac App Store 截图"
+        "zh": "Voltyn 的 Mac App Store 截图",
+        "fr": "Capture d'écran Voltyn sur le Mac App Store"
       },
       "desc": {
         "en": "Menu bar power monitor showing live system wattage with a 60-second trend, power flow, battery health and charging metrics, local history, and a desktop widget.",
-        "zh": "菜单栏实时功耗监控工具：60 秒功耗趋势图、供电流向、电池健康与充放电详情、本地历史记录及桌面小组件。"
+        "zh": "菜单栏实时功耗监控工具：60 秒功耗趋势图、供电流向、电池健康与充放电详情、本地历史记录及桌面小组件。",
+        "fr": "Moniteur d'énergie dans la barre des menus affichant la consommation en watts avec tendance sur 60 secondes, flux d'alimentation, santé batterie, historique local et widget bureau."
       },
       "tech": [
         "SwiftUI",
@@ -297,13 +361,17 @@
         ],
         "zh": [
           "通过 IOKit 读取电池与电源状态，SQLite 本地存储历史，借助 App Group 向 WidgetKit 扩展共享快照。无账号、零遥测。IOKit 采集层衍生自 MIT 协议的 PowerTop，已在 App 内致谢。"
+        ],
+        "fr": [
+          "Lit les métriques batterie et alimentation via IOKit, stocke l'historique dans SQLite et partage les instantanés avec l'extension WidgetKit via un App Group. Sans compte, sans télémétrie. La couche IOKit dérive de PowerTop (licence MIT), crédité dans l'app."
         ]
       },
       "links": [
         {
           "label": {
             "en": "Mac App Store ↗",
-            "zh": "Mac App Store ↗"
+            "zh": "Mac App Store ↗",
+            "fr": "Mac App Store ↗"
           },
           "href": "https://apps.apple.com/app/id6804302267",
           "primary": true
@@ -311,7 +379,8 @@
         {
           "label": {
             "en": "Website ↗",
-            "zh": "官网 ↗"
+            "zh": "官网 ↗",
+            "fr": "Site web ↗"
           },
           "href": "https://voltyn.pages.dev/en/"
         }
@@ -320,26 +389,35 @@
     {
       "id": "glasswitch",
       "num": "05",
+      "tier": "commercial",
+      "kind": "app",
+      "domain": "system",
       "platforms": [
         "macOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store"
+      ],
       "name": {
         "en": "Glasswitch",
-        "zh": "Glasswitch"
+        "zh": "Glasswitch",
+        "fr": "Glasswitch"
       },
       "cat": {
         "en": "macOS · Menu bar",
-        "zh": "macOS · 菜单栏"
+        "zh": "macOS · 菜单栏",
+        "fr": "macOS · Barre des menus"
       },
       "tag": {
         "en": "Default browser switcher · Liquid Glass · Sandbox",
-        "zh": "默认浏览器切换 · Liquid Glass · App Store 沙盒"
+        "zh": "默认浏览器切换 · Liquid Glass · App Store 沙盒",
+        "fr": "Sélecteur de navigateur par défaut · Liquid Glass · Sandbox"
       },
       "year": "2026",
       "meta": {
         "en": "v1.1 · macOS 26+ · Mac App Store",
-        "zh": "v1.1 · macOS 26+ · Mac App Store"
+        "zh": "v1.1 · macOS 26+ · Mac App Store",
+        "fr": "v1.1 · macOS 26+ · Mac App Store"
       },
       "profileSummary": "default browser switcher",
       "profileSub": "macOS · v1.1 · [Mac App Store](https://apps.apple.com/app/id6809678536) · Liquid Glass + Sandbox",
@@ -348,11 +426,13 @@
       "img": "assets/glasswitch.jpg",
       "alt": {
         "en": "Glasswitch screenshot from the Mac App Store",
-        "zh": "Glasswitch 的 Mac App Store 截图"
+        "zh": "Glasswitch 的 Mac App Store 截图",
+        "fr": "Capture d'écran Glasswitch sur le Mac App Store"
       },
       "desc": {
         "en": "Switches the macOS default browser from the menu bar, Dock, or a global keyboard shortcut, with Liquid Glass styling for macOS 26.",
-        "zh": "通过菜单栏、Dock 或全局快捷键一键切换 macOS 默认浏览器，适配 macOS 26 的 Liquid Glass 视觉风格。"
+        "zh": "通过菜单栏、Dock 或全局快捷键一键切换 macOS 默认浏览器，适配 macOS 26 的 Liquid Glass 视觉风格。",
+        "fr": "Change le navigateur par défaut de macOS depuis la barre des menus, le Dock ou un raccourci clavier global, avec un design Liquid Glass taillé pour macOS 26."
       },
       "tech": [
         "SwiftUI",
@@ -366,13 +446,17 @@
         ],
         "zh": [
           "在 Mac App Store 严格沙盒内基于 Launch Services 枚举本机浏览器并更新 HTTP/HTTPS 协议处理器，无需私有 API，也省去反复翻找系统设置。"
+        ],
+        "fr": [
+          "Conçu dans la sandbox du Mac App Store via Launch Services pour lister les navigateurs installés et mettre à jour les gestionnaires HTTP/HTTPS sans API privées ni passage par Réglages Système."
         ]
       },
       "links": [
         {
           "label": {
             "en": "Mac App Store ↗",
-            "zh": "Mac App Store ↗"
+            "zh": "Mac App Store ↗",
+            "fr": "Mac App Store ↗"
           },
           "href": "https://apps.apple.com/app/id6809678536",
           "primary": true
@@ -380,7 +464,8 @@
         {
           "label": {
             "en": "Website ↗",
-            "zh": "官网 ↗"
+            "zh": "官网 ↗",
+            "fr": "Site web ↗"
           },
           "href": "https://glasswitch.pages.dev/"
         }
@@ -389,26 +474,36 @@
     {
       "id": "codex-viewer",
       "num": "06",
+      "tier": "hybrid",
+      "kind": "app",
+      "domain": "devtools",
       "platforms": [
         "macOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store",
+        "github_releases"
+      ],
       "name": {
         "en": "Codex Session Viewer",
-        "zh": "Codex Session Viewer"
+        "zh": "Codex Session Viewer",
+        "fr": "Codex Session Viewer"
       },
       "cat": {
         "en": "macOS · Developer tools",
-        "zh": "macOS · 开发者工具"
+        "zh": "macOS · 开发者工具",
+        "fr": "macOS · Outils développeur"
       },
       "tag": {
         "en": "GUI for local Codex CLI JSONL logs · open source",
-        "zh": "本地 Codex CLI 会话日志可视化工具 · 开源"
+        "zh": "本地 Codex CLI 会话日志可视化工具 · 开源",
+        "fr": "Interface macOS pour les logs JSONL Codex CLI · open source"
       },
       "year": "2025",
       "meta": {
         "en": "v1.0 · macOS 26+ · Mac App Store · MIT source",
-        "zh": "v1.0 · macOS 26+ · Mac App Store · MIT 开源"
+        "zh": "v1.0 · macOS 26+ · Mac App Store · MIT 开源",
+        "fr": "v1.0 · macOS 26+ · Mac App Store · Code MIT"
       },
       "profileSummary": "native GUI for local Codex / Claude Code logs",
       "profileSub": "macOS · [Mac App Store](https://apps.apple.com/app/id6755619332) · MIT open source",
@@ -417,11 +512,13 @@
       "img": "assets/codex-viewer.jpg",
       "alt": {
         "en": "Codex Session Viewer screenshot",
-        "zh": "Codex Session Viewer 截图"
+        "zh": "Codex Session Viewer 截图",
+        "fr": "Capture d'écran Codex Session Viewer"
       },
       "desc": {
         "en": "Native macOS viewer for local Codex CLI JSONL session logs—search, inspect tool calls and diffs, and browse sessions in a clean SwiftUI layout.",
-        "zh": "将本地 Codex CLI 生成的 JSONL 会话日志解析为可搜索、可检索的原生 macOS 界面，便于回看工具调用与代码改动。"
+        "zh": "将本地 Codex CLI 生成的 JSONL 会话日志解析为可搜索、可检索的原生 macOS 界面，便于回看工具调用与代码改动。",
+        "fr": "Visionneuse macOS native pour les journaux JSONL locaux de Codex CLI : recherche, inspection des appels d'outils et diffs dans une interface SwiftUI épurée."
       },
       "tech": [
         "SwiftUI",
@@ -434,13 +531,25 @@
         ],
         "zh": [
           "借助沙盒 Security-scoped bookmarks 读取本地会话文件，采用流式增量解析以控制大日志下的内存占用。遵循 MIT 协议开源。"
+        ],
+        "fr": [
+          "Lit les fichiers de session via des security-scoped bookmarks en sandbox et diffuse les gros fichiers JSONL en streaming incrémental pour garder une empreinte mémoire plate. Open source (MIT)."
         ]
       },
       "links": [
         {
           "label": {
+            "en": "Website ↗",
+            "zh": "项目官网 ↗",
+            "fr": "Site web ↗"
+          },
+          "href": "https://leizikang.github.io/CodexSessionViewer/"
+        },
+        {
+          "label": {
             "en": "Mac App Store ↗",
-            "zh": "Mac App Store ↗"
+            "zh": "Mac App Store ↗",
+            "fr": "Mac App Store ↗"
           },
           "href": "https://apps.apple.com/app/id6755619332",
           "primary": true
@@ -448,35 +557,46 @@
         {
           "label": {
             "en": "Source ↗",
-            "zh": "源码 ↗"
+            "zh": "源码 ↗",
+            "fr": "Code source ↗"
           },
           "href": "https://github.com/LeiZiKang/CodexSessionViewer"
         }
-      ]
+      ],
+      "websiteUrl": "https://leizikang.github.io/CodexSessionViewer/"
     },
     {
       "id": "mindnotes",
       "num": "07",
+      "tier": "commercial",
+      "kind": "app",
+      "domain": "productivity",
       "platforms": [
         "macOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store"
+      ],
       "name": {
         "en": "MindNotes – Quick Capture",
-        "zh": "MindNotes 悬浮速记"
+        "zh": "MindNotes 悬浮速记",
+        "fr": "MindNotes – Quick Capture"
       },
       "cat": {
         "en": "macOS · Productivity",
-        "zh": "macOS · 效率工具"
+        "zh": "macOS · 效率工具",
+        "fr": "macOS · Productivité"
       },
       "tag": {
         "en": "Floating quick-capture Markdown notes · local-first",
-        "zh": "全局快捷键呼出悬浮窗 · 本地 Markdown 速记"
+        "zh": "全局快捷键呼出悬浮窗 · 本地 Markdown 速记",
+        "fr": "Notes Markdown flottantes à capture rapide · local-first"
       },
       "year": "2026",
       "meta": {
         "en": "v1.0 · macOS 15+ · Mac App Store",
-        "zh": "v1.0 · macOS 15+ · Mac App Store"
+        "zh": "v1.0 · macOS 15+ · Mac App Store",
+        "fr": "v1.0 · macOS 15+ · Mac App Store"
       },
       "profileSummary": "floating Markdown quick-capture",
       "profileSub": "macOS · [Mac App Store](https://apps.apple.com/app/id6819075811)",
@@ -485,11 +605,13 @@
       "img": "assets/mindnotes.jpg",
       "alt": {
         "en": "MindNotes screenshot from the Mac App Store",
-        "zh": "MindNotes 的 Mac App Store 截图"
+        "zh": "MindNotes 的 Mac App Store 截图",
+        "fr": "Capture d'écran MindNotes sur le Mac App Store"
       },
       "desc": {
         "en": "Floating quick-capture note panel for macOS—summon from anywhere via a global shortcut, jot ideas in plain Markdown, and keep everything locally on disk.",
-        "zh": "macOS 悬浮速记工具：任意界面下通过全局快捷键随时呼出记录灵感，纯本地 Markdown 存储，零账号依赖。"
+        "zh": "macOS 悬浮速记工具：任意界面下通过全局快捷键随时呼出记录灵感，纯本地 Markdown 存储，零账号依赖。",
+        "fr": "Panneau de capture rapide flottant pour macOS : ouvrez-le de n'importe où via un raccourci global, notez vos idées en Markdown brut et gardez tout localement sur disque."
       },
       "tech": [
         "SwiftUI",
@@ -503,13 +625,17 @@
         ],
         "zh": [
           "基于非激活式悬浮 NSPanel 实现，可在不切换当前桌面或全屏应用的前提下随时呼出记录。"
+        ],
+        "fr": [
+          "Utilise un NSPanel flottant non-activant pour capturer une idée sans quitter votre bureau courant ni votre application plein écran."
         ]
       },
       "links": [
         {
           "label": {
             "en": "Mac App Store ↗",
-            "zh": "Mac App Store ↗"
+            "zh": "Mac App Store ↗",
+            "fr": "Mac App Store ↗"
           },
           "href": "https://apps.apple.com/app/id6819075811",
           "primary": true
@@ -519,26 +645,36 @@
     {
       "id": "utc-time-looker",
       "num": "08",
+      "tier": "hybrid",
+      "kind": "app",
+      "domain": "devtools",
       "platforms": [
         "macOS"
       ],
-      "distribution": "app_store",
+      "distribution": [
+        "app_store",
+        "github_releases"
+      ],
       "name": {
         "en": "UTC Time Looker",
-        "zh": "UTC Time Looker"
+        "zh": "UTC Time Looker",
+        "fr": "UTC Time Looker"
       },
       "cat": {
         "en": "macOS · Developer tools",
-        "zh": "macOS · 开发者工具"
+        "zh": "macOS · 开发者工具",
+        "fr": "macOS · Outils développeur"
       },
       "tag": {
         "en": "Live UTC / ISO 8601 / Unix timestamp converter",
-        "zh": "后端日志 UTC / ISO 8601 / Unix 时间戳实时换算"
+        "zh": "后端日志 UTC / ISO 8601 / Unix 时间戳实时换算",
+        "fr": "Convertisseur temps réel UTC / ISO 8601 / Unix"
       },
       "year": "2026",
       "meta": {
         "en": "v1.0 · macOS 15.5+ · Mac App Store · MIT source",
-        "zh": "v1.0 · macOS 15.5+ · Mac App Store · MIT 开源"
+        "zh": "v1.0 · macOS 15.5+ · Mac App Store · MIT 开源",
+        "fr": "v1.0 · macOS 15.5+ · Mac App Store · Code MIT"
       },
       "profileSummary": "instant UTC timestamp converter",
       "profileSub": "macOS · [Mac App Store](https://apps.apple.com/app/id6755833650) · MIT open source",
@@ -547,11 +683,13 @@
       "img": "assets/utc-time-looker.jpg",
       "alt": {
         "en": "UTC Time Looker screenshot",
-        "zh": "UTC Time Looker 截图"
+        "zh": "UTC Time Looker 截图",
+        "fr": "Capture d'écran UTC Time Looker"
       },
       "desc": {
         "en": "Converts UTC dates, ISO 8601 strings, and Unix timestamps into local and target time zones as you type—built for reading UTC timestamps in backend production logs.",
-        "zh": "输入 UTC 日期、ISO 8601 或 Unix 时间戳即实时换算为本地与多时区时间，最初为排查后端线上日志而生。"
+        "zh": "输入 UTC 日期、ISO 8601 或 Unix 时间戳即实时换算为本地与多时区时间，最初为排查后端线上日志而生。",
+        "fr": "Convertit à la volée les dates UTC, chaînes ISO 8601 et timestamps Unix vers votre fuseau local ou cible — pensé à l'origine pour lire les logs serveur en production."
       },
       "tech": [
         "SwiftUI",
@@ -564,13 +702,17 @@
         ],
         "zh": [
           "SwiftUI 界面配合基于 Foundation 的解析层，仓库包含解析边界、夏令时与 UTC 偏移的完整单元测试，遵循 MIT 协议开源。"
+        ],
+        "fr": [
+          "Interface SwiftUI sur un parseur Foundation couvert par des tests unitaires pour les cas limites, changements d'heure (DST) et décalages UTC. Open source (MIT)."
         ]
       },
       "links": [
         {
           "label": {
             "en": "Mac App Store ↗",
-            "zh": "Mac App Store ↗"
+            "zh": "Mac App Store ↗",
+            "fr": "Mac App Store ↗"
           },
           "href": "https://apps.apple.com/app/id6755833650",
           "primary": true
@@ -578,7 +720,8 @@
         {
           "label": {
             "en": "Source ↗",
-            "zh": "源码 ↗"
+            "zh": "源码 ↗",
+            "fr": "Code source ↗"
           },
           "href": "https://github.com/LeiZiKang/UTCTimeLooker"
         }
@@ -588,8 +731,19 @@
   "ossTools": [
     {
       "name": "BuildBeacon",
+      "tier": "open_source",
+      "kind": "app",
+      "domain": "devtools",
+      "platforms": [
+        "macOS"
+      ],
+      "distribution": [
+        "homebrew",
+        "github_releases"
+      ],
       "lang": "Swift",
       "url": "https://github.com/LeiZiKang/BuildBeacon",
+      "websiteUrl": "https://leizikang.github.io/BuildBeacon/",
       "displayUrl": "github.com/LeiZiKang/BuildBeacon ↗",
       "profileSummary": "native macOS Main Window & Dock-only / menu bar monitor for Xcode Cloud (v0.3.1) with per-project app icons, ⌘F search & agent-native CLI wakeup · [Website](https://leizikang.github.io/BuildBeacon/)",
       "desc": {
@@ -612,85 +766,176 @@
     },
     {
       "name": "iphone-mirror-use",
+      "tier": "open_source",
+      "kind": "agent_tool",
+      "domain": "ai_agents",
+      "platforms": [
+        "macOS",
+        "CLI"
+      ],
+      "distribution": [
+        "homebrew",
+        "github_releases"
+      ],
       "lang": "Swift",
       "url": "https://github.com/LeiZiKang/iphone-mirror-use",
+      "websiteUrl": "https://leizikang.github.io/iphone-mirror-use/",
       "displayUrl": "github.com/LeiZiKang/iphone-mirror-use ↗",
       "profileSummary": "fast, non-intrusive background macOS iPhone Mirroring & Mac app automation for AI agents (19 MCP tools + CLI + guarded managed clipboard + Metal HUD) · [Website](https://leizikang.github.io/iphone-mirror-use/)",
       "desc": {
         "en": "Fast, non-intrusive background macOS iPhone Mirroring and Mac/iOS-on-Mac automation for AI agents—zero focus stealing, zero cursor hijacking, and conflict-checked managed clipboard pasting.",
-        "zh": "面向 AI Agent 的后台无打扰 macOS iPhone Mirroring 与 Mac/iOS-on-Mac App 自动化工具——零抢焦点、零动鼠标，内置防污染专属剪贴板原子粘贴。"
+        "zh": "面向 AI Agent 的后台无打扰 macOS iPhone Mirroring 与 Mac/iOS-on-Mac App 自动化工具——零抢焦点、零动鼠标，内置防污染专属剪贴板原子粘贴。",
+        "fr": "Automatisation rapide et non intrusive en arrière-plan de l'iPhone Mirroring macOS et des apps Mac/iOS pour agents IA — zéro vol de focus ni de curseur."
       },
       "points": [
         {
           "en": "Warm daemon merging Vision OCR + Accessibility into @ref snapshots, plus guarded private-slot clipboard paste",
-          "zh": "常驻守护进程融合 Vision OCR 与无障碍树输出 @ref 快照，内置私有槽位受保护原子粘贴"
+          "zh": "常驻守护进程融合 Vision OCR 与无障碍树输出 @ref 快照，内置私有槽位受保护原子粘贴",
+          "fr": "Démon persistant fusionnant Vision OCR et Accessibilité en snapshots @ref, avec collage presse-papiers protégé"
         },
         {
           "en": "19 MCP tools, CLI, unhideable Metal activity HUD + Touch ID Stop, and reusable Experience Packs",
-          "zh": "提供 19 个 MCP 工具、CLI、不可关闭 Metal 活动光晕 + Touch ID 急停与可复用经验包"
+          "zh": "提供 19 个 MCP 工具、CLI、不可关闭 Metal 活动光晕 + Touch ID 急停与可复用经验包",
+          "fr": "19 outils MCP, CLI, HUD d'activité Metal impossible à masquer + arrêt Touch ID et Experience Packs réutilisables"
+        }
+      ]
+    },
+    {
+      "name": "fuck-anthropic-guard",
+      "tier": "open_source",
+      "kind": "app",
+      "domain": "system",
+      "platforms": [
+        "macOS"
+      ],
+      "distribution": [
+        "homebrew",
+        "github_releases"
+      ],
+      "lang": "Swift",
+      "url": "https://github.com/LeiZiKang/fuck-anthropic-guard",
+      "websiteUrl": "https://leizikang.github.io/fuck-anthropic-guard/",
+      "displayUrl": "github.com/LeiZiKang/fuck-anthropic-guard ↗",
+      "profileSummary": "native macOS Network System Extension (NEFilterDataProvider), Menu Bar & Dock guard with BSM audit_token & Mach XPC leases · [Website](https://leizikang.github.io/fuck-anthropic-guard/)",
+      "desc": {
+        "en": "Native macOS Network System Extension, Menu Bar & Dock guard that pins recognized Claude Desktop and Claude Code sockets to a verified local Surge route—with BSM audit_token attribution and 6-second Mach XPC leases.",
+        "fr": "Extension système réseau macOS native (NEFilterDataProvider) avec barre de menus et Dock vérifiant les sockets Claude via BSM audit_token et baux Mach XPC de 6 secondes.",
+        "zh": "原生 macOS 网络系统扩展（NEFilterDataProvider）+ 菜单栏与 Dock 护盾：基于内核 BSM audit_token 进程归因与 6 秒 Mach XPC 租约校验 Claude 本地路由。"
+      },
+      "points": [
+        {
+          "en": "Kernel BSM audit_token attribution + NEFilterDataProvider loopback TCP pinning with immediate mid-stream revocation",
+          "fr": "Attribution noyau BSM audit_token + filtrage TCP NEFilterDataProvider avec révocation immédiate en cours de flux",
+          "zh": "内核 BSM audit_token 进程归因 + NEFilterDataProvider 环回 TCP 固定与流中即时吊销"
+        },
+        {
+          "en": "Synchronized 6-state Menu Bar & Dock badges, Universal 2 notarized Homebrew Cask, and 925 offline unit assertions",
+          "fr": "Badges barre de menus et Dock à 6 états synchronisés, Homebrew Cask Universal 2 notarisé et 925 assertions hors ligne",
+          "zh": "菜单栏与 Dock 六态同步指示器、Universal 2 公证 Homebrew Cask 与 925 项离线单测断言"
         }
       ]
     },
     {
       "name": "agent-memory",
+      "tier": "open_source",
+      "kind": "agent_tool",
+      "domain": "ai_agents",
+      "platforms": [
+        "CLI"
+      ],
+      "distribution": [
+        "github_releases"
+      ],
       "lang": "Shell",
       "url": "https://github.com/LeiZiKang/agent-memory",
+      "websiteUrl": "https://leizikang.github.io/agent-memory/",
       "displayUrl": "github.com/LeiZiKang/agent-memory ↗",
       "profileSummary": "plain-file project memory + bloat linter shared by Claude Code and Codex",
       "desc": {
         "en": "Plain-file project memory shared by Claude Code and Codex across sessions.",
-        "zh": "基于纯文本文件实现的轻量项目记忆，供 Claude Code 与 Codex 跨会话共享。"
+        "zh": "基于纯文本文件实现的轻量项目记忆，供 Claude Code 与 Codex 跨会话共享。",
+        "fr": "Mémoire projet en fichiers texte brut partagée entre Claude Code et Codex d'une session à l'autre."
       },
       "points": [
         {
           "en": "About 25 lines of rules & session-start hook",
-          "zh": "约 25 行规则与会话启动 hook"
+          "zh": "约 25 行规则与会话启动 hook",
+          "fr": "Environ 25 lignes de règles et un hook de démarrage de session"
         },
         {
           "en": "Linter for bloat and stale state",
-          "zh": "检测内容冗余与陈旧状态的 Linter"
+          "zh": "检测内容冗余与陈旧状态的 Linter",
+          "fr": "Linter détectant le superflu et les états obsolètes"
         }
       ]
     },
     {
       "name": "codex-delegate",
+      "tier": "open_source",
+      "kind": "agent_tool",
+      "domain": "ai_agents",
+      "platforms": [
+        "CLI"
+      ],
+      "distribution": [
+        "claude_plugin",
+        "github_releases"
+      ],
       "lang": "Shell",
       "url": "https://github.com/LeiZiKang/codex-delegate",
+      "websiteUrl": "https://leizikang.github.io/codex-delegate/",
       "displayUrl": "github.com/LeiZiKang/codex-delegate ↗",
       "profileSummary": "brief / build / review delegation workflow between Claude Code and local Codex CLI",
       "desc": {
         "en": "Claude Code skill: Claude writes the brief and reviews, the local Codex CLI builds.",
-        "zh": "Claude Code Skill：由 Claude 负责需求拆解与把关验收，本地 Codex CLI 负责编码实现。"
+        "zh": "Claude Code Skill：由 Claude 负责需求拆解与把关验收，本地 Codex CLI 负责编码实现。",
+        "fr": "Skill Claude Code : Claude rédige le brief et fait la revue, le CLI Codex local implémente."
       },
       "points": [
         {
           "en": "Brief → build → review delegation loop",
-          "zh": "需求拆解 → 编码实现 → 验收闭环"
+          "zh": "需求拆解 → 编码实现 → 验收闭环",
+          "fr": "Boucle de délégation brief → build → revue"
         },
         {
           "en": "Reduces Claude quota consumption on heavy edits",
-          "zh": "大幅节省高频编码时的 Claude 用量"
+          "zh": "大幅节省高频编码时的 Claude 用量",
+          "fr": "Réduit la consommation de quota Claude sur les gros chantiers"
         }
       ]
     },
     {
       "name": "clawd-usage-weather",
+      "tier": "open_source",
+      "kind": "agent_tool",
+      "domain": "ai_agents",
+      "platforms": [
+        "CLI"
+      ],
+      "distribution": [
+        "claude_plugin",
+        "github_releases"
+      ],
       "lang": "TypeScript",
       "url": "https://github.com/LeiZiKang/clawd-usage-weather",
+      "websiteUrl": "https://leizikang.github.io/clawd-usage-weather/",
       "displayUrl": "github.com/LeiZiKang/clawd-usage-weather ↗",
       "profileSummary": "TypeScript status-line extension with local usage forecasting",
       "desc": {
         "en": "A hopping Clawd and a usage forecast rendered above the Claude Code prompt.",
-        "zh": "在 Claude Code 终端提示符上方显示跳跃的 Clawd 动画与 Token 用量预估。"
+        "zh": "在 Claude Code 终端提示符上方显示跳跃的 Clawd 动画与 Token 用量预估。",
+        "fr": "Un Clawd animé et une prévision météo de consommation au-dessus du prompt Claude Code."
       },
       "points": [
         {
           "en": "Lightweight status-line extension",
-          "zh": "轻量终端状态栏扩展"
+          "zh": "轻量终端状态栏扩展",
+          "fr": "Extension légère de barre d'état avec jauge de vitesse et heatmap 26 semaines"
         },
         {
           "en": "Usage forecast derived from local session data",
-          "zh": "基于本地历史会话数据的用量预估"
+          "zh": "基于本地历史会话数据的用量预估",
+          "fr": "Prévision calculée 100 % en local à partir des sessions"
         }
       ]
     }

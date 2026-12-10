@@ -1,0 +1,37 @@
+{
+  "$comment": "LinkedIn (/in/levi-lei-mobile) manual opt-in profile copy configuration.",
+  "schemaVersion": 1,
+  "handle": "levi-lei-mobile",
+  "url": "https://www.linkedin.com/in/levi-lei-mobile/",
+  "maxHeadlineChars": 220,
+  "maxAboutChars": 2600,
+  "headline": "iOS & macOS Engineer (Swift · SwiftUI · UIKit · Metal) | Full-Stack TypeScript (React · Next.js · Node.js) | {appCount} Shipped Apple Apps & Open-Source Author",
+  "featured": [
+    {
+      "title": "Portfolio & Live 26-Week Build Log",
+      "url": "https://leizikang.github.io/portfolio/",
+      "note": "Interactive showcase of shipped macOS/iOS/watchOS apps, open-source projects, and engineering write-ups."
+    },
+    {
+      "title": "BuildBeacon — Open-Source Xcode Cloud Monitor for macOS",
+      "url": "https://leizikang.github.io/BuildBeacon/",
+      "note": "Native macOS menu bar & Wallboard monitor for Xcode Cloud across Apple projects with agent-native CLI wakeup."
+    },
+    {
+      "title": "iphone-mirror-use — Background iPhone Mirroring & Mac Automation for AI Agents",
+      "url": "https://leizikang.github.io/iphone-mirror-use/",
+      "note": "Non-intrusive background automation via 19 MCP tools, CLI, guarded managed clipboard, and Metal HUD."
+    },
+    {
+      "title": "Linger — Floating Desktop Lyrics with Swift 6, Metal & XDR HDR",
+      "url": "https://linger.levicraft.app/",
+      "note": "Direct-distributed macOS app with album-art Metal shaders, Sparkle silent updates, and Cloudflare Workers + Stripe licensing."
+    },
+    {
+      "title": "Engineering Blog",
+      "url": "https://levi-blog.pages.dev/",
+      "note": "Production postmortems and architecture notes across iOS, macOS, Metal, Node.js, and AI agent engineering."
+    }
+  ],
+  "outputFile": "tmp/profiles/linkedin.md"
+}

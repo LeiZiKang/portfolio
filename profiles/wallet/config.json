@@ -1,0 +1,8 @@
+{
+  "$comment": "Apple Wallet digital business card deck (levi-card.pages.dev).",
+  "schemaVersion": 1,
+  "url": "https://levi-card.pages.dev/",
+  "cfProject": "levi-card",
+  "defaultEdition": "02",
+  "editions": ["01", "02", "05"]
+}
