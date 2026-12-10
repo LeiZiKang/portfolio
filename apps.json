@@ -745,22 +745,22 @@
       "url": "https://github.com/LeiZiKang/BuildBeacon",
       "websiteUrl": "https://leizikang.github.io/BuildBeacon/",
       "displayUrl": "github.com/LeiZiKang/BuildBeacon ↗",
-      "profileSummary": "native macOS menu bar & Wallboard monitor for Xcode Cloud across all Apple projects, with agent-native CLI wakeup (`buildbeacon wait`) · [Live Demo](https://leizikang.github.io/BuildBeacon/)",
+      "profileSummary": "native macOS Main Window & Dock-only / menu bar monitor for Xcode Cloud (v0.3.1) with per-project app icons, ⌘F search & agent-native CLI wakeup · [Website](https://leizikang.github.io/BuildBeacon/)",
       "desc": {
-        "en": "Native macOS 15+ menu bar monitor and secondary-screen Wallboard for Xcode Cloud builds across every app in your Apple Developer team—100% local, MIT open source.",
-        "fr": "Moniteur macOS 15+ dans la barre de menus et Wallboard multi-projets pour suivre tous vos builds Xcode Cloud en local, sous licence MIT.",
-        "zh": "原生 macOS 15+ 菜单栏与副屏 Wallboard 监控工具，一把只读 Key 覆盖全团队所有 Xcode Cloud 构建，100% 本机运行、MIT 开源。"
+        "en": "Native macOS 15+ Main Window & optional Menu Bar monitor (v0.3.1) for Xcode Cloud builds across every app in your Apple Developer team—with Dock-only mode, per-project app icons, ⌘F search, and agent wakeup. 100% local, MIT open source.",
+        "fr": "Moniteur macOS 15+ fenêtre principale et barre de menus optionnelle (v0.3.1) pour Xcode Cloud avec icônes par projet, recherche ⌘F et mode Dock uniquement, sous licence MIT.",
+        "zh": "原生 macOS 15+ 主窗口与可选菜单栏监控仪（v0.3.1），覆盖团队全部 Xcode Cloud 构建：支持仅 Dock 模式、项目专属 App 图标、⌘F 实时搜索与 AI Agent 唤醒，100% 本机运行、MIT 开源。"
       },
       "points": [
         {
-          "en": "Single read-only App Store Connect .p8 key in Keychain (CryptoKit ES256) + zero-config gh CLI fallback",
-          "fr": "Clé App Store Connect .p8 lecture seule dans le Trousseau (CryptoKit ES256) + repli gh CLI sans config",
-          "zh": "单一只读 App Store Connect .p8 私钥存本机 Keychain（CryptoKit ES256），支持免配置 gh CLI 兜底"
+          "en": "Main Window + Dock-Only mode (live Dock tile badge, zero menu bar clutter), per-project real App Icons & instant ⌘F project block search",
+          "fr": "Fenêtre principale + mode Dock uniquement (badge en direct), icônes réelles par projet et recherche ⌘F instantanée",
+          "zh": "完整主窗口 + 仅 Dock 模式（Dock 实时角标、不占菜单栏空间）、项目块自动解析真实 App Icon 与 ⌘F 秒搜"
         },
         {
-          "en": "Agent-native completion wakeup: buildbeacon wait CLI, targeted webhooks & opt-in shell hooks with zero key exposure",
-          "fr": "Réveil natif pour agents IA : CLI buildbeacon wait, webhooks ciblés et hooks shell opt-in sans exposer la clé",
-          "zh": "精准唤醒 AI Agent：内置 buildbeacon wait 后台等待、定向 Webhook 与可选 Shell Hook，零私钥暴露"
+          "en": "Read-only Keychain .p8 ASC client + zero-config gh CLI (check-runs + queued check-suites) + zero-token buildbeacon wait agent wakeup & unified CI/CD",
+          "fr": "Client ASC .p8 dans le Trousseau + repli gh CLI (check-runs et check-suites) + réveil d'agents buildbeacon wait et CI/CD unifié",
+          "zh": "本机 Keychain 只读 ASC 客户端 + 免配置 gh CLI（含 check-suites 排队识别）+ 零 Token buildbeacon wait 唤醒与本地/公开一体化 CI/CD"
         }
       ]
     },
