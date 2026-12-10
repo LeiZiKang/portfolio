@@ -38,6 +38,7 @@ for (const reqFile of [passPem, passKey, wwdrPem]) {
 }
 
 const catalog = JSON.parse(readFileSync(resolve(root, "apps.json"), "utf8"));
+const identity = JSON.parse(readFileSync(resolve(root, "profiles/identity.json"), "utf8"));
 const appCount = (catalog.apps || []).length;
 const appNames = (catalog.apps || []).map((a) => a.name.en).join(" · ");
 
@@ -580,7 +581,7 @@ function packageAndSignPass({
         {
           key: "availability",
           label: headerLabel,
-          value: "Remote · On-site",
+          value: identity.availability.statusShort,
           textAlignment: "PKTextAlignmentRight",
         },
       ],
@@ -589,12 +590,12 @@ function packageAndSignPass({
         {
           key: "email",
           label: sec1Label,
-          value: "levileiwork@outlook.com",
+          value: identity.contact.email,
         },
         {
           key: "github",
           label: sec2Label,
-          value: "@LeiZiKang",
+          value: `@${identity.handles.github}`,
           textAlignment: "PKTextAlignmentRight",
         },
       ],
@@ -602,58 +603,57 @@ function packageAndSignPass({
         {
           key: "portfolio",
           label: "PORTFOLIO & 26-WEEK DAILY BUILD LOG",
-          value: "https://leizikang.github.io/portfolio/",
+          value: identity.links.portfolio,
         },
         {
           key: "contact_email",
           label: "DIRECT WORK EMAIL",
-          value: "levileiwork@outlook.com",
+          value: identity.contact.email,
         },
         {
           key: "experience",
           label: "COMMERCIAL DELIVERY",
-          value:
-            "3+ years shipping production iOS & full-stack TypeScript systems for Hong Kong banking, retail, and high-concurrency event platforms. Open to global remote & on-site roles (UTC+8).",
+          value: identity.bio.commercialSummary,
         },
         {
           key: "apps_list",
           label: `SHIPPED NATIVE APPLE APPS (${appCount})`,
-          value: `${appNames} — https://leizikang.github.io/portfolio/#apps`,
+          value: `${appNames} — ${identity.links.appsHub}`,
         },
         {
           key: "github_url",
           label: "GITHUB",
-          value: "https://github.com/LeiZiKang",
+          value: identity.links.github,
         },
         {
           key: "linkedin",
           label: "LINKEDIN",
-          value: "https://www.linkedin.com/in/levi-lei-mobile",
+          value: identity.links.linkedin.replace(/\/$/, ""),
         },
         {
           key: "x_twitter",
           label: "X (TWITTER)",
-          value: "https://x.com/LeviLeiDev",
+          value: identity.links.x,
         },
         {
           key: "blog",
           label: "ENGINEERING BLOG",
-          value: "https://levi-blog.pages.dev/",
+          value: identity.links.blog,
         },
       ],
     },
     barcode: {
       format: "PKBarcodeFormatQR",
-      message: "https://leizikang.github.io/portfolio/",
+      message: identity.links.portfolio,
       messageEncoding: "iso-8859-1",
-      altText: "leizikang.github.io/portfolio",
+      altText: identity.links.portfolio.replace(/^https?:\/\//, "").replace(/\/$/, ""),
     },
     barcodes: [
       {
         format: "PKBarcodeFormatQR",
-        message: "https://leizikang.github.io/portfolio/",
+        message: identity.links.portfolio,
         messageEncoding: "iso-8859-1",
-        altText: "leizikang.github.io/portfolio",
+        altText: identity.links.portfolio.replace(/^https?:\/\//, "").replace(/\/$/, ""),
       },
     ],
   };
@@ -741,15 +741,15 @@ const vcard = [
   "BEGIN:VCARD",
   "VERSION:3.0",
   "N:Lei;Levi;;;",
-  "FN:Levi Lei",
-  "ORG:Levi Lei — Apple & Web Studio",
-  "TITLE:iOS & macOS Engineer · Full-Stack TypeScript Developer",
-  "EMAIL;TYPE=INTERNET,WORK:levileiwork@outlook.com",
-  "URL:https://leizikang.github.io/portfolio/",
-  "X-SOCIALPROFILE;TYPE=github:https://github.com/LeiZiKang",
-  "X-SOCIALPROFILE;TYPE=twitter:https://x.com/LeviLeiDev",
-  "X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/levi-lei-mobile",
-  `NOTE:${appCount} native Apple apps shipped across macOS, iOS, and watchOS. Open to global remote & on-site roles (UTC+8).`,
+  `FN:${identity.name}`,
+  `ORG:${identity.studio}`,
+  `TITLE:${identity.role.en}`,
+  `EMAIL;TYPE=INTERNET,WORK:${identity.contact.email}`,
+  `URL:${identity.links.portfolio}`,
+  `X-SOCIALPROFILE;TYPE=github:${identity.links.github}`,
+  `X-SOCIALPROFILE;TYPE=twitter:${identity.links.x}`,
+  `X-SOCIALPROFILE;TYPE=linkedin:${identity.links.linkedin.replace(/\/$/, "")}`,
+  `NOTE:${appCount} native Apple apps shipped across macOS, iOS, and watchOS. ${identity.availability.en}.`,
   "END:VCARD",
 ].join("\r\n");
 writeFileSync(join(siteDir, "levi.vcf"), vcard + "\r\n", "utf8");

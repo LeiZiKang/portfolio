@@ -1,0 +1,7 @@
+{
+  "$comment": "Portfolio website profile configuration (leizikang.github.io/portfolio).",
+  "schemaVersion": 1,
+  "url": "https://leizikang.github.io/portfolio/",
+  "activeBanner": "saul-max",
+  "languages": ["en", "fr", "zh"]
+}

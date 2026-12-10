@@ -1,0 +1,148 @@
+{
+  "$comment": "Public single source of truth for Levi Lei's cross-platform developer identity. Never place private credentials, local machine paths, or personal contact data here.",
+  "schemaVersion": 1,
+  "name": "Levi Lei",
+  "shortName": "Levi",
+  "studio": "Levi Lei — Apple & Web Studio",
+  "role": {
+    "en": "iOS & macOS Engineer · Full-Stack TypeScript Developer",
+    "fr": "Ingénieur iOS & macOS · Développeur Full-Stack TypeScript",
+    "zh": "iOS & macOS 工程师 · 全栈 TypeScript 开发者"
+  },
+  "tagline": "Building quiet, reliable software for Apple platforms and the web.",
+  "availability": {
+    "openToRoles": true,
+    "statusShort": "Remote · On-site",
+    "timezone": "UTC+8",
+    "location": "Shanghai / Global Remote",
+    "en": "Open to global remote & on-site roles · UTC+8",
+    "fr": "Ouvert aux postes en remote international ou sur site · UTC+8",
+    "zh": "开放全球远程与线下到岗（On-site）机会 · UTC+8"
+  },
+  "contact": {
+    "email": "levileiwork@outlook.com"
+  },
+  "handles": {
+    "github": "LeiZiKang",
+    "x": "@LeviLeiDev",
+    "linkedin": "levi-lei-mobile"
+  },
+  "links": {
+    "portfolio": "https://leizikang.github.io/portfolio/",
+    "appsHub": "https://leizikang.github.io/portfolio/#apps",
+    "wallet": "https://levi-card.pages.dev/",
+    "blog": "https://levi-blog.pages.dev/",
+    "github": "https://github.com/LeiZiKang",
+    "linkedin": "https://www.linkedin.com/in/levi-lei-mobile/",
+    "x": "https://x.com/LeviLeiDev"
+  },
+  "bio": {
+    "commercialSummary": "3+ years shipping production iOS & full-stack TypeScript systems for Hong Kong banking, retail, and high-concurrency event platforms. Open to global remote & on-site roles (UTC+8).",
+    "indieSummary": "Indie builder crafting native Swift/SwiftUI/Metal apps across macOS, iOS, and watchOS alongside open-source AI agent developer tools."
+  },
+  "experience": [
+    {
+      "role": "Indie Developer",
+      "org": "macOS, iOS & watchOS",
+      "period": "2026.06 – now",
+      "summary": ""
+    },
+    {
+      "role": "Mobile & Full-Stack Developer",
+      "org": "ESD Services Limited (Hong Kong)",
+      "period": "2024.12 – 2026.06",
+      "summary": "Delivered banking & retail iOS apps (UIKit / Swift / OC interop), a pnpm/Turborepo e-commerce backend + Clean-Architecture push microservice (49× spike recovery), a React/dnd-kit drag-and-drop CMS form builder, and Next.js enterprise platforms."
+    },
+    {
+      "role": "Early iOS Roles, Shenzhen",
+      "org": "",
+      "period": "2023.07 – 2024.10",
+      "summary": "Health app client UI, wearable-device iOS SDK delivery, and a social video feed app."
+    }
+  ],
+  "writing": [
+    {
+      "group": "macOS & AI agent workflows",
+      "posts": [
+        {
+          "title": "Treat Xcode Previews as UI unit tests when building Apple apps with AI agents",
+          "url": "https://levi-blog.pages.dev/blog/xcode-preview-driven-ai-ui-en/",
+          "summary": "turning `#Preview` into deterministic UI harnesses for coding agents"
+        },
+        {
+          "title": "Building Linger in Swift 6, Metal, and XDR HDR",
+          "url": "https://levi-blog.pages.dev/blog/linger-macos-metal-hdr-lyrics-en/",
+          "summary": "album-art shaders, EDR highlights, and ~2.6% playback overhead"
+        },
+        {
+          "title": "Turning my Mac into an Agent-Friendly Device: a 4-tier top-down permission pyramid",
+          "url": "https://x.com/LeviLeiDev/article/2127661256270065925",
+          "summary": "per-repo `status.json` SSOT + downward-only aggregation"
+        }
+      ]
+    },
+    {
+      "group": "Backend & infrastructure",
+      "posts": [
+        {
+          "title": "A 49× traffic spike, 16.6% DB CPU, and an exhausted connection pool",
+          "url": "https://levi-blog.pages.dev/blog/49x-traffic-spike-connection-pool-en/",
+          "summary": "why an uncached maintenance check saturated Prisma's pool and the same-day cache + 503 fix"
+        },
+        {
+          "title": "Moving push notifications to FCM topics",
+          "url": "https://levi-blog.pages.dev/blog/fcm-topic-push-en/",
+          "summary": "Node.js push for a membership app; keeping subscriptions consistent across providers"
+        },
+        {
+          "title": "When a service can't reach Redis",
+          "url": "https://levi-blog.pages.dev/blog/azure-redis-nat-en/",
+          "summary": "Azure VNet integration quietly changed the outbound IP"
+        },
+        {
+          "title": "Load-testing an API with JMeter",
+          "url": "https://levi-blog.pages.dev/blog/jmeter-load-test-en/",
+          "summary": "one plan, three profiles, and tracing errors back to root causes"
+        }
+      ]
+    },
+    {
+      "group": "iOS",
+      "posts": [
+        {
+          "title": "Three levels of modularizing an old UIKit project",
+          "url": "https://levi-blog.pages.dev/blog/uikit-modularization-en/",
+          "summary": "components, view models, packages · [demo repo](https://github.com/LeiZiKang/uikit-modularization-demo)"
+        },
+        {
+          "title": "CocoaPods → SPM, and then back again",
+          "url": "https://levi-blog.pages.dev/blog/cocoapods-spm-rollback-en/",
+          "summary": "planning a migration vs. planning how to land it"
+        },
+        {
+          "title": "An API mock kit on URLProtocol",
+          "url": "https://levi-blog.pages.dev/blog/api-mock-kit-en/",
+          "summary": "shipping screens before the backend exists"
+        },
+        {
+          "title": "A global double-tap guard with method swizzling",
+          "url": "https://levi-blog.pages.dev/blog/swizzling-duplicate-taps/",
+          "summary": "Objective-C runtime safety and edge-case trade-offs"
+        }
+      ]
+    }
+  ],
+  "stack": [
+    { "name": "Swift", "color": "F05138", "logo": "swift", "logoColor": "white" },
+    { "name": "SwiftUI", "color": "0A84FF", "logo": "swift", "logoColor": "white" },
+    { "name": "UIKit", "color": "2396F3", "logo": "apple", "logoColor": "white" },
+    { "name": "TypeScript", "color": "3178C6", "logo": "typescript", "logoColor": "white" },
+    { "name": "React", "color": "087EA4", "logo": "react", "logoColor": "white" },
+    { "name": "Next.js", "color": "000000", "logo": "nextdotjs", "logoColor": "white" },
+    { "name": "Node.js", "color": "339933", "logo": "nodedotjs", "logoColor": "white" },
+    { "name": "PostgreSQL", "color": "336791", "logo": "postgresql", "logoColor": "white" },
+    { "name": "Redis", "color": "DC382D", "logo": "redis", "logoColor": "white" },
+    { "name": "Cloudflare", "color": "F38020", "logo": "cloudflare", "logoColor": "white" },
+    { "name": "GitHub Actions", "color": "2088FF", "logo": "githubactions", "logoColor": "white" }
+  ]
+}

@@ -6,7 +6,10 @@ Zero-build static personal portfolio hosted on GitHub Pages (`https://leizikang.
 
 - `index.html` — Semantic page skeleton (EN / FR / ZH via `data-en` / `data-fr` / `data-zh`).
 - `styles/main.css` — Design tokens (warm paper light mode + warm obsidian dark mode) and layout styles.
-- `scripts/apps-data.js` — Auto-generated from `apps.json` via `node scripts/sync-profile.mjs`. Do not hand-edit.
+- `profiles/identity.json` — Shared public identity (name, role, availability, contact, social handles, links, experience, writing, stack) driving all platforms.
+- `profiles/<platform>/` — Per-platform profile folders (`github/`, `portfolio/`, `wallet/`, `blog/`, `x/`, `linkedin/`), each owning its own `config.json`, `render.mjs`, and platform-specific `assets/`.
+- `scripts/profiles.mjs` — Unified Multi-Profile Hub CLI (`status`, `diff`, `preview`, `sync --target=... [--push]`).
+- `scripts/apps-data.js` — Auto-generated from `apps.json` via `node scripts/profiles.mjs sync --target=portfolio` (or `node scripts/sync-profile.mjs`). Do not hand-edit.
 - `scripts/app.js` — Theme toggle, `EN / FR / 中` switcher, interactive app preview stage, and pluggable top banner loader.
 - `scripts/seasonal.js` — Auto date-triggered holiday effects (`christmas`: Dec 1–28 procedural WebGL winter storm, neon sign, refractive ice, velvet/shearling hat, botanical fir tree & circular snow shovel; `newyear`: Dec 29–Jan 5 gold confetti/fireworks + year badge; preview via `?season=christmas|newyear|off`).
 - `activity.json` — Structured trilingual (`EN / FR / ZH`) 26-week daily build heatmap log, synced inline into `#activity` via `node scripts/sync-activity.mjs`.
@@ -26,22 +29,31 @@ Zero-build static personal portfolio hosted on GitHub Pages (`https://leizikang.
 ## Standard Commands
 
 ```bash
-# 1. Sync apps.json -> scripts/apps-data.js & OSS_GRID in index.html
-node scripts/sync-profile.mjs
+# 1. Check cross-platform profile health & live GitHub README / Pinned Repos drift
+node scripts/profiles.mjs status
 
-# 2. Switch or sync the active top ad banner inline (0-request first paint)
+# 2. Diff desired profiles/github layout against live github.com/LeiZiKang
+node scripts/profiles.mjs diff
+
+# 3. Preview opt-in social copy packs (X / LinkedIn) & Blog JSON payload (written to tmp/profiles/)
+node scripts/profiles.mjs preview --target=x,linkedin,blog
+
+# 4. Sync local targets (Portfolio + local GitHub preview + Wallet + Blog export + X/LinkedIn copy packs)
+node scripts/profiles.mjs sync --target=all
+
+# 5. Push GitHub Profile (README + Bento SVG cards + dashed dividers) atomically
+node scripts/profiles.mjs sync --target=github --push
+
+# 6. Switch or sync the active top ad banner inline (0-request first paint)
 node scripts/sync-banner.mjs            # or --banner=<slug>
 
-# 3. Whenever the active top banner changes, re-render assets/og.jpg & bump ?v=N
+# 7. Whenever the active top banner changes, re-render assets/og.jpg & bump ?v=N
 node scripts/sync-og.mjs
 
-# 4. Sync activity.json -> <!-- ACTIVITY_FEED:START/END --> in index.html
+# 8. Sync activity.json -> <!-- ACTIVITY_FEED:START/END --> in index.html
 node scripts/sync-activity.mjs
 
-# 5. Rebuild & sign Apple Wallet business card (levi.pkpass + levi.vcf -> tmp/wallet-site/)
-node scripts/build-wallet-pass.mjs
-
-# 6. Verify structure, JS syntax, active banner, activity schema, privacy firewall & 100% EN/FR/ZH coverage
+# 9. Verify structure, JS syntax, all 6 platform profiles, char limits, activity schema, privacy firewall & 100% EN/FR/ZH coverage
 node scripts/check.mjs
 ```
 

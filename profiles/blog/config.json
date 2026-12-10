@@ -1,0 +1,7 @@
+{
+  "$comment": "Engineering Blog profile payload contract (levi-blog.pages.dev).",
+  "schemaVersion": 1,
+  "url": "https://levi-blog.pages.dev/",
+  "exportFile": "tmp/profiles/blog-profile.json",
+  "repoRelativeDataPath": "src/data/profile.json"
+}
