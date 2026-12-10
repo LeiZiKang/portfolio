@@ -86,9 +86,8 @@
     "#billboard-gl-canvas{position:absolute;pointer-events:none;z-index:11;transition:opacity .35s ease;}",
     "#hat-gl-canvas{position:absolute;left:-68px;top:-66px;width:230px;height:210px;pointer-events:none;z-index:15;transition:opacity .35s ease;}",
     "#billboard-gl-canvas.off,#hat-gl-canvas.off,#xmas-snow-audio.off{opacity:0;pointer-events:none !important;}",
-    /* Tactile Billboard Snow Ambient Sound Switch (inside .b-saul-max-bar) */
-    ".xmas-bar-left{display:inline-flex;align-items:center;gap:8px;pointer-events:auto;}",
-    "#xmas-snow-audio{position:relative;z-index:16;pointer-events:auto;display:inline-flex;align-items:center;gap:7px;padding:3px 9px 3px 8px;border-radius:999px;cursor:pointer;appearance:none;-webkit-appearance:none;background:rgba(10,22,62,.84);border:1.5px solid rgba(246,197,43,.58);color:#e2ebff;font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 3px 10px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .18s ease,background .18s ease,box-shadow .18s ease,color .18s ease,opacity .25s ease;}",
+    /* Tactile Billboard Snow Ambient Sound Switch (bottom-right corner inside #saul-card) */
+    "#xmas-snow-audio{position:absolute;right:24px;bottom:24px;z-index:16;pointer-events:auto;display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 9px;border-radius:999px;cursor:pointer;appearance:none;-webkit-appearance:none;background:rgba(10,22,62,.86);border:1.5px solid rgba(246,197,43,.58);color:#e2ebff;font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .18s ease,background .18s ease,box-shadow .18s ease,color .18s ease,opacity .25s ease;}",
     "#xmas-snow-audio:hover{transform:translateY(-1px);border-color:#f6c52b;color:#fff;box-shadow:0 5px 14px rgba(0,0,0,.52),0 0 12px rgba(246,197,43,.28);}",
     "#xmas-snow-audio:focus-visible{outline:2px solid #f6c52b;outline-offset:2px;}",
     "#xmas-snow-audio.is-playing{background:linear-gradient(180deg,rgba(28,54,132,.95) 0%,rgba(12,28,78,.95) 100%);border-color:#f6c52b;color:#fff;box-shadow:0 0 16px rgba(246,197,43,.45),0 4px 14px rgba(0,0,0,.5),inset 0 0 10px rgba(186,230,253,.22);}",
@@ -106,10 +105,9 @@
     "#xmas-snow-audio .xsa-thumb{position:absolute;top:1px;left:1px;width:8px;height:8px;border-radius:50%;background:#cbd5e1;transition:transform .18s cubic-bezier(.22,1,.36,1),background .18s ease,box-shadow .18s ease;}",
     "#xmas-snow-audio.is-playing .xsa-track{background:rgba(246,197,43,.28);border-color:#f6c52b;}",
     "#xmas-snow-audio.is-playing .xsa-thumb{transform:translateX(10px);background:#f6c52b;box-shadow:0 0 6px #f6c52b;}",
-    "#xmas-snow-audio.is-fallback-pos{position:absolute;top:14px;right:16px;}",
     "@media(prefers-reduced-motion:reduce){#xmas-snow-audio .xsa-eq i{animation:none;}}",
     "@media(max-width:768px){#hat-gl-canvas{left:-36px;top:-42px;width:150px;height:138px;}.xmas-gl-neon-card .b-onair{margin-left:56px;}#xmas-shovel-dock{top:68px;right:14px;width:54px;height:54px;}#xmas-shovel-dock .shovel-icon-live{width:32px;height:32px;}#xmas-shovel-tip{display:none;}}",
-    "@media(max-width:680px){.xmas-gl-neon-card .b-ad-badge{display:none;}.xmas-bar-left{width:100%;justify-content:space-between;}#xmas-snow-audio{padding:3px 7px;gap:5px;font-size:9.5px;}}",
+    "@media(max-width:720px){#xmas-snow-audio{position:static;margin:12px auto 0;}}",
     "@media(max-width:560px){#hat-gl-canvas{left:-18px;top:-36px;width:130px;height:118px;}.xmas-gl-neon-card .b-onair{margin-left:48px;}}"
   ].join("");
   document.head.appendChild(style);
@@ -1313,7 +1311,7 @@
         }
       }
 
-      // 2b. Tactile Snow Ambient Sound Switch on Billboard
+      // 2b. Tactile Snow Ambient Sound Switch on Billboard (bottom-right)
       if (!document.getElementById("xmas-snow-audio")) {
         snowAudioBtn = document.createElement("button");
         snowAudioBtn.id = "xmas-snow-audio";
@@ -1324,18 +1322,7 @@
           '<span class="xsa-label">' + snowAudioLabel() + "</span>" +
           '<span class="xsa-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
           '<span class="xsa-track" aria-hidden="true"><span class="xsa-thumb"></span></span>';
-        var barEl = cardEl.querySelector(".b-saul-max-bar");
-        var onAirEl = barEl ? barEl.querySelector(".b-onair") : null;
-        if (barEl && onAirEl) {
-          var leftGroup = document.createElement("span");
-          leftGroup.className = "xmas-bar-left";
-          barEl.insertBefore(leftGroup, onAirEl);
-          leftGroup.appendChild(onAirEl);
-          leftGroup.appendChild(snowAudioBtn);
-        } else {
-          snowAudioBtn.classList.add("is-fallback-pos");
-          cardEl.appendChild(snowAudioBtn);
-        }
+        cardEl.appendChild(snowAudioBtn);
         refreshSnowAudioBtn();
         snowAudioBtn.addEventListener("click", function (e) {
           e.stopPropagation();
