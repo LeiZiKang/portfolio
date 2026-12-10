@@ -74,11 +74,39 @@
         }
       },
       {
+        "name": "fuck-anthropic-guard",
+        "slug": "fuck-anthropic-guard",
+        "repoUrl": "https://github.com/LeiZiKang/fuck-anthropic-guard",
+        "demoLabel": "Website ↗",
+        "demoUrl": "https://leizikang.github.io/fuck-anthropic-guard/",
+        "icon": "profiles/github/assets/fuck-anthropic-guard.png",
+        "iconBox": { "x": 17, "y": 17, "size": 70 },
+        "badge": "OSS · Swift",
+        "titleTooltip": "fuck-anthropic-guard v0.5.0 — Native macOS Network System Extension (NEFilterDataProvider), BSM audit_token & Mach XPC guard",
+        "line1": "macOS Network System Extension, Menu Bar",
+        "line2": "& Dock guard with BSM audit & Mach XPC",
+        "pills": ["Network Ext", "BSM Audit", "Mach XPC", "macOS 14+"],
+        "accent": {
+          "dark": {
+            "bg": "rgba(218,107,74,0.18)",
+            "border": "rgba(235,134,102,0.42)",
+            "text": "#f3a286",
+            "glow": "#da6b4a"
+          },
+          "light": {
+            "bg": "rgba(196,86,52,0.10)",
+            "border": "rgba(196,86,52,0.30)",
+            "text": "#b84423",
+            "glow": "#c45634"
+          }
+        }
+      },
+      {
         "name": "agent-memory",
         "slug": "agent-memory",
         "repoUrl": "https://github.com/LeiZiKang/agent-memory",
-        "demoLabel": null,
-        "demoUrl": null,
+        "demoLabel": "Website ↗",
+        "demoUrl": "https://leizikang.github.io/agent-memory/",
         "vectorIcon": "agent-memory",
         "badge": "OSS · Shell",
         "titleTooltip": "agent-memory — plain-file project memory + bloat linter shared by Claude Code and Codex",
@@ -104,8 +132,8 @@
         "name": "codex-delegate",
         "slug": "codex-delegate",
         "repoUrl": "https://github.com/LeiZiKang/codex-delegate",
-        "demoLabel": null,
-        "demoUrl": null,
+        "demoLabel": "Website ↗",
+        "demoUrl": "https://leizikang.github.io/codex-delegate/",
         "vectorIcon": "codex-delegate",
         "badge": "OSS · Shell",
         "titleTooltip": "codex-delegate — brief / build / review delegation workflow between Claude Code and local Codex CLI",
@@ -131,8 +159,8 @@
         "name": "clawd-usage-weather",
         "slug": "clawd-usage-weather",
         "repoUrl": "https://github.com/LeiZiKang/clawd-usage-weather",
-        "demoLabel": null,
-        "demoUrl": null,
+        "demoLabel": "Website ↗",
+        "demoUrl": "https://leizikang.github.io/clawd-usage-weather/",
         "vectorIcon": "clawd-usage-weather",
         "badge": "OSS · TS",
         "titleTooltip": "clawd-usage-weather — TypeScript status-line extension with hopping Clawd & local usage forecast",
@@ -153,43 +181,15 @@
             "glow": "#cf222e"
           }
         }
-      },
-      {
-        "name": "CodexSessionViewer",
-        "slug": "codex-session-viewer",
-        "repoUrl": "https://github.com/LeiZiKang/CodexSessionViewer",
-        "demoLabel": null,
-        "demoUrl": null,
-        "icon": "assets/icons/codex-viewer.png",
-        "iconBox": { "x": 16, "y": 16, "size": 72 },
-        "badge": "OSS · SwiftUI",
-        "titleTooltip": "CodexSessionViewer — native SwiftUI macOS GUI for browsing local Codex & Claude Code JSONL logs",
-        "line1": "Native SwiftUI macOS GUI for browsing",
-        "line2": "local Codex & Claude Code JSONL logs",
-        "pills": ["macOS", "SwiftUI", "JSONL", "Session Viewer"],
-        "accent": {
-          "dark": {
-            "bg": "rgba(57,211,83,0.14)",
-            "border": "rgba(86,211,100,0.35)",
-            "text": "#7ee787",
-            "glow": "#3fb950"
-          },
-          "light": {
-            "bg": "rgba(9,105,218,0.09)",
-            "border": "rgba(9,105,218,0.26)",
-            "text": "#0550ae",
-            "glow": "#0969da"
-          }
-        }
       }
     ]
   },
   "pinnedRepos": [
     "BuildBeacon",
     "iphone-mirror-use",
+    "fuck-anthropic-guard",
     "clawd-usage-weather",
     "SugarWatt",
-    "CodexSessionViewer",
     "agent-memory"
   ]
 }
