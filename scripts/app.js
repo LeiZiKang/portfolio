@@ -323,8 +323,12 @@
     wireTopBanner();
   }
 
-  // ---------- 4c. Interactive 26-Week Daily Activity Heatmap ----------
+  // ---------- 4c. Interactive 52-Week Daily Activity Heatmap ----------
   var hmShell = document.getElementById("activity-heatmap");
+  var hmScroll = hmShell ? hmShell.querySelector(".heatmap-scroll") : null;
+  if (hmScroll && hmScroll.scrollWidth > hmScroll.clientWidth) {
+    hmScroll.scrollLeft = hmScroll.scrollWidth;
+  }
   var hmTooltip = document.getElementById("hm-tooltip");
   var hmTtDate = document.getElementById("hm-tt-date");
   var hmTtTag = document.getElementById("hm-tt-tag");

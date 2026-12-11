@@ -2,7 +2,7 @@
 /**
  * Sync ./activity.json -> <!-- ACTIVITY_FEED:START --> .. <!-- ACTIVITY_FEED:END --> in index.html
  *
- * Renders a zero-request static 26-week GitHub-style "What I Built" daily heatmap
+ * Renders a zero-request static 52-week GitHub-style "What I Built" daily heatmap
  * with full EN / FR / ZH attributes, plus Christmas ice-cube + snowbank + snowman
  * decorations activated when <html data-season="christmas"> is set by seasonal.js.
  *
@@ -102,6 +102,7 @@ while (cursor <= gridEnd) {
 // Compute month header markers positioned at their week column (1-based CSS grid column)
 const monthMarkers = [];
 let lastMonth = -1;
+const minColGap = weeks.length >= 40 ? 3 : 2;
 weeks.forEach((week, wIdx) => {
   // Prefer the 1st of a month inside this week, else the first week's Sunday month
   const firstOfMonth = week.find((d) => !d.isFuture && d.dt.getUTCDate() <= 7 && d.dt.getUTCMonth() !== lastMonth);
@@ -109,8 +110,8 @@ weeks.forEach((week, wIdx) => {
   if (candidate) {
     const m = candidate.dt.getUTCMonth();
     if (m !== lastMonth) {
-      // Avoid crowding if the 2nd column immediately switches month
-      if (monthMarkers.length > 0 && wIdx + 1 - monthMarkers[monthMarkers.length - 1].col < 2) {
+      // Avoid crowding if the previous marker is too close to the next month boundary
+      if (monthMarkers.length > 0 && wIdx + 1 - monthMarkers[monthMarkers.length - 1].col < minColGap) {
         monthMarkers.pop();
       }
       monthMarkers.push({ col: wIdx + 1, m });
@@ -338,5 +339,5 @@ if (sIdx === -1 || eIdx === -1 || eIdx < sIdx) {
 html = html.slice(0, sIdx + startMarker.length) + "\n" + blockHtml + "\n  " + html.slice(eIdx);
 writeFileSync(htmlPath, html, "utf8");
 console.log(
-  `Synced 26-week heatmap (${weeks.length} week columns, ${activeCount} active days, ${feed.windowStart} -> ${feed.windowEnd}) into index.html.`
+  `Synced ${feed.windowWeeks || 52}-week heatmap (${weeks.length} week columns, ${activeCount} active days, ${feed.windowStart} -> ${feed.windowEnd}) into index.html.`
 );

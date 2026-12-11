@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="agent-memory">
+  <defs>
+    <linearGradient id="am-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#133824"/>
+      <stop offset="100%" stop-color="#0B1F15"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#am-bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#2EA043" stroke-opacity="0.55" stroke-width="1.2"/>
+  <rect x="13" y="13" width="30" height="36" rx="5" fill="#1B4D31" stroke="#56D364" stroke-opacity="0.5" stroke-width="1"/>
+  <rect x="19" y="18" width="30" height="32" rx="5" fill="#0F2B1C" stroke="#56D364" stroke-width="1.2"/>
+  <line x1="25" y1="26" x2="43" y2="26" stroke="#7EE787" stroke-width="2" stroke-linecap="round"/>
+  <line x1="25" y1="33" x2="39" y2="33" stroke="#56D364" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round"/>
+  <line x1="25" y1="40" x2="35" y2="40" stroke="#56D364" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="46" cy="45" r="5.5" fill="#2EA043"/>
+  <path d="M43.6 45 L45.3 46.7 L48.5 43.3" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
