@@ -745,22 +745,56 @@
       "url": "https://github.com/LeiZiKang/BuildBeacon",
       "websiteUrl": "https://leizikang.github.io/BuildBeacon/",
       "displayUrl": "github.com/LeiZiKang/BuildBeacon ↗",
-      "profileSummary": "native macOS Main Window & Dock-only / menu bar monitor for Xcode Cloud (v0.3.1) with per-project app icons, ⌘F search & agent-native CLI wakeup · [Website](https://leizikang.github.io/BuildBeacon/)",
+      "profileSummary": "free, MIT open-source, Apple-notarized Universal macOS monitor for Xcode Cloud (v0.5.12) with live Dock & cloud-left budding menu bar icon, Pin on Top (⇧⌘P), per-app freshness/Stale state, MacPresentationKit, Sparkle 2 & CLI wakeup · [Website](https://leizikang.github.io/BuildBeacon/)",
       "desc": {
-        "en": "Native macOS 15+ Main Window & optional Menu Bar monitor (v0.3.1) for Xcode Cloud builds across every app in your Apple Developer team—with Dock-only mode, per-project app icons, ⌘F search, and agent wakeup. 100% local, MIT open source.",
-        "fr": "Moniteur macOS 15+ fenêtre principale et barre de menus optionnelle (v0.3.1) pour Xcode Cloud avec icônes par projet, recherche ⌘F et mode Dock uniquement, sous licence MIT.",
-        "zh": "原生 macOS 15+ 主窗口与可选菜单栏监控仪（v0.3.1），覆盖团队全部 Xcode Cloud 构建：支持仅 Dock 模式、项目专属 App 图标、⌘F 实时搜索与 AI Agent 唤醒，100% 本机运行、MIT 开源。"
+        "en": "Free, MIT open-source, Apple-notarized Universal macOS 15+ monitor (v0.5.12) for Xcode Cloud builds across all your Apple apps—with live Dock & cloud-left budding menu bar icon, always-on-top Pin (⇧⌘P), per-app freshness & Stale auth state, clickable Run History, Keychain .p8 API, and coding-agent CLI wakeup.",
+        "fr": "Moniteur macOS 15+ universel notarié Apple, gratuit et open source MIT (v0.5.12) pour Xcode Cloud : icône Dock et nuage animé en barre de menus, fenêtre épinglée (⇧⌘P), fraîcheur par app, historique complet, clé .p8 locale et CLI pour agents.",
+        "zh": "完全免费、MIT 开源、Apple 公证通用版（Apple Silicon + Intel）macOS 15+ Xcode Cloud 监视器（v0.5.12）：动态 Dock 与云朵生圆圈菜单栏图标、窗口置顶 Pin（⇧⌘P）、单项目检查时间与过期 Stale 态、可钻取构建历史、本地钥匙串 .p8 直连与 AI Agent 唤醒 CLI。"
       },
       "points": [
         {
-          "en": "Main Window + Dock-Only mode (live Dock tile badge, zero menu bar clutter), per-project real App Icons & instant ⌘F project block search",
-          "fr": "Fenêtre principale + mode Dock uniquement (badge en direct), icônes réelles par projet et recherche ⌘F instantanée",
-          "zh": "完整主窗口 + 仅 Dock 模式（Dock 实时角标、不占菜单栏空间）、项目块自动解析真实 App Icon 与 ⌘F 秒搜"
+          "en": "Powered by MacPresentationKit (Dock-only default, Dock & Menu Bar, or Menu Bar Only), animated cloud-left status icon, always-on-top Pin (⇧⌘P) & Sparkle 2 Ed25519 updates",
+          "fr": "Propulsé par MacPresentationKit (Dock seul par défaut, Dock + barre de menus ou barre de menus seule), icône nuage animée, épinglage (⇧⌘P) et mises à jour Sparkle 2 Ed25519",
+          "zh": "内置 MacPresentationKit 三档呈现（默认仅 Dock / 双显 / 仅菜单栏）、云朵生圆圈菜单栏动画、窗口置顶 Pin（⇧⌘P）与 Sparkle 2 Ed25519 自动更新"
         },
         {
-          "en": "Read-only Keychain .p8 ASC client + zero-config gh CLI (check-runs + queued check-suites) + zero-token buildbeacon wait agent wakeup & unified CI/CD",
-          "fr": "Client ASC .p8 dans le Trousseau + repli gh CLI (check-runs et check-suites) + réveil d'agents buildbeacon wait et CI/CD unifié",
-          "zh": "本机 Keychain 只读 ASC 客户端 + 免配置 gh CLI（含 check-suites 排队识别）+ 零 Token buildbeacon wait 唤醒与本地/公开一体化 CI/CD"
+          "en": "Read-only Keychain .p8 App Store Connect client (zero telemetry) + zero-config gh CLI fallback + zero-token buildbeacon wait CLI & Agent Skill",
+          "fr": "Client App Store Connect .p8 dans le Trousseau (zéro télémétrie) + repli gh CLI sans config + CLI buildbeacon wait et Skill pour agents",
+          "zh": "本地钥匙串只读 ASC .p8 直连（零遥测）+ 免配置 gh CLI 备选 + 零 Token buildbeacon wait CLI 与 Agent Skill 唤醒"
+        }
+      ]
+    },
+    {
+      "name": "MacPresentationKit",
+      "tier": "open_source",
+      "kind": "library",
+      "domain": "devtools",
+      "platforms": [
+        "macOS"
+      ],
+      "distribution": [
+        "github_releases"
+      ],
+      "lang": "Swift",
+      "url": "https://github.com/LeiZiKang/MacPresentationKit",
+      "websiteUrl": "https://github.com/LeiZiKang/MacPresentationKit",
+      "displayUrl": "github.com/LeiZiKang/MacPresentationKit ↗",
+      "profileSummary": "zero-dependency MIT Swift Package (v0.1.0) for macOS Dock Only / Dock & Menu Bar / Menu Bar Only switching with per-app presentation-defaults.json",
+      "desc": {
+        "en": "Zero-dependency MIT Swift Package (v0.1.0) giving macOS 14+ apps reliable Dock Only, Dock & Menu Bar, and Menu Bar Only presentation switching—configured per app via a bundled presentation-defaults.json.",
+        "fr": "Package Swift MIT sans dépendance (v0.1.0) pour basculer les apps macOS 14+ entre Dock seul, Dock + barre de menus et barre de menus seule via un fichier presentation-defaults.json.",
+        "zh": "零依赖 MIT Swift Package（v0.1.0），为 macOS 14+ 原生 App 提供开箱即用的「仅 Dock / Dock + 菜单栏 / 仅菜单栏」三档切换引擎，支持每款 App 用独立 presentation-defaults.json 声明默认形态。"
+      },
+      "points": [
+        {
+          "en": "App-lifecycle NSStatusItem engine (dedicated autosaveName + visibility guard) immune to macOS 26/27 MenuBarExtra crashes & hidden Item-0 state",
+          "fr": "Moteur NSStatusItem au niveau AppDelegate (autosaveName dédié + garde de visibilité) évitant les plantages MenuBarExtra et l'état caché Item-0 sous macOS 26/27",
+          "zh": "AppDelegate 级原生 NSStatusItem 引擎（独立 autosaveName + 可见性兜底），规避 macOS 26/27 MenuBarExtra 闪退与 Item-0 隐藏陷阱"
+        },
+        {
+          "en": "Drop-in SwiftUI PresentationModePicker + per-app JSON defaults loader, powering BuildBeacon and future native Mac apps",
+          "fr": "Sélecteur SwiftUI PresentationModePicker prêt à l'emploi + chargeur JSON par app, utilisé en production par BuildBeacon",
+          "zh": "内置开箱即用的 SwiftUI PresentationModePicker 与 JSON 默认配置加载器，已在 BuildBeacon 落地使用"
         }
       ]
     },
