@@ -23,29 +23,23 @@
   var params = new URLSearchParams(location.search);
   var req = params.get("season");
   var themeEffects = typeof window.__PORTFOLIO_THEME_EFFECTS__ === "string" ? window.__PORTFOLIO_THEME_EFFECTS__ : null;
-  if (themeEffects === "off" || (!themeEffects && req === "off")) {
-    window.__PORTFOLIO_SEASON_BOOTED__ = "off";
+  // Strictly follow the owner/agent-configured active theme (via app.js),
+  // with ?season= only as a dev preview fallback when loaded standalone.
+  var season = null;
+  if (themeEffects === "christmas" || themeEffects === "newyear") {
+    season = themeEffects;
+  } else if (themeEffects === null && (req === "christmas" || req === "newyear")) {
+    season = req;
+  }
+  if (!season) {
     document.documentElement.setAttribute("data-season", "off");
     return;
   }
+
   var fastSnow = params.get("fastsnow") === "1";
   var deepIcePreview = params.get("deepice") === "1";
-
   var now = new Date();
   var month = now.getMonth() + 1;
-  var day = now.getDate();
-
-  function detectSeason() {
-    if (themeEffects === "christmas" || themeEffects === "newyear") return themeEffects;
-    if (req === "christmas" || req === "newyear") return req;
-    if (month === 12 && day <= 28) return "christmas";
-    if ((month === 12 && day >= 29) || (month === 1 && day <= 5)) return "newyear";
-    return null;
-  }
-
-  var season = detectSeason();
-  window.__PORTFOLIO_SEASON_BOOTED__ = season || "off";
-  if (!season) return;
 
   var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var storageKey = "portfolio-season-" + season;
@@ -1424,11 +1418,11 @@
     }
   }
 
-  // Topbar Season Toggle (only inject standalone icon if unified #site-theme-btn is absent)
+  // Subtle animation pause toggle (accessibility only; does not switch site theme)
   var topControls = document.querySelector(".top-controls");
   var themeBtn = document.getElementById("theme-toggle");
   var toggleBtn = null;
-  if (topControls && themeBtn && !document.getElementById("season-toggle") && !document.getElementById("site-theme-btn")) {
+  if (topControls && themeBtn && !document.getElementById("season-toggle")) {
     toggleBtn = document.createElement("button");
     toggleBtn.id = "season-toggle";
     toggleBtn.className = "ctrl-btn" + (enabled ? "" : " off");

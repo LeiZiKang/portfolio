@@ -211,7 +211,7 @@ assert(renderedXBio.length <= xCfg.maxBioChars, `profiles/x/config.json: bio len
 const renderedLiHeadline = String(liCfg.headline || "").replace(/\{appCount\}/g, String((catalog.apps || []).length));
 assert(renderedLiHeadline.length <= liCfg.maxHeadlineChars, `profiles/linkedin/config.json: headline length ${renderedLiHeadline.length} exceeds ${liCfg.maxHeadlineChars}`);
 
-// 6b. Modular theme registry validation
+// 6b. Owner/Agent-controlled theme registry validation
 const themesRaw = readFileSync(resolve(root, "themes/registry.json"), "utf8");
 const themesReg = JSON.parse(themesRaw);
 assert(Array.isArray(themesReg.themes) && themesReg.themes.length >= 2, "themes/registry.json: expected at least 2 themes");
@@ -224,6 +224,12 @@ for (const th of themesReg.themes || []) {
   }
   assert(existsSync(resolve(root, "banners", `${th.banner}.html`)), `themes/registry.json: theme "${th.id}" missing banner banners/${th.banner}.html`);
 }
+assert(themeIds.has(themesReg.activeTheme), `themes/registry.json: activeTheme "${themesReg.activeTheme}" must be an explicit theme id in themes[]`);
+const htmlThemeMatch = html.match(/<html[^>]*data-site-theme="([^"]+)"/);
+assert(
+  Boolean(htmlThemeMatch && htmlThemeMatch[1] === themesReg.activeTheme),
+  `index.html <html data-site-theme> (${htmlThemeMatch?.[1] || "missing"}) does not match themes/registry.json activeTheme "${themesReg.activeTheme}" — run \`node scripts/sync-theme.mjs\``
+);
 
 // 7. Deterministic Privacy & Secret Firewall (public patterns + optional local gitignored denylist)
 const publicTargets = [
