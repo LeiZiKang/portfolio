@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs>
+    <linearGradient id="c1-main" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="28%" stop-color="#7dd3fc"/>
+      <stop offset="72%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="c1-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#bae6fd"/>
+      <stop offset="85%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="c1-frost" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Lower-left main ice shard (cleanly cleaved along jagged diagonal) -->
+  <g transform="translate(-0.45 0.45) rotate(-2 10 14)">
+    <path d="M5.2 1.6 H13.8 L11.4 6.6 L12.9 9.3 L8.3 12.6 L9.1 15.1 L4.4 17.2 L1.6 15.8 V5.2 A3.6 3.6 0 0 1 5.2 1.6 Z"
+          fill="url(#c1-main)" stroke="#075985" stroke-opacity="0.62" stroke-width="0.65" stroke-linejoin="round"/>
+    <!-- Internal frosted conchoidal reflection along the broken right edge -->
+    <path d="M13.5 2.0 L11.1 6.7 L12.5 9.2 L8.1 12.4 L8.8 14.8 L4.4 16.9 L3.6 14.2 L7.2 11.4 L10.2 8.8 L9.5 6.3 Z"
+          fill="url(#c1-frost)"/>
+    <!-- Delicate internal stress hairline inside the ice -->
+    <path d="M8.3 12.6 L5.2 10.6 L3.4 11.2" fill="none" stroke="#ffffff" stroke-opacity="0.68" stroke-width="0.6" stroke-linecap="round"/>
+    <!-- Crisp white specular rim along cleavage edge -->
+    <path d="M13.6 1.9 L11.3 6.6 L12.8 9.2 L8.2 12.6 L9.0 15.0 L4.4 17.0" fill="none" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Top-left glassy highlight -->
+    <path d="M3.1 12.5 V5.2 A2.1 2.1 0 0 1 5.2 3.1 H11.2" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="0.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Lower-right / upper-right sheared-off ice half (shifted outward & tilted to expose real crack gap!) -->
+  <g transform="translate(0.95 0.65) rotate(3.8 16 14)">
+    <path d="M16.1 1.6 H18.8 A3.6 3.6 0 0 1 22.4 5.2 V18.8 A3.6 3.6 0 0 1 18.8 22.4 H6.4 A3.6 3.6 0 0 1 3.1 20.1 L6.6 18.4 L11.2 16.1 L10.4 13.7 L15.1 10.2 L13.6 7.5 Z"
+          fill="url(#c1-top)" stroke="#075985" stroke-opacity="0.62" stroke-width="0.65" stroke-linejoin="round"/>
+    <!-- Frosted conchoidal fracture face catching light -->
+    <path d="M16.2 2.2 L13.9 7.5 L15.4 10.3 L10.8 13.8 L11.6 16.3 L6.8 18.6 L8.6 19.6 L13.5 16.9 L12.7 14.3 L17.4 10.6 L16.2 7.6 L17.9 2.4 Z"
+          fill="url(#c1-frost)"/>
+    <!-- Subtle internal hairline crack branching right -->
+    <path d="M15.1 10.2 L18.5 12.1 L20.4 11.4" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="0.6" stroke-linecap="round"/>
+    <!-- Razor-sharp white cleaved rim -->
+    <path d="M16.0 1.9 L13.6 7.5 L15.1 10.2 L10.5 13.7 L11.2 16.1 L6.6 18.4 L3.4 19.9" fill="none" stroke="#ffffff" stroke-opacity="0.95" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Tiny chipped ice splinter popped off near bottom-left mouth of the crack -->
+  <polygon points="1.3,18.2 3.1,17.4 2.6,19.4" fill="#e0f2fe" stroke="#0284c7" stroke-opacity="0.55" stroke-width="0.4"/>
+</svg>
