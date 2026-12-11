@@ -12,7 +12,8 @@ Zero-build static personal portfolio hosted on GitHub Pages (`https://leizikang.
 - `scripts/profiles.mjs` — Unified Multi-Profile Hub CLI (`status`, `diff`, `preview`, `sync --target=... [--push]`).
 - `scripts/apps-data.js` — Auto-generated from `apps.json` via `node scripts/profiles.mjs sync --target=portfolio` (or `node scripts/sync-profile.mjs`). Do not hand-edit.
 - `scripts/app.js` — Theme toggle, `EN / FR / 中` switcher, interactive app preview stage, and pluggable top banner loader.
-- `scripts/seasonal.js` — Auto date-triggered holiday effects (`christmas`: Dec 1–28 procedural WebGL winter storm, neon sign, refractive ice, velvet/shearling hat, botanical fir tree & circular snow shovel; `newyear`: Dec 29–Jan 5 gold confetti/fireworks + year badge; preview via `?season=christmas|newyear|off`).
+- `themes/registry.json` — Declarative site theme registry pairing a freestyle top billboard block (`banners/<slug>.html`) with subtle, layout-preserving site tokens and optional seasonal effects (`scripts/themes-data.js` auto-generated via `node scripts/sync-theme.mjs`; preview via `?theme=editorial|christmas|newyear`).
+- `scripts/seasonal.js` — Seasonal / holiday atmosphere effects (`christmas`: Dec 1–28 procedural WebGL winter storm, neon sign, refractive ice, velvet/shearling hat, botanical fir tree, circular snow shovel & cracked high-activity heatmap ice cubes; `newyear`: Dec 29–Jan 5 gold confetti/fireworks + year badge; preview via `?theme=christmas|newyear|editorial` or `?season=christmas|newyear|off`).
 - `activity.json` — Structured trilingual (`EN / FR / ZH`) 26-week daily build heatmap log, synced inline into `#activity` via `node scripts/sync-activity.mjs`.
 - `banners/<slug>.html` — Swappable top ad banners. Active banner is controlled by `#top-banner-slot[data-active]` in `index.html` and previewable via `?banner=<slug>`.
 - `apps.json` — Derived public catalog of shipped apps & open-source tools.
@@ -48,7 +49,8 @@ node scripts/profiles.mjs sync --target=all
 # 5. Push GitHub Profile (README + Bento SVG cards + dashed dividers) atomically
 node scripts/profiles.mjs sync --target=github --push
 
-# 6. Switch or sync the active top ad banner inline (0-request first paint)
+# 6. Switch or sync the active site theme & top ad banner inline (0-request first paint)
+node scripts/sync-theme.mjs             # or --theme=editorial|christmas|newyear|auto
 node scripts/sync-banner.mjs            # or --banner=<slug>
 
 # 7. Whenever the active top banner changes, re-render assets/og.jpg & bump ?v=N

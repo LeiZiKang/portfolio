@@ -153,12 +153,13 @@ const weeksHtml = weeks
         const tag = e ? e.tag : quietTag;
         const sum = e ? e.summary : quietSum;
         const isSelected = latest && cell.ymd === latest.date ? " is-selected" : "";
+        const crackVariant = level === 4 ? ` data-crack="${((cell.dt.getUTCDate() + cell.dt.getUTCMonth() * 3) % 3) + 1}"` : "";
         const linkAttrs =
           e && e.link
             ? ` data-href="${esc(e.link.href)}" data-link-en="${esc(e.link.label.en)}" data-link-fr="${esc(e.link.label.fr)}" data-link-zh="${esc(e.link.label.zh)}"`
             : "";
 
-        return `          <button type="button" class="hm-cell hm-l${level}${isSelected}" data-date="${cell.ymd}" data-level="${level}" data-tier="${esc(tier)}" data-date-en="${esc(labels.en)}" data-date-fr="${esc(labels.fr)}" data-date-zh="${esc(labels.zh)}" data-tag-en="${esc(tag.en)}" data-tag-fr="${esc(tag.fr)}" data-tag-zh="${esc(tag.zh)}" data-sum-en="${esc(sum.en)}" data-sum-fr="${esc(sum.fr)}" data-sum-zh="${esc(sum.zh)}"${linkAttrs} aria-label="${esc(labels.en + ": " + sum.en)}"></button>`;
+        return `          <button type="button" class="hm-cell hm-l${level}${isSelected}" data-date="${cell.ymd}" data-level="${level}"${crackVariant} data-tier="${esc(tier)}" data-date-en="${esc(labels.en)}" data-date-fr="${esc(labels.fr)}" data-date-zh="${esc(labels.zh)}" data-tag-en="${esc(tag.en)}" data-tag-fr="${esc(tag.fr)}" data-tag-zh="${esc(tag.zh)}" data-sum-en="${esc(sum.en)}" data-sum-fr="${esc(sum.fr)}" data-sum-zh="${esc(sum.zh)}"${linkAttrs} aria-label="${esc(labels.en + ": " + sum.en)}"></button>`;
       })
       .join("\n");
     return `        <div class="heatmap-week">\n${cells}\n        </div>`;
@@ -274,7 +275,7 @@ ${winterDecorHtml}
         <i class="hm-cell hm-l1"></i>
         <i class="hm-cell hm-l2"></i>
         <i class="hm-cell hm-l3"></i>
-        <i class="hm-cell hm-l4"></i>
+        <i class="hm-cell hm-l4" data-crack="1"></i>
         <span data-en="More" data-fr="Plus" data-zh="多">More</span>
       </div>
     </div>
@@ -307,6 +308,7 @@ ${weeksHtml}
       <div class="hm-tooltip-meta">
         <strong id="hm-tt-date"></strong>
         <span class="hm-tt-tag" id="hm-tt-tag"></span>
+        <span class="hm-crack-badge" id="hm-tt-crack" hidden></span>
       </div>
       <p class="hm-tt-sum" id="hm-tt-sum"></p>
     </div>
@@ -317,6 +319,7 @@ ${weeksHtml}
         <time id="hm-ins-date" datetime="${esc(latest.date)}" data-en="${esc(latestDateLabels.en)}" data-fr="${esc(latestDateLabels.fr)}" data-zh="${esc(latestDateLabels.zh)}">${esc(latestDateLabels.en)}</time>
         <span class="activity-dot" aria-hidden="true">·</span>
         ${triAttr(latest.tag, "span", "hm-ins-tag")}
+        <span class="hm-crack-badge" id="hm-ins-crack" data-en="🧊 Cracked ice · heavy push day" data-fr="🧊 Glace fissurée · gros push" data-zh="🧊 冰块裂开 · 当日推送爆表"${latest.level === 4 ? "" : " hidden"}>🧊 Cracked ice · heavy push day</span>
         <span class="hm-ins-hint" data-en="Hover any day · click to pin" data-fr="Survoler un jour · cliquer pour fixer" data-zh="悬停看每日摘要 · 点击格子可固定链接">Hover any day · click to pin</span>
       </div>
       <div class="hm-inspector-main">

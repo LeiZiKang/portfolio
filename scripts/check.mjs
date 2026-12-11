@@ -24,10 +24,13 @@ const requiredFiles = [
   "index.html",
   "styles/main.css",
   "scripts/apps-data.js",
+  "scripts/themes-data.js",
   "scripts/app.js",
   "scripts/seasonal.js",
   "scripts/sync-activity.mjs",
+  "scripts/sync-theme.mjs",
   "scripts/profiles.mjs",
+  "themes/registry.json",
   "profiles/identity.json",
   "profiles/taxonomy.json",
   "profiles/shared/utils.mjs",
@@ -54,6 +57,7 @@ for (const rel of requiredFiles) {
 // 2. JS syntax checks
 const jsTargets = [
   "scripts/apps-data.js",
+  "scripts/themes-data.js",
   "scripts/app.js",
   "scripts/seasonal.js",
   "scripts/sync-profile.mjs",
@@ -66,6 +70,7 @@ const jsTargets = [
   "profiles/x/render.mjs",
   "profiles/linkedin/render.mjs",
   "scripts/sync-banner.mjs",
+  "scripts/sync-theme.mjs",
   "scripts/sync-og.mjs",
   "scripts/sync-activity.mjs",
   "scripts/build-wallet-pass.mjs",
@@ -206,11 +211,26 @@ assert(renderedXBio.length <= xCfg.maxBioChars, `profiles/x/config.json: bio len
 const renderedLiHeadline = String(liCfg.headline || "").replace(/\{appCount\}/g, String((catalog.apps || []).length));
 assert(renderedLiHeadline.length <= liCfg.maxHeadlineChars, `profiles/linkedin/config.json: headline length ${renderedLiHeadline.length} exceeds ${liCfg.maxHeadlineChars}`);
 
+// 6b. Modular theme registry validation
+const themesRaw = readFileSync(resolve(root, "themes/registry.json"), "utf8");
+const themesReg = JSON.parse(themesRaw);
+assert(Array.isArray(themesReg.themes) && themesReg.themes.length >= 2, "themes/registry.json: expected at least 2 themes");
+const themeIds = new Set();
+for (const th of themesReg.themes || []) {
+  assert(Boolean(th.id) && !themeIds.has(th.id), `themes/registry.json: duplicate or empty theme id "${th.id}"`);
+  themeIds.add(th.id);
+  for (const lang of ["en", "fr", "zh"]) {
+    assert(Boolean(th.label?.[lang]), `themes/registry.json: theme "${th.id}" missing label.${lang}`);
+  }
+  assert(existsSync(resolve(root, "banners", `${th.banner}.html`)), `themes/registry.json: theme "${th.id}" missing banner banners/${th.banner}.html`);
+}
+
 // 7. Deterministic Privacy & Secret Firewall (public patterns + optional local gitignored denylist)
 const publicTargets = [
   ["index.html", html],
   ["activity.json", activityRaw],
   ["apps.json", appsRaw],
+  ["themes/registry.json", themesRaw],
   ...profileRawPairs,
 ];
 const genericPrivacyRules = [
@@ -247,5 +267,5 @@ if (errors.length) {
 }
 
 console.log(
-  `Portfolio check PASSED (${catalog.apps.length} apps, ${catalog.ossTools.length} OSS tools, ${ghCfg.openSource.featured.length} GitHub OSS cards, 6 platform profiles, ${activity.days.length} active heatmap days, active banner: ${bannerMatch[1]}, EN/FR/ZH 100%, privacy firewall clean).`
+  `Portfolio check PASSED (${catalog.apps.length} apps, ${catalog.ossTools.length} OSS tools, ${ghCfg.openSource.featured.length} GitHub OSS cards, 6 platform profiles, ${themesReg.themes.length} site themes, ${activity.days.length} active heatmap days, active banner: ${bannerMatch[1]}, EN/FR/ZH 100%, privacy firewall clean).`
 );
