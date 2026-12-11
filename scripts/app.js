@@ -1,6 +1,73 @@
 (function () {
   var state = { lang: "en", platform: "all", activeId: APPS_DATA[0].id };
 
+  // ---------- 0. Modular Site Theme System (Freestyle Banner + Subtle Site Tokens + Effects) ----------
+  var themeRegistry = (typeof THEMES_CONFIG !== "undefined" && THEMES_CONFIG) ? THEMES_CONFIG : {
+    defaultTheme: "editorial",
+    activeTheme: "auto",
+    themes: [{ id: "editorial", icon: "◐", label: { en: "Editorial", fr: "Éditorial", zh: "经典暖纸" }, banner: "saul-max", effects: "off", tokens: { light: {}, dark: {} } }]
+  };
+  var themesList = themeRegistry.themes || [];
+  var appliedTokenKeys = [];
+  var urlParams = new URLSearchParams(location.search);
+
+  function findThemeById(id) {
+    for (var i = 0; i < themesList.length; i++) {
+      if (themesList[i].id === id) return themesList[i];
+    }
+    return null;
+  }
+
+  function inScheduleWindow(sched, now) {
+    if (!sched || !sched.start || !sched.end) return false;
+    var mm = String(now.getMonth() + 1).padStart(2, "0");
+    var dd = String(now.getDate()).padStart(2, "0");
+    var cur = mm + "-" + dd;
+    if (sched.start <= sched.end) return cur >= sched.start && cur <= sched.end;
+    return cur >= sched.start || cur <= sched.end;
+  }
+
+  function resolveInitialSiteTheme() {
+    var qTheme = urlParams.get("theme");
+    if (qTheme && findThemeById(qTheme)) return qTheme;
+    var qSeason = urlParams.get("season");
+    if (qSeason === "off") return themeRegistry.defaultTheme || "editorial";
+    if (qSeason && findThemeById(qSeason)) return qSeason;
+
+    var stored = null;
+    try { stored = localStorage.getItem("portfolio-site-theme"); } catch (_) {}
+    if (stored && stored !== "auto" && findThemeById(stored)) return stored;
+
+    if (themeRegistry.activeTheme && themeRegistry.activeTheme !== "auto" && findThemeById(themeRegistry.activeTheme)) {
+      return themeRegistry.activeTheme;
+    }
+    var now = new Date();
+    for (var i = 0; i < themesList.length; i++) {
+      if (inScheduleWindow(themesList[i].schedule, now)) return themesList[i].id;
+    }
+    return themeRegistry.defaultTheme || "editorial";
+  }
+
+  state.siteTheme = resolveInitialSiteTheme();
+  var activeSiteThemeObj = findThemeById(state.siteTheme) || themesList[0];
+  window.__PORTFOLIO_THEME_EFFECTS__ = activeSiteThemeObj ? (activeSiteThemeObj.effects || "off") : "off";
+  document.documentElement.setAttribute("data-site-theme", activeSiteThemeObj ? activeSiteThemeObj.id : "editorial");
+
+  function applySiteThemeTokens() {
+    var rootEl = document.documentElement;
+    for (var i = 0; i < appliedTokenKeys.length; i++) {
+      rootEl.style.removeProperty(appliedTokenKeys[i]);
+    }
+    appliedTokenKeys = [];
+    var obj = findThemeById(state.siteTheme);
+    if (!obj || !obj.tokens) return;
+    var palette = obj.tokens[currentTheme()] || {};
+    Object.keys(palette).forEach(function (k) {
+      rootEl.style.setProperty(k, palette[k]);
+      appliedTokenKeys.push(k);
+    });
+  }
+
   // ---------- 1. Theme (Follows system by default; manual click overrides cleanly) ----------
   var themeBtn = document.getElementById("theme-toggle");
   var themeSvg = themeBtn.querySelector("svg");
@@ -28,6 +95,7 @@
       ? (state.lang === "zh" ? "切换浅色模式" : state.lang === "fr" ? "Passer en mode clair" : "Switch to light mode")
       : (state.lang === "zh" ? "切换深色模式" : state.lang === "fr" ? "Passer en mode sombre" : "Switch to dark mode");
     themeBtn.setAttribute("aria-label", themeBtn.title);
+    applySiteThemeTokens();
   }
 
   renderTheme(/^(light|dark)$/.test(savedTheme) ? savedTheme : null);
@@ -225,6 +293,7 @@
     );
     renderTheme(document.documentElement.getAttribute("data-theme"));
     renderAppList();
+    if (typeof renderSiteThemeMenu === "function") renderSiteThemeMenu();
     if (typeof refreshHeatmapLang === "function") refreshHeatmapLang();
   }
 
@@ -289,38 +358,140 @@
     }
   }
 
-  // ---------- 4b. Pluggable Top Ad Banner Loader (zero-fetch when default is inlined) ----------
+  // ---------- 4b. Pluggable Top Ad Banner Loader & Live Site Theme Switcher ----------
   var bannerSlot = document.getElementById("top-banner-slot");
-  if (bannerSlot) {
-    var reqBanner = new URLSearchParams(location.search).get("banner");
-    var defaultBanner = bannerSlot.getAttribute("data-active") || "saul-max";
+  function loadBannerSlug(slug, fallback) {
+    if (!bannerSlot) return;
     var inlinedBanner = bannerSlot.getAttribute("data-loaded") || "";
-    var targetBanner = (reqBanner && /^[a-z0-9-]+$/i.test(reqBanner)) ? reqBanner : defaultBanner;
-
-    if (targetBanner === inlinedBanner && bannerSlot.children.length > 0) {
+    if (slug === inlinedBanner && bannerSlot.children.length > 0) {
       applyLang(state.lang);
       wireTopBanner();
-    } else {
-      var loadBanner = function (slug, fallback) {
-        fetch("banners/" + slug + ".html")
-          .then(function (r) {
-            if (!r.ok) throw new Error("Banner not found: " + slug);
-            return r.text();
-          })
-          .then(function (markup) {
-            bannerSlot.innerHTML = markup;
-            bannerSlot.setAttribute("data-loaded", slug);
-            applyLang(state.lang);
-            wireTopBanner();
-          })
-          .catch(function () {
-            if (fallback && slug !== fallback) loadBanner(fallback, null);
-          });
-      };
-      loadBanner(targetBanner, "saul-classic");
+      return;
     }
+    fetch("banners/" + slug + ".html")
+      .then(function (r) {
+        if (!r.ok) throw new Error("Banner not found: " + slug);
+        return r.text();
+      })
+      .then(function (markup) {
+        bannerSlot.innerHTML = markup;
+        bannerSlot.setAttribute("data-loaded", slug);
+        applyLang(state.lang);
+        wireTopBanner();
+      })
+      .catch(function () {
+        if (fallback && slug !== fallback) loadBannerSlug(fallback, null);
+      });
+  }
+
+  if (bannerSlot) {
+    var reqBanner = urlParams.get("banner");
+    var themeBanner = activeSiteThemeObj && activeSiteThemeObj.banner;
+    var defaultBanner = themeBanner || bannerSlot.getAttribute("data-active") || "saul-max";
+    var targetBanner = (reqBanner && /^[a-z0-9-]+$/i.test(reqBanner)) ? reqBanner : defaultBanner;
+    loadBannerSlug(targetBanner, "saul-classic");
   } else {
     wireTopBanner();
+  }
+
+  var siteThemeWrap = document.getElementById("site-theme-wrap");
+  var siteThemeBtn = document.getElementById("site-theme-btn");
+  var siteThemeIcon = document.getElementById("site-theme-icon");
+  var siteThemeMenu = document.getElementById("site-theme-menu");
+
+  function closeSiteThemeMenu() {
+    if (!siteThemeMenu || !siteThemeBtn) return;
+    siteThemeMenu.hidden = true;
+    siteThemeBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function switchSiteTheme(nextId) {
+    var targetObj = findThemeById(nextId);
+    if (!targetObj) return;
+    closeSiteThemeMenu();
+    try { localStorage.setItem("portfolio-site-theme", nextId); } catch (_) {}
+
+    var prevEffects = window.__PORTFOLIO_THEME_EFFECTS__ || "off";
+    var nextEffects = targetObj.effects || "off";
+    var bootedSeason = window.__PORTFOLIO_SEASON_BOOTED__ || "off";
+
+    // If switching into a WebGL effect scene that wasn't booted on load, navigate cleanly with ?theme=
+    if (nextEffects !== "off" && bootedSeason !== nextEffects) {
+      var u = new URL(location.href);
+      u.searchParams.delete("season");
+      u.searchParams.set("theme", nextId);
+      location.href = u.toString();
+      return;
+    }
+
+    state.siteTheme = nextId;
+    activeSiteThemeObj = targetObj;
+    window.__PORTFOLIO_THEME_EFFECTS__ = nextEffects;
+    document.documentElement.setAttribute("data-site-theme", nextId);
+    applySiteThemeTokens();
+
+    if (typeof window.__PORTFOLIO_SET_EFFECTS_ENABLED__ === "function") {
+      window.__PORTFOLIO_SET_EFFECTS_ENABLED__(nextEffects !== "off");
+    } else {
+      document.documentElement.setAttribute("data-season", nextEffects);
+    }
+
+    if (targetObj.banner && !urlParams.get("banner")) {
+      loadBannerSlug(targetObj.banner, "saul-classic");
+    }
+
+    try {
+      var cleanUrl = new URL(location.href);
+      if (cleanUrl.searchParams.has("theme") || cleanUrl.searchParams.has("season")) {
+        cleanUrl.searchParams.delete("season");
+        cleanUrl.searchParams.set("theme", nextId);
+        history.replaceState(null, "", cleanUrl);
+      }
+    } catch (_) {}
+
+    renderSiteThemeMenu();
+    if (typeof refreshHeatmapLang === "function") refreshHeatmapLang();
+  }
+
+  function renderSiteThemeMenu() {
+    if (!siteThemeBtn || !siteThemeMenu) return;
+    var cur = findThemeById(state.siteTheme) || themesList[0];
+    if (siteThemeIcon && cur) siteThemeIcon.textContent = cur.icon || "◐";
+    var titlePrefix = state.lang === "zh" ? "主题：" : state.lang === "fr" ? "Thème : " : "Theme: ";
+    if (cur) siteThemeBtn.title = titlePrefix + pick(cur.label, state.lang);
+
+    var headerLabel = state.lang === "zh" ? "网站主题" : state.lang === "fr" ? "Thème du site" : "Site theme";
+    var html = '<div class="site-theme-menu-head">' + headerLabel + '</div>';
+    themesList.forEach(function (t) {
+      var isAct = t.id === state.siteTheme;
+      html += '<button type="button" class="site-theme-opt' + (isAct ? ' is-active' : '') + '" role="menuitemradio" aria-checked="' + (isAct ? 'true' : 'false') + '" data-theme-id="' + t.id + '">' +
+        '<span class="sto-icon" aria-hidden="true">' + (t.icon || '◐') + '</span>' +
+        '<span class="sto-label">' + pick(t.label, state.lang) + '</span>' +
+        (isAct ? '<span class="sto-check" aria-hidden="true">✓</span>' : '') +
+      '</button>';
+    });
+    siteThemeMenu.innerHTML = html;
+    siteThemeMenu.querySelectorAll(".site-theme-opt").forEach(function (opt) {
+      opt.addEventListener("click", function () {
+        switchSiteTheme(opt.getAttribute("data-theme-id"));
+      });
+    });
+  }
+
+  if (siteThemeBtn && siteThemeMenu) {
+    renderSiteThemeMenu();
+    siteThemeBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = siteThemeMenu.hidden;
+      siteThemeMenu.hidden = !open;
+      siteThemeBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (siteThemeWrap && !siteThemeWrap.contains(e.target)) closeSiteThemeMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeSiteThemeMenu();
+    });
   }
 
   // ---------- 4c. Interactive 52-Week Daily Activity Heatmap ----------
@@ -332,13 +503,29 @@
   var hmTooltip = document.getElementById("hm-tooltip");
   var hmTtDate = document.getElementById("hm-tt-date");
   var hmTtTag = document.getElementById("hm-tt-tag");
+  var hmTtCrack = document.getElementById("hm-tt-crack");
   var hmTtSum = document.getElementById("hm-tt-sum");
   var hmInsDate = document.getElementById("hm-ins-date");
   var hmInsTag = hmShell ? hmShell.querySelector(".hm-ins-tag") : null;
+  var hmInsCrack = document.getElementById("hm-ins-crack");
   var hmInsSum = hmShell ? hmShell.querySelector(".hm-ins-sum") : null;
   var hmInsLink = document.getElementById("hm-inspector-link");
   var hoveredCell = null;
   var pinnedCell = hmShell ? hmShell.querySelector("button.hm-cell.is-selected") : null;
+
+  var CRACK_BADGE = {
+    en: "🧊 Cracked ice · heavy push day",
+    fr: "🧊 Glace fissurée · gros push",
+    zh: "🧊 冰块裂开 · 当日推送爆表"
+  };
+
+  function isChristmasCracked(cell) {
+    return Boolean(
+      cell &&
+      cell.getAttribute("data-level") === "4" &&
+      document.documentElement.getAttribute("data-season") === "christmas"
+    );
+  }
 
   function cellText(cell, prefix) {
     return cell.getAttribute("data-" + prefix + "-" + state.lang) || cell.getAttribute("data-" + prefix + "-en") || "";
@@ -350,6 +537,11 @@
     var tier = cell.getAttribute("data-tier");
     hmTtDate.textContent = cellText(cell, "date");
     hmTtTag.textContent = (tier === "stealth" ? "🔒 " : "") + cellText(cell, "tag");
+    if (hmTtCrack) {
+      var cracked = isChristmasCracked(cell);
+      hmTtCrack.hidden = !cracked;
+      if (cracked) hmTtCrack.textContent = pick(CRACK_BADGE, state.lang);
+    }
     hmTtSum.textContent = cellText(cell, "sum");
     hmTooltip.hidden = false;
 
@@ -394,6 +586,11 @@
       hmInsTag.setAttribute("data-fr", prefix + (cell.getAttribute("data-tag-fr") || ""));
       hmInsTag.setAttribute("data-zh", prefix + (cell.getAttribute("data-tag-zh") || ""));
       hmInsTag.textContent = prefix + cellText(cell, "tag");
+    }
+    if (hmInsCrack) {
+      var crackedPin = isChristmasCracked(cell);
+      hmInsCrack.hidden = !crackedPin;
+      if (crackedPin) hmInsCrack.textContent = pick(CRACK_BADGE, state.lang);
     }
     if (hmInsSum) {
       hmInsSum.setAttribute("data-en", cell.getAttribute("data-sum-en") || "");

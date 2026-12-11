@@ -22,7 +22,12 @@
 (function () {
   var params = new URLSearchParams(location.search);
   var req = params.get("season");
-  if (req === "off") return;
+  var themeEffects = typeof window.__PORTFOLIO_THEME_EFFECTS__ === "string" ? window.__PORTFOLIO_THEME_EFFECTS__ : null;
+  if (themeEffects === "off" || (!themeEffects && req === "off")) {
+    window.__PORTFOLIO_SEASON_BOOTED__ = "off";
+    document.documentElement.setAttribute("data-season", "off");
+    return;
+  }
   var fastSnow = params.get("fastsnow") === "1";
   var deepIcePreview = params.get("deepice") === "1";
 
@@ -31,6 +36,7 @@
   var day = now.getDate();
 
   function detectSeason() {
+    if (themeEffects === "christmas" || themeEffects === "newyear") return themeEffects;
     if (req === "christmas" || req === "newyear") return req;
     if (month === 12 && day <= 28) return "christmas";
     if ((month === 12 && day >= 29) || (month === 1 && day <= 5)) return "newyear";
@@ -38,6 +44,7 @@
   }
 
   var season = detectSeason();
+  window.__PORTFOLIO_SEASON_BOOTED__ = season || "off";
   if (!season) return;
 
   var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1417,11 +1424,11 @@
     }
   }
 
-  // Topbar Season Toggle (❄ / ✨)
+  // Topbar Season Toggle (only inject standalone icon if unified #site-theme-btn is absent)
   var topControls = document.querySelector(".top-controls");
   var themeBtn = document.getElementById("theme-toggle");
   var toggleBtn = null;
-  if (topControls && themeBtn && !document.getElementById("season-toggle")) {
+  if (topControls && themeBtn && !document.getElementById("season-toggle") && !document.getElementById("site-theme-btn")) {
     toggleBtn = document.createElement("button");
     toggleBtn.id = "season-toggle";
     toggleBtn.className = "ctrl-btn" + (enabled ? "" : " off");
@@ -1928,22 +1935,34 @@
   window.addEventListener("resize", resize);
   if (enabled) tick();
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", function () {
-      enabled = !enabled;
-      document.documentElement.setAttribute("data-season", enabled ? season : "off");
+  function setEffectsEnabled(nextEnabled, persistKey) {
+    enabled = Boolean(nextEnabled);
+    document.documentElement.setAttribute("data-season", enabled ? season : "off");
+    if (toggleBtn) {
       toggleBtn.classList.toggle("off", !enabled);
       toggleBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
-      partCanvas.classList.toggle("off", !enabled);
-      if (driftGlCanvas) driftGlCanvas.classList.toggle("off", !enabled);
-      if (billGlCanvas) billGlCanvas.classList.toggle("off", !enabled);
-      if (hatGlCanvas) hatGlCanvas.classList.toggle("off", !enabled);
-      if (shovelBtn) shovelBtn.classList.toggle("off", !enabled);
-      if (snowAudioBtn) snowAudioBtn.classList.toggle("off", !enabled);
-      if (!enabled && (snowAudioPlaying || snowAudioLoading)) stopSnowAudio();
-      if (!enabled && shovelMode) setShovelMode(false);
+    }
+    partCanvas.classList.toggle("off", !enabled);
+    if (driftGlCanvas) driftGlCanvas.classList.toggle("off", !enabled);
+    if (billGlCanvas) billGlCanvas.classList.toggle("off", !enabled);
+    if (hatGlCanvas) hatGlCanvas.classList.toggle("off", !enabled);
+    if (shovelBtn) shovelBtn.classList.toggle("off", !enabled);
+    if (snowAudioBtn) snowAudioBtn.classList.toggle("off", !enabled);
+    if (!enabled && (snowAudioPlaying || snowAudioLoading)) stopSnowAudio();
+    if (!enabled && shovelMode) setShovelMode(false);
+    if (persistKey) {
       try { localStorage.setItem(storageKey, enabled ? "on" : "off"); } catch (_) {}
-      if (enabled && !rafId) tick();
+    }
+    if (enabled && !rafId) tick();
+  }
+
+  window.__PORTFOLIO_SET_EFFECTS_ENABLED__ = function (on) {
+    setEffectsEnabled(on, false);
+  };
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", function () {
+      setEffectsEnabled(!enabled, true);
     });
   }
 })();
