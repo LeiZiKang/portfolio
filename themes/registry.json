@@ -1,12 +1,10 @@
 {
-  "$comment": "Declarative Portfolio Theme Registry. Each theme pairs a freestyle top billboard block (banners/<banner>.html) with subtle, layout-preserving site tokens and optional seasonal atmosphere effects. Sync to scripts/themes-data.js via `node scripts/sync-theme.mjs`.",
-  "schemaVersion": 1,
-  "defaultTheme": "editorial",
-  "activeTheme": "auto",
+  "$comment": "Owner & 24/7 Agent-Controlled Portfolio Theme Registry. Visitors always see `activeTheme` (never client-switched or auto-guessed by browser date). Switch themes via `node scripts/sync-theme.mjs --theme=<id>`.",
+  "schemaVersion": 2,
+  "activeTheme": "christmas",
   "themes": [
     {
       "id": "editorial",
-      "icon": "◐",
       "label": {
         "en": "Editorial",
         "fr": "Éditorial",
@@ -19,6 +17,7 @@
       },
       "banner": "saul-max",
       "effects": "off",
+      "suggestedWindow": "default / evergreen",
       "tokens": {
         "light": {},
         "dark": {}
@@ -26,23 +25,19 @@
     },
     {
       "id": "christmas",
-      "icon": "❄",
       "label": {
         "en": "Winter",
         "fr": "Hiver",
         "zh": "冬夜圣诞"
       },
       "description": {
-        "en": "Midnight winter storm billboard, ice-cube heatmap (cracked on heavy push days) & subtle frost sheen",
-        "fr": "Tempête d'hiver, heatmap en glaçons (fissurés lors des gros pushs) et reflets givrés",
-        "zh": "冬夜霓虹雪景广告牌、冰块热力图（推送爆表日冰块裂开）与克制的霜蓝细节"
+        "en": "Midnight winter storm billboard, physically split cracked ice-cube heatmap & subtle frost sheen",
+        "fr": "Tempête d'hiver, heatmap en glaçons fissurés et reflets givrés",
+        "zh": "冬夜霓虹雪景广告牌、物理劈裂冰块热力图与克制的霜蓝细节"
       },
       "banner": "saul-max",
       "effects": "christmas",
-      "schedule": {
-        "start": "12-01",
-        "end": "12-28"
-      },
+      "suggestedWindow": "Dec 1 – Dec 28",
       "tokens": {
         "light": {
           "--theme-frost-border": "rgba(56, 189, 248, 0.24)",
@@ -56,7 +51,6 @@
     },
     {
       "id": "newyear",
-      "icon": "✦",
       "label": {
         "en": "New Year",
         "fr": "Nouvel An",
@@ -69,10 +63,7 @@
       },
       "banner": "saul-max",
       "effects": "newyear",
-      "schedule": {
-        "start": "12-29",
-        "end": "01-05"
-      },
+      "suggestedWindow": "Dec 29 – Jan 5",
       "tokens": {
         "light": {
           "--accent": "#A16207",
