@@ -1,17 +1,78 @@
 {
-  "$comment": "Shared human + AI 26-week daily build heatmap. Autonomously curated & privacy-filtered (Option C: public / tech_redacted / stealth) by Antigravity (Gemini). Synced inline into index.html via `node scripts/sync-activity.mjs`.",
+  "$comment": "Shared human + AI 52-week daily build heatmap. Autonomously curated & privacy-filtered (Option C: public / tech_redacted / stealth) by Antigravity (Gemini). Synced inline into index.html via `node scripts/sync-activity.mjs`.",
   "schemaVersion": 2,
-  "updatedAt": "2026-12-08",
-  "windowWeeks": 26,
-  "windowStart": "2026-06-07",
-  "windowEnd": "2026-12-08",
+  "updatedAt": "2026-12-11",
+  "windowWeeks": 52,
+  "windowStart": "2025-12-07",
+  "windowEnd": "2026-12-11",
   "curator": "Antigravity · Gemini 4",
   "statusNote": {
-    "en": "26-week daily build log · Curated & privacy-filtered by Antigravity (Gemini)",
-    "fr": "Journal quotidien sur 26 semaines · Curaté et filtré par Antigravity (Gemini)",
-    "zh": "近 26 周每日构建热力图 · 由 Antigravity (Gemini) 自主归纳与三级隐私脱敏"
+    "en": "52-week daily build log · Curated & privacy-filtered by Antigravity (Gemini)",
+    "fr": "Journal quotidien sur 52 semaines · Curaté et filtré par Antigravity (Gemini)",
+    "zh": "近 52 周每日构建热力图 · 由 Antigravity (Gemini) 自主归纳与三级隐私脱敏"
   },
   "days": [
+    {
+      "date": "2026-12-11",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "BuildBeacon · MacPresentationKit · X",
+        "fr": "BuildBeacon · MacPresentationKit · X",
+        "zh": "BuildBeacon · MacPresentationKit · X"
+      },
+      "summary": {
+        "en": "Shipped BuildBeacon v0.5.12 and open-sourced MacPresentationKit 0.1.0 for native macOS Dock & Menu Bar mode switching, plus added real winter snowfall audio to this card.",
+        "fr": "Sortie de BuildBeacon v0.5.12 et publication open source de MacPresentationKit 0.1.0 pour la bascule Dock et barre de menus sur macOS, avec ajout d'une ambiance sonore hivernale.",
+        "zh": "发布 BuildBeacon v0.5.12 并开源零依赖 Swift 包 MacPresentationKit 0.1.0（macOS Dock 与菜单栏三档切换），同时为电子名片广告牌加入冬夜风雪白噪音开关。"
+      },
+      "link": {
+        "href": "https://x.com/LeviLeiDev/status/2131102735755882859",
+        "label": {
+          "en": "Read BuildBeacon post on X ↗",
+          "fr": "Lire l'annonce sur X ↗",
+          "zh": "在 X 查看发布帖 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Glasswitch · iphone-mirror-use · Linger",
+        "fr": "Glasswitch · iphone-mirror-use · Linger",
+        "zh": "Glasswitch · iphone-mirror-use · Linger"
+      },
+      "summary": {
+        "en": "Added Dock-only presentation mode to Linger and Glasswitch, shipped managed staging clipboard and bilingual docs for iphone-mirror-use, and unified cross-platform profile cards.",
+        "fr": "Ajout du mode Dock uniquement à Linger et Glasswitch, presse-papiers géré et site bilingue pour iphone-mirror-use, et unification des cartes de profil multiplateformes.",
+        "zh": "为 Linger 与 Glasswitch 落地默认仅 Dock 呈现模式，为 iphone-mirror-use 上线防污染剪贴板与双语官网，并完成跨平台 Profile 卡片体系统一。"
+      },
+      "link": {
+        "href": "https://leizikang.github.io/iphone-mirror-use/",
+        "label": {
+          "en": "Visit iphone-mirror-use docs ↗",
+          "fr": "Voir le site iphone-mirror-use ↗",
+          "zh": "访问 iphone-mirror-use 官网 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Apple Wallet · Portfolio · Linger",
+        "fr": "Apple Wallet · Portfolio · Linger",
+        "zh": "Apple 钱包名片 · Portfolio · Linger"
+      },
+      "summary": {
+        "en": "Launched the signed 3-style Apple Wallet business card deck (Braun Field, White Titanium, Metal Code) with Head-to-Head AirDrop arming mode and hardened Linger release caching.",
+        "fr": "Lancement des 3 cartes Apple Wallet signées (Braun Field, White Titanium, Metal Code) avec mode partage tête-à-tête et fiabilisation du pipeline de release Linger.",
+        "zh": "上线 Apple 官方签名的三款风格 Apple Wallet 电子名片组与 iPhone 头碰头上膛投递，并优化 Linger 本地构建缓存发布流水线。"
+      }
+    },
     {
       "date": "2026-12-08",
       "level": 4,
@@ -1092,6 +1153,74 @@
           "en": "Read post ↗",
           "fr": "Lire l'article ↗",
           "zh": "阅读文章 ↗"
+        }
+      }
+    },
+    {
+      "date": "2026-03-31",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "Glasswitch · macOS",
+        "fr": "Glasswitch · macOS",
+        "zh": "Glasswitch · macOS"
+      },
+      "summary": {
+        "en": "Refined Glasswitch's settings window layout and simplified Launch at Login state handling for macOS.",
+        "fr": "Affinage de la fenêtre des réglages de Glasswitch et simplification de l'état de lancement au démarrage macOS.",
+        "zh": "精修 Glasswitch 设置窗口排布，并简化 macOS 开机自启动状态同步逻辑。"
+      }
+    },
+    {
+      "date": "2026-03-30",
+      "level": 3,
+      "tier": "public",
+      "tag": {
+        "en": "Glasswitch · SwiftUI",
+        "fr": "Glasswitch · SwiftUI",
+        "zh": "Glasswitch · SwiftUI"
+      },
+      "summary": {
+        "en": "Migrated Glasswitch to filesystem-synced Xcode project groups, finalized release app icon assets, and standardized on clean English UI defaults.",
+        "fr": "Migration de Glasswitch vers les groupes Xcode synchronisés au disque, finalisation des icônes de sortie et standardisation de l'interface en anglais.",
+        "zh": "将 Glasswitch 工程切换为磁盘同步目录组、定稿发布版 App 图标资源并统一英文默认界面。"
+      }
+    },
+    {
+      "date": "2026-03-28",
+      "level": 1,
+      "tier": "public",
+      "tag": {
+        "en": "Glasswitch · Kickoff",
+        "fr": "Glasswitch · Lancement",
+        "zh": "Glasswitch · 初始化"
+      },
+      "summary": {
+        "en": "Initialized the Glasswitch macOS repository to explore fast default-browser switching via Launch Services.",
+        "fr": "Initialisation du dépôt macOS Glasswitch pour explorer le changement rapide de navigateur via Launch Services.",
+        "zh": "初始化 Glasswitch macOS 仓库，启动基于 Launch Services 的默认浏览器快速切换原型。"
+      }
+    },
+    {
+      "date": "2025-12-30",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "UTC Time Looker · macOS",
+        "fr": "UTC Time Looker · macOS",
+        "zh": "UTC Time Looker · macOS"
+      },
+      "summary": {
+        "en": "Expanded UTC Time Looker with custom time-zone selection, accessibility shortcuts, and a cleaner entitlements and project layout.",
+        "fr": "Enrichissement d'UTC Time Looker avec ajout de fuseaux horaires, raccourcis d'accessibilité et structure de projet assainie.",
+        "zh": "为 UTC Time Looker 补齐自定义时区添加、辅助功能入口，并整理 entitlements 与工程目录结构。"
+      },
+      "link": {
+        "href": "https://github.com/LeiZiKang/UTCTimeLooker",
+        "label": {
+          "en": "View UTC Time Looker source ↗",
+          "fr": "Voir le code source ↗",
+          "zh": "查看开源源码 ↗"
         }
       }
     }

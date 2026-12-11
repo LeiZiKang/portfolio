@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MacPresentationKit">
+  <defs>
+    <linearGradient id="mpk-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="mpk-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#mpk-bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#94A3B8" stroke-opacity="0.32" stroke-width="1.2"/>
+  <!-- Top macOS menu bar strip -->
+  <rect x="11" y="12" width="42" height="7" rx="3" fill="#334155" stroke="#64748B" stroke-opacity="0.45" stroke-width="0.9"/>
+  <circle cx="16" cy="15.5" r="1.4" fill="#94A3B8"/>
+  <rect x="37" y="14.1" width="6" height="2.8" rx="1.4" fill="url(#mpk-accent)"/>
+  <circle cx="47.5" cy="15.5" r="1.5" fill="#38BDF8"/>
+  <!-- Main presentation window -->
+  <rect x="13" y="23" width="38" height="20" rx="5" fill="#172234" stroke="url(#mpk-accent)" stroke-width="1.35"/>
+  <circle cx="18.2" cy="27.8" r="1.35" fill="#F87171"/>
+  <circle cx="22.4" cy="27.8" r="1.35" fill="#FBBF24"/>
+  <circle cx="26.6" cy="27.8" r="1.35" fill="#4ADE80"/>
+  <!-- Three mode pills inside window -->
+  <rect x="17.5" y="33" width="8.5" height="5.5" rx="2.2" fill="#38BDF8" fill-opacity="0.92"/>
+  <rect x="27.8" y="33" width="8.5" height="5.5" rx="2.2" fill="#818CF8" fill-opacity="0.52"/>
+  <rect x="38" y="33" width="8.5" height="5.5" rx="2.2" fill="#475569" fill-opacity="0.65"/>
+  <!-- Bottom macOS Dock bar -->
+  <rect x="16" y="47" width="32" height="6.5" rx="3.25" fill="#334155" stroke="#64748B" stroke-opacity="0.45" stroke-width="0.9"/>
+  <rect x="21" y="48.8" width="4" height="2.9" rx="1" fill="#94A3B8"/>
+  <rect x="27.5" y="48.8" width="4" height="2.9" rx="1" fill="#38BDF8"/>
+  <rect x="34" y="48.8" width="4" height="2.9" rx="1" fill="#818CF8"/>
+  <rect x="40.5" y="48.8" width="2.5" height="2.9" rx="1" fill="#94A3B8" fill-opacity="0.7"/>
+</svg>
