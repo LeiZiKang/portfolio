@@ -31,7 +31,7 @@ function esc(str) {
 
 function triAttr(obj, tag = "span", cls = "") {
   const classPart = cls ? ` class="${cls}"` : "";
-  return `<${tag}${classPart} data-en="${esc(obj.en)}" data-fr="${esc(obj.fr)}" data-zh="${esc(obj.zh)}">${esc(obj.en)}</${tag}>`;
+  return `<${tag}${classPart} data-en="${esc(obj.en)}" data-fr="${esc(obj.fr)}" data-es="${esc(obj.es || obj.en)}" data-zh="${esc(obj.zh)}">${esc(obj.en)}</${tag}>`;
 }
 
 function parseYMD(ymd) {
@@ -48,10 +48,12 @@ function fmtYMD(dt) {
 
 const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTHS_FR = ["Janv.", "Févr.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."];
+const MONTHS_ES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 const MONTHS_ZH = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
 
 const DOW_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const DOW_FR = ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."];
+const DOW_ES = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 const DOW_ZH = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 
 function formatDayLabels(dt) {
@@ -62,6 +64,7 @@ function formatDayLabels(dt) {
   return {
     en: `${DOW_EN[w]}, ${MONTHS_EN[mIdx]} ${d}, ${y}`,
     fr: `${DOW_FR[w]} ${d} ${MONTHS_FR[mIdx].toLowerCase()} ${y}`,
+    es: `${DOW_ES[w]}, ${d} ${MONTHS_ES[mIdx].toLowerCase()} ${y}`,
     zh: `${y}.${String(mIdx + 1).padStart(2, "0")}.${String(d).padStart(2, "0")} ${DOW_ZH[w]}`,
   };
 }
@@ -123,7 +126,7 @@ weeks.forEach((week, wIdx) => {
 const monthsHtml = monthMarkers
   .map(
     ({ col, m }) =>
-      `        <span style="grid-column:${col}" data-en="${MONTHS_EN[m]}" data-fr="${MONTHS_FR[m]}" data-zh="${MONTHS_ZH[m]}">${MONTHS_EN[m]}</span>`
+      `        <span style="grid-column:${col}" data-en="${MONTHS_EN[m]}" data-fr="${MONTHS_FR[m]}" data-es="${MONTHS_ES[m]}" data-zh="${MONTHS_ZH[m]}">${MONTHS_EN[m]}</span>`
   )
   .join("\n");
 
@@ -132,10 +135,11 @@ const sortedActive = [...(feed.days || [])].sort((a, b) => b.date.localeCompare(
 const latest = sortedActive[0];
 const latestDateLabels = formatDayLabels(parseYMD(latest.date));
 
-const quietTag = { en: "Quiet day", fr: "Journée calme", zh: "无公开提交" };
+const quietTag = { en: "Quiet day", fr: "Journée calme", es: "Día tranquilo", zh: "无公开提交" };
 const quietSum = {
   en: "No public commits or essays logged on this day.",
   fr: "Aucun commit public ni article enregistré ce jour-là.",
+  es: "Sin commits públicos ni artículos registrados en este día.",
   zh: "当日无公开代码提交或文章发布记录。",
 };
 
@@ -156,10 +160,10 @@ const weeksHtml = weeks
         const crackVariant = level === 4 ? ` data-crack="${((cell.dt.getUTCDate() + cell.dt.getUTCMonth() * 3) % 3) + 1}"` : "";
         const linkAttrs =
           e && e.link
-            ? ` data-href="${esc(e.link.href)}" data-link-en="${esc(e.link.label.en)}" data-link-fr="${esc(e.link.label.fr)}" data-link-zh="${esc(e.link.label.zh)}"`
+            ? ` data-href="${esc(e.link.href)}" data-link-en="${esc(e.link.label.en)}" data-link-fr="${esc(e.link.label.fr)}" data-link-es="${esc(e.link.label.es || e.link.label.en)}" data-link-zh="${esc(e.link.label.zh)}"`
             : "";
 
-        return `          <button type="button" class="hm-cell hm-l${level}${isSelected}" data-date="${cell.ymd}" data-level="${level}"${crackVariant} data-tier="${esc(tier)}" data-date-en="${esc(labels.en)}" data-date-fr="${esc(labels.fr)}" data-date-zh="${esc(labels.zh)}" data-tag-en="${esc(tag.en)}" data-tag-fr="${esc(tag.fr)}" data-tag-zh="${esc(tag.zh)}" data-sum-en="${esc(sum.en)}" data-sum-fr="${esc(sum.fr)}" data-sum-zh="${esc(sum.zh)}"${linkAttrs} aria-label="${esc(labels.en + ": " + sum.en)}"></button>`;
+        return `          <button type="button" class="hm-cell hm-l${level}${isSelected}" data-date="${cell.ymd}" data-level="${level}"${crackVariant} data-tier="${esc(tier)}" data-date-en="${esc(labels.en)}" data-date-fr="${esc(labels.fr)}" data-date-es="${esc(labels.es)}" data-date-zh="${esc(labels.zh)}" data-tag-en="${esc(tag.en)}" data-tag-fr="${esc(tag.fr)}" data-tag-es="${esc(tag.es || tag.en)}" data-tag-zh="${esc(tag.zh)}" data-sum-en="${esc(sum.en)}" data-sum-fr="${esc(sum.fr)}" data-sum-es="${esc(sum.es || sum.en)}" data-sum-zh="${esc(sum.zh)}"${linkAttrs} aria-label="${esc(labels.en + ": " + sum.en)}"></button>`;
       })
       .join("\n");
     return `        <div class="heatmap-week">\n${cells}\n        </div>`;
@@ -170,11 +174,12 @@ const activeCount = sortedActive.length;
 const countBadge = {
   en: `${activeCount} active days`,
   fr: `${activeCount} jours actifs`,
+  es: `${activeCount} días activos`,
   zh: `${activeCount} 个活跃构建日`,
 };
 
 const latestLinkHtml = latest?.link
-  ? `<a class="hm-inspector-link" id="hm-inspector-link" href="${esc(latest.link.href)}"${latest.link.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""} data-en="${esc(latest.link.label.en)}" data-fr="${esc(latest.link.label.fr)}" data-zh="${esc(latest.link.label.zh)}">${esc(latest.link.label.en)}</a>`
+  ? `<a class="hm-inspector-link" id="hm-inspector-link" href="${esc(latest.link.href)}"${latest.link.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""} data-en="${esc(latest.link.label.en)}" data-fr="${esc(latest.link.label.fr)}" data-es="${esc(latest.link.label.es || latest.link.label.en)}" data-zh="${esc(latest.link.label.zh)}">${esc(latest.link.label.en)}</a>`
   : `<a class="hm-inspector-link" id="hm-inspector-link" href="#" hidden></a>`;
 
 // Christmas SVG Snow Cap + Cute Little Snowman (shown via CSS when html[data-season="christmas"])
@@ -270,13 +275,13 @@ ${winterDecorHtml}
       </div>
 
       <div class="heatmap-legend" aria-hidden="true">
-        <span data-en="Less" data-fr="Moins" data-zh="少">Less</span>
+        <span data-en="Less" data-fr="Moins" data-es="Menos" data-zh="少">Less</span>
         <i class="hm-cell hm-l0"></i>
         <i class="hm-cell hm-l1"></i>
         <i class="hm-cell hm-l2"></i>
         <i class="hm-cell hm-l3"></i>
         <i class="hm-cell hm-l4" data-crack="1"></i>
-        <span data-en="More" data-fr="Plus" data-zh="多">More</span>
+        <span data-en="More" data-fr="Plus" data-es="Más" data-zh="多">More</span>
       </div>
     </div>
 
@@ -289,11 +294,11 @@ ${monthsHtml}
         <div class="heatmap-body">
           <div class="heatmap-weekdays" aria-hidden="true">
             <span></span>
-            <span data-en="Mon" data-fr="Lun" data-zh="一">Mon</span>
+            <span data-en="Mon" data-fr="Lun" data-es="Lun" data-zh="一">Mon</span>
             <span></span>
-            <span data-en="Wed" data-fr="Mer" data-zh="三">Wed</span>
+            <span data-en="Wed" data-fr="Mer" data-es="Mié" data-zh="三">Wed</span>
             <span></span>
-            <span data-en="Fri" data-fr="Ven" data-zh="五">Fri</span>
+            <span data-en="Fri" data-fr="Ven" data-es="Vie" data-zh="五">Fri</span>
             <span></span>
           </div>
 
@@ -315,12 +320,12 @@ ${weeksHtml}
 
     <div class="hm-inspector" id="hm-inspector" aria-live="polite">
       <div class="hm-inspector-top">
-        <span class="hm-pin-badge" data-en="Selected day" data-fr="Jour sélectionné" data-zh="当日记录">Selected day</span>
-        <time id="hm-ins-date" datetime="${esc(latest.date)}" data-en="${esc(latestDateLabels.en)}" data-fr="${esc(latestDateLabels.fr)}" data-zh="${esc(latestDateLabels.zh)}">${esc(latestDateLabels.en)}</time>
+        <span class="hm-pin-badge" data-en="Selected day" data-fr="Jour sélectionné" data-es="Día seleccionado" data-zh="当日记录">Selected day</span>
+        <time id="hm-ins-date" datetime="${esc(latest.date)}" data-en="${esc(latestDateLabels.en)}" data-fr="${esc(latestDateLabels.fr)}" data-es="${esc(latestDateLabels.es)}" data-zh="${esc(latestDateLabels.zh)}">${esc(latestDateLabels.en)}</time>
         <span class="activity-dot" aria-hidden="true">·</span>
         ${triAttr(latest.tag, "span", "hm-ins-tag")}
-        <span class="hm-crack-badge" id="hm-ins-crack" data-en="🧊 Cracked ice · heavy push day" data-fr="🧊 Glace fissurée · gros push" data-zh="🧊 冰块裂开 · 当日推送爆表"${latest.level === 4 ? "" : " hidden"}>🧊 Cracked ice · heavy push day</span>
-        <span class="hm-ins-hint" data-en="Hover any day · click to pin" data-fr="Survoler un jour · cliquer pour fixer" data-zh="悬停看每日摘要 · 点击格子可固定链接">Hover any day · click to pin</span>
+        <span class="hm-crack-badge" id="hm-ins-crack" data-en="🧊 Cracked ice · heavy push day" data-fr="🧊 Glace fissurée · gros push" data-es="🧊 Hielo agrietado · día de muchos commits" data-zh="🧊 冰块裂开 · 当日推送爆表"${latest.level === 4 ? "" : " hidden"}>🧊 Cracked ice · heavy push day</span>
+        <span class="hm-ins-hint" data-en="Hover any day · click to pin" data-fr="Survoler un jour · cliquer pour fixer" data-es="Pasa el cursor · clic para fijar" data-zh="悬停看每日摘要 · 点击格子可固定链接">Hover any day · click to pin</span>
       </div>
       <div class="hm-inspector-main">
         ${triAttr(latest.summary, "p", "hm-ins-sum")}

@@ -76,8 +76,8 @@
     var effective = currentTheme();
     themeSvg.innerHTML = effective === "dark" ? sunIcon : moonIcon;
     themeBtn.title = effective === "dark"
-      ? (state.lang === "zh" ? "切换浅色模式" : state.lang === "fr" ? "Passer en mode clair" : "Switch to light mode")
-      : (state.lang === "zh" ? "切换深色模式" : state.lang === "fr" ? "Passer en mode sombre" : "Switch to dark mode");
+      ? (state.lang === "zh" ? "切换浅色模式" : state.lang === "fr" ? "Passer en mode clair" : state.lang === "es" ? "Cambiar a modo claro" : "Switch to light mode")
+      : (state.lang === "zh" ? "切换深色模式" : state.lang === "fr" ? "Passer en mode sombre" : state.lang === "es" ? "Cambiar a modo oscuro" : "Switch to dark mode");
     themeBtn.setAttribute("aria-label", themeBtn.title);
     applySiteThemeTokens();
   }
@@ -110,14 +110,15 @@
     var macN = APPS_DATA.filter(function (a) { return matchesPlatform(a, "macos"); }).length;
     var iosN = APPS_DATA.filter(function (a) { return matchesPlatform(a, "ios"); }).length;
     var labels = {
-      all: { en: "All platforms (" + allN + ")", fr: "Toutes les plateformes (" + allN + ")", zh: "全平台 (" + allN + ")" },
-      macos: { en: "macOS (" + macN + ")", fr: "macOS (" + macN + ")", zh: "macOS (" + macN + ")" },
-      ios: { en: "iOS & watchOS (" + iosN + ")", fr: "iOS & watchOS (" + iosN + ")", zh: "iOS & watchOS (" + iosN + ")" }
+      all: { en: "All platforms (" + allN + ")", fr: "Toutes les plateformes (" + allN + ")", es: "Todas las plataformas (" + allN + ")", zh: "全平台 (" + allN + ")" },
+      macos: { en: "macOS (" + macN + ")", fr: "macOS (" + macN + ")", es: "macOS (" + macN + ")", zh: "macOS (" + macN + ")" },
+      ios: { en: "iOS & watchOS (" + iosN + ")", fr: "iOS & watchOS (" + iosN + ")", es: "iOS y watchOS (" + iosN + ")", zh: "iOS & watchOS (" + iosN + ")" }
     };
     filterEl.querySelectorAll(".platform-pill").forEach(function (btn) {
       var p = btn.getAttribute("data-platform");
       btn.setAttribute("data-en", labels[p].en);
       btn.setAttribute("data-fr", labels[p].fr);
+      btn.setAttribute("data-es", labels[p].es);
       btn.setAttribute("data-zh", labels[p].zh);
       btn.textContent = labels[p][state.lang] || labels[p].en;
       btn.classList.toggle("active", p === state.platform);
@@ -152,7 +153,7 @@
 
   function renderStage(app) {
     var lang = state.lang;
-    var prefix = lang === "zh" ? "预览 · " : lang === "fr" ? "APERÇU · " : "PREVIEW · ";
+    var prefix = lang === "zh" ? "预览 · " : lang === "fr" ? "APERÇU · " : lang === "es" ? "VISTA PREVIA · " : "PREVIEW · ";
     document.getElementById("pv-kicker").textContent = prefix + app.num + " / " + pick(app.name, lang).toUpperCase();
     document.getElementById("pv-cat").textContent = pick(app.cat, lang);
     var img = document.getElementById("pv-img");
@@ -204,7 +205,7 @@
             '<p class="preview-desc">' + app.desc[lang] + '</p>' +
             '<p class="preview-tech">' + app.tech.join(" · ") + '</p>' +
             '<div class="preview-links">' + renderLinksHtml(app.links, lang) + '</div>' +
-            '<details class="editorial-more"><summary>' + (lang === "zh" ? "技术实现" : "How it's built") + '</summary><div class="more-body">' + renderNotesHtml(app.notes, lang) + '</div></details>' +
+            '<details class="editorial-more"><summary>' + (lang === "zh" ? "技术实现" : lang === "fr" ? "Comment c'est conçu" : lang === "es" ? "Cómo está hecho" : "How it's built") + '</summary><div class="more-body">' + renderNotesHtml(app.notes, lang) + '</div></details>' +
           '</div>' +
         '</li>'
       );
@@ -243,13 +244,13 @@
   try { savedLang = localStorage.getItem("portfolio-language"); } catch (_) {}
   var reqLang = new URLSearchParams(location.search).get("lang");
   var navLang = navigator.language || "";
-  var browserLang = /^zh/i.test(navLang) ? "zh" : /^fr/i.test(navLang) ? "fr" : "en";
-  var initLang = /^(en|fr|zh)$/.test(reqLang) ? reqLang : /^(en|fr|zh)$/.test(savedLang) ? savedLang : browserLang;
+  var browserLang = /^zh/i.test(navLang) ? "zh" : /^fr/i.test(navLang) ? "fr" : /^es/i.test(navLang) ? "es" : "en";
+  var initLang = /^(en|fr|es|zh)$/.test(reqLang) ? reqLang : /^(en|fr|es|zh)$/.test(savedLang) ? savedLang : browserLang;
   var enTitle = document.title;
 
   function applyLang(next) {
     state.lang = next;
-    document.documentElement.lang = next === "zh" ? "zh-CN" : next === "fr" ? "fr" : "en";
+    document.documentElement.lang = next === "zh" ? "zh-CN" : next === "fr" ? "fr" : next === "es" ? "es" : "en";
     document.querySelectorAll("[data-en]").forEach(function (el) {
       el.textContent = el.getAttribute("data-" + next) || el.getAttribute("data-en");
     });
@@ -265,15 +266,19 @@
       ? "Levi Lei — iOS 与 TypeScript 全栈工程师"
       : next === "fr"
         ? "Levi Lei — Ingénieur iOS & TypeScript Full-Stack"
-        : enTitle;
+        : next === "es"
+          ? "Levi Lei — Ingeniero iOS y TypeScript Full-Stack"
+          : enTitle;
     langBtn.innerHTML = next === "zh"
-      ? "EN/FR/<b>中</b>"
-      : next === "fr"
-        ? "EN/<b>FR</b>/中"
-        : "<b>EN</b>/FR/中";
+      ? "EN/FR/ES/<b>中</b>"
+      : next === "es"
+        ? "EN/FR/<b>ES</b>/中"
+        : next === "fr"
+          ? "EN/<b>FR</b>/ES/中"
+          : "<b>EN</b>/FR/ES/中";
     langBtn.setAttribute(
       "aria-label",
-      next === "en" ? "Passer en français" : next === "fr" ? "切换为中文" : "Switch to English"
+      next === "en" ? "Passer en français" : next === "fr" ? "Cambiar a español" : next === "es" ? "切换为中文" : "Switch to English"
     );
     renderTheme(document.documentElement.getAttribute("data-theme"));
     renderAppList();
@@ -282,7 +287,7 @@
 
   applyLang(initLang);
   langBtn.addEventListener("click", function () {
-    var order = ["en", "fr", "zh"];
+    var order = ["en", "fr", "es", "zh"];
     var next = order[(order.indexOf(state.lang) + 1) % order.length];
     applyLang(next);
     try { localStorage.setItem("portfolio-language", next); } catch (_) {}
@@ -301,7 +306,7 @@
         navigator.clipboard.writeText(email).catch(function () {});
       }
       var orig = email;
-      copyBtn.textContent = state.lang === "zh" ? "已复制邮箱 ✓" : state.lang === "fr" ? "E-mail copié ✓" : "Copied ✓";
+      copyBtn.textContent = state.lang === "zh" ? "已复制邮箱 ✓" : state.lang === "fr" ? "E-mail copié ✓" : state.lang === "es" ? "Correo copiado ✓" : "Copied ✓";
       setTimeout(function () { copyBtn.textContent = orig; }, 1600);
     });
   }
@@ -314,7 +319,7 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(email).catch(function () {});
         }
-        saulCopy.textContent = state.lang === "zh" ? "已复制 ✓" : state.lang === "fr" ? "Copié ✓" : "Copied ✓";
+        saulCopy.textContent = state.lang === "zh" ? "已复制 ✓" : state.lang === "fr" ? "Copié ✓" : state.lang === "es" ? "Copiado ✓" : "Copied ✓";
         setTimeout(function () {
           saulCopy.textContent = saulCopy.getAttribute("data-" + state.lang) || "Copy";
         }, 1600);
@@ -399,6 +404,7 @@
   var CRACK_BADGE = {
     en: "🧊 Cracked ice · heavy push day",
     fr: "🧊 Glace fissurée · gros push",
+    es: "🧊 Hielo agrietado · día de muchos commits",
     zh: "🧊 冰块裂开 · 当日推送爆表"
   };
 
@@ -455,11 +461,13 @@
     var tier = cell.getAttribute("data-tier");
     var dEn = cell.getAttribute("data-date-en") || "";
     var dFr = cell.getAttribute("data-date-fr") || dEn;
+    var dEs = cell.getAttribute("data-date-es") || dEn;
     var dZh = cell.getAttribute("data-date-zh") || dEn;
     if (hmInsDate) {
       hmInsDate.setAttribute("datetime", cell.getAttribute("data-date") || "");
       hmInsDate.setAttribute("data-en", dEn);
       hmInsDate.setAttribute("data-fr", dFr);
+      hmInsDate.setAttribute("data-es", dEs);
       hmInsDate.setAttribute("data-zh", dZh);
       hmInsDate.textContent = cellText(cell, "date");
     }
@@ -467,6 +475,7 @@
       var prefix = tier === "stealth" ? "🔒 " : "";
       hmInsTag.setAttribute("data-en", prefix + (cell.getAttribute("data-tag-en") || ""));
       hmInsTag.setAttribute("data-fr", prefix + (cell.getAttribute("data-tag-fr") || ""));
+      hmInsTag.setAttribute("data-es", prefix + (cell.getAttribute("data-tag-es") || ""));
       hmInsTag.setAttribute("data-zh", prefix + (cell.getAttribute("data-tag-zh") || ""));
       hmInsTag.textContent = prefix + cellText(cell, "tag");
     }
@@ -478,6 +487,7 @@
     if (hmInsSum) {
       hmInsSum.setAttribute("data-en", cell.getAttribute("data-sum-en") || "");
       hmInsSum.setAttribute("data-fr", cell.getAttribute("data-sum-fr") || "");
+      hmInsSum.setAttribute("data-es", cell.getAttribute("data-sum-es") || "");
       hmInsSum.setAttribute("data-zh", cell.getAttribute("data-sum-zh") || "");
       hmInsSum.textContent = cellText(cell, "sum");
     }
@@ -495,6 +505,7 @@
         }
         hmInsLink.setAttribute("data-en", cell.getAttribute("data-link-en") || "");
         hmInsLink.setAttribute("data-fr", cell.getAttribute("data-link-fr") || "");
+        hmInsLink.setAttribute("data-es", cell.getAttribute("data-link-es") || "");
         hmInsLink.setAttribute("data-zh", cell.getAttribute("data-link-zh") || "");
         hmInsLink.textContent = cellText(cell, "link");
       } else {

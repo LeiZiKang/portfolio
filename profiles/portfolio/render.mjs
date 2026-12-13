@@ -14,10 +14,10 @@ const OSS_ICON_META = {
 };
 
 const KIND_LABELS = {
-  app: { en: "macOS App", fr: "App macOS", zh: "macOS 应用" },
-  library: { en: "Swift Package", fr: "Package Swift", zh: "Swift 包" },
-  agent_tool: { en: "Agent Tool", fr: "Outil Agent", zh: "Agent 工具" },
-  web: { en: "Web", fr: "Web", zh: "Web" },
+  app: { en: "macOS App", fr: "App macOS", es: "App macOS", zh: "macOS 应用" },
+  library: { en: "Swift Package", fr: "Package Swift", es: "Paquete Swift", zh: "Swift 包" },
+  agent_tool: { en: "Agent Tool", fr: "Outil Agent", es: "Herramienta Agent", zh: "Agent 工具" },
+  web: { en: "Web", fr: "Web", es: "Web", zh: "Web" },
 };
 
 const LANG_COLORS = {
@@ -94,13 +94,13 @@ export function sync(ctx) {
       const pts = tool.points
         .map(
           (p) =>
-            `        <li data-en="${escapeHtml(p.en)}" data-fr="${escapeHtml(p.fr || p.en)}" data-zh="${escapeHtml(p.zh)}">${escapeHtml(p.en)}</li>`
+            `        <li data-en="${escapeHtml(p.en)}" data-fr="${escapeHtml(p.fr || p.en)}" data-es="${escapeHtml(p.es || p.en)}" data-zh="${escapeHtml(p.zh)}">${escapeHtml(p.en)}</li>`
         )
         .join("\n");
       const rawWeb = tool.websiteUrl || demoByName.get(tool.name) || null;
       const webUrl = rawWeb && rawWeb.replace(/\/$/, "") !== tool.url.replace(/\/$/, "") ? rawWeb : null;
       const linksHtml = webUrl
-        ? `<a class="oss-btn oss-btn-primary" href="${escapeHtml(webUrl)}" rel="noopener" data-en="Website ↗" data-fr="Site web ↗" data-zh="项目官网 ↗">Website ↗</a><a class="oss-btn" href="${escapeHtml(tool.url)}" rel="noopener">GitHub ↗</a>`
+        ? `<a class="oss-btn oss-btn-primary" href="${escapeHtml(webUrl)}" rel="noopener" data-en="Website ↗" data-fr="Site web ↗" data-es="Sitio web ↗" data-zh="项目官网 ↗">Website ↗</a><a class="oss-btn" href="${escapeHtml(tool.url)}" rel="noopener">GitHub ↗</a>`
         : `<a class="oss-btn oss-btn-primary" href="${escapeHtml(tool.url)}" rel="noopener">GitHub ↗</a>`;
 
       return `    <article class="oss-item" data-kind="${escapeHtml(tool.kind)}">
@@ -111,12 +111,12 @@ export function sync(ctx) {
             <h3><a href="${escapeHtml(tool.url)}" rel="noopener">${escapeHtml(tool.name)}</a></h3>
           </div>
           <div class="oss-badges">
-            <span class="oss-kind" data-en="${escapeHtml(kindMeta.en)}" data-fr="${escapeHtml(kindMeta.fr)}" data-zh="${escapeHtml(kindMeta.zh)}">${escapeHtml(kindMeta.en)}</span>
+            <span class="oss-kind" data-en="${escapeHtml(kindMeta.en)}" data-fr="${escapeHtml(kindMeta.fr)}" data-es="${escapeHtml(kindMeta.es)}" data-zh="${escapeHtml(kindMeta.zh)}">${escapeHtml(kindMeta.en)}</span>
             <span class="oss-lang"><i class="oss-lang-dot" style="--lang-dot:${langColor}" aria-hidden="true"></i>${escapeHtml(tool.lang)}</span>
           </div>
         </div>
       </div>
-      <p class="oss-desc" data-en="${escapeHtml(tool.desc.en)}" data-fr="${escapeHtml(tool.desc.fr || tool.desc.en)}" data-zh="${escapeHtml(tool.desc.zh)}">${escapeHtml(tool.desc.en)}</p>
+      <p class="oss-desc" data-en="${escapeHtml(tool.desc.en)}" data-fr="${escapeHtml(tool.desc.fr || tool.desc.en)}" data-es="${escapeHtml(tool.desc.es || tool.desc.en)}" data-zh="${escapeHtml(tool.desc.zh)}">${escapeHtml(tool.desc.en)}</p>
       <ul class="oss-points">
 ${pts}
       </ul>

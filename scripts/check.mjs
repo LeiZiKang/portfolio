@@ -88,17 +88,21 @@ for (const jsFile of jsTargets) {
   }
 }
 
-// 3. index.html i18n coverage (EN / FR / ZH), active banner & inline activity feed check
+// 3. index.html i18n coverage (EN / FR / ES / ZH), active banner & inline activity feed check
 const html = readFileSync(resolve(root, "index.html"), "utf8");
 
 const missingFr = [...html.matchAll(/data-en="([^"]*)"(?![^>]*data-fr=")/g)].map((m) => m[1]);
+const missingEs = [...html.matchAll(/data-en="([^"]*)"(?![^>]*data-es=")/g)].map((m) => m[1]);
 const missingZh = [...html.matchAll(/data-en="([^"]*)"(?![^>]*data-zh=")/g)].map((m) => m[1]);
 const missingAriaFr = [...html.matchAll(/data-aria-label-en="([^"]*)"(?![^>]*data-aria-label-fr=")/g)].map((m) => m[1]);
+const missingAriaEs = [...html.matchAll(/data-aria-label-en="([^"]*)"(?![^>]*data-aria-label-es=")/g)].map((m) => m[1]);
 const missingAriaZh = [...html.matchAll(/data-aria-label-en="([^"]*)"(?![^>]*data-aria-label-zh=")/g)].map((m) => m[1]);
 
 assert(missingFr.length === 0, `Missing data-fr on ${missingFr.length} elements in index.html: ${missingFr.slice(0, 3).join(", ")}`);
+assert(missingEs.length === 0, `Missing data-es on ${missingEs.length} elements in index.html: ${missingEs.slice(0, 3).join(", ")}`);
 assert(missingZh.length === 0, `Missing data-zh on ${missingZh.length} elements in index.html: ${missingZh.slice(0, 3).join(", ")}`);
 assert(missingAriaFr.length === 0, `Missing data-aria-label-fr on ${missingAriaFr.length} elements`);
+assert(missingAriaEs.length === 0, `Missing data-aria-label-es on ${missingAriaEs.length} elements`);
 assert(missingAriaZh.length === 0, `Missing data-aria-label-zh on ${missingAriaZh.length} elements`);
 
 const bannerMatch = html.match(/id="top-banner-slot"[^>]*data-active="([^"]+)"/);
@@ -122,7 +126,7 @@ const appsRaw = readFileSync(resolve(root, "apps.json"), "utf8");
 const catalog = JSON.parse(appsRaw);
 for (const app of catalog.apps || []) {
   for (const field of ["name", "cat", "tag", "meta", "alt", "desc", "notes"]) {
-    for (const lang of ["en", "fr", "zh"]) {
+    for (const lang of ["en", "fr", "es", "zh"]) {
       assert(Boolean(app[field]?.[lang]), `apps.json: app "${app.id}" missing ${field}.${lang}`);
     }
   }
@@ -134,7 +138,7 @@ const activity = JSON.parse(activityRaw);
 assert(activity.schemaVersion === 2, "activity.json: expected schemaVersion === 2");
 assert(/^\d{4}-\d{2}-\d{2}$/.test(activity.windowStart || ""), "activity.json: invalid windowStart YYYY-MM-DD");
 assert(/^\d{4}-\d{2}-\d{2}$/.test(activity.windowEnd || ""), "activity.json: invalid windowEnd YYYY-MM-DD");
-for (const lang of ["en", "fr", "zh"]) {
+for (const lang of ["en", "fr", "es", "zh"]) {
   assert(Boolean(activity.statusNote?.[lang]), `activity.json: missing statusNote.${lang}`);
   assert(!activity.statusNote?.[lang]?.includes("`"), `activity.json: raw backtick in statusNote.${lang}`);
 }
@@ -148,7 +152,7 @@ for (const day of activity.days || []) {
   assert(Number.isInteger(day.level) && day.level >= 1 && day.level <= 4, `activity.json: day "${day.date}" level must be 1..4`);
   assert(validTiers.has(day.tier), `activity.json: day "${day.date}" invalid tier "${day.tier}"`);
   for (const field of ["tag", "summary"]) {
-    for (const lang of ["en", "fr", "zh"]) {
+    for (const lang of ["en", "fr", "es", "zh"]) {
       const val = day[field]?.[lang];
       assert(Boolean(val), `activity.json: day "${day.date}" missing ${field}.${lang}`);
       assert(!String(val || "").includes("`"), `activity.json: day "${day.date}" ${field}.${lang} contains raw Markdown backticks`);
@@ -156,7 +160,7 @@ for (const day of activity.days || []) {
   }
   if (day.link) {
     assert(Boolean(day.link.href), `activity.json: day "${day.date}" link missing href`);
-    for (const lang of ["en", "fr", "zh"]) {
+    for (const lang of ["en", "fr", "es", "zh"]) {
       assert(Boolean(day.link.label?.[lang]), `activity.json: day "${day.date}" missing link.label.${lang}`);
     }
   }
@@ -219,7 +223,7 @@ const themeIds = new Set();
 for (const th of themesReg.themes || []) {
   assert(Boolean(th.id) && !themeIds.has(th.id), `themes/registry.json: duplicate or empty theme id "${th.id}"`);
   themeIds.add(th.id);
-  for (const lang of ["en", "fr", "zh"]) {
+  for (const lang of ["en", "fr", "es", "zh"]) {
     assert(Boolean(th.label?.[lang]), `themes/registry.json: theme "${th.id}" missing label.${lang}`);
   }
   assert(existsSync(resolve(root, "banners", `${th.banner}.html`)), `themes/registry.json: theme "${th.id}" missing banner banners/${th.banner}.html`);
@@ -273,5 +277,5 @@ if (errors.length) {
 }
 
 console.log(
-  `Portfolio check PASSED (${catalog.apps.length} apps, ${catalog.ossTools.length} OSS tools, ${ghCfg.openSource.featured.length} GitHub OSS cards, 6 platform profiles, ${themesReg.themes.length} site themes, ${activity.days.length} active heatmap days, active banner: ${bannerMatch[1]}, EN/FR/ZH 100%, privacy firewall clean).`
+  `Portfolio check PASSED (${catalog.apps.length} apps, ${catalog.ossTools.length} OSS tools, ${ghCfg.openSource.featured.length} GitHub OSS cards, 6 platform profiles, ${themesReg.themes.length} site themes, ${activity.days.length} active heatmap days, active banner: ${bannerMatch[1]}, EN/FR/ES/ZH 100%, privacy firewall clean).`
 );

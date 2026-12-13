@@ -1019,6 +1019,7 @@
     var l = (document.documentElement.lang || "en").toLowerCase();
     if (l.indexOf("zh") === 0) return "雪声";
     if (l.indexOf("fr") === 0) return "Neige";
+    if (l.indexOf("es") === 0) return "Nieve";
     return "Snow";
   }
 
@@ -1027,10 +1028,12 @@
     if (snowAudioPlaying) {
       if (l.indexOf("zh") === 0) return "关闭真实雪声白噪音";
       if (l.indexOf("fr") === 0) return "Couper le bruit de neige";
+      if (l.indexOf("es") === 0) return "Silenciar sonido de nieve";
       return "Mute ambient snow sound";
     }
     if (l.indexOf("zh") === 0) return "开启真实雪声白噪音";
     if (l.indexOf("fr") === 0) return "Activer le bruit de neige";
+    if (l.indexOf("es") === 0) return "Activar sonido de nieve";
     return "Play ambient snow sound";
   }
 
@@ -1227,10 +1230,12 @@
     if (shovelMode) {
       if (l.indexOf("zh") === 0) return "点击底部雪堆铲雪 · 再点放回";
       if (l.indexOf("fr") === 0) return "Cliquez la neige en bas · Échap";
+      if (l.indexOf("es") === 0) return "Haz clic en la nieve abajo · Esc";
       return "Click snowdrift below · Esc to put back";
     }
     if (l.indexOf("zh") === 0) return "拿起铲子铲雪";
     if (l.indexOf("fr") === 0) return "Prendre la pelle à neige";
+    if (l.indexOf("es") === 0) return "Tomar la pala de nieve";
     return "Pick up snow shovel";
   }
 
