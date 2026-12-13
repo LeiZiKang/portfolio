@@ -596,6 +596,12 @@
   var qrToggleBtn = document.getElementById("bump-qr-toggle");
   var qrDrawerEl = document.getElementById("wp-qr-drawer");
   var qrSvgEl = document.getElementById("wp-qr-svg");
+  var walletPillEl = document.getElementById("wallet-iphone-pill");
+  var walletPillOpenBtn = document.getElementById("wallet-pill-open");
+  var walletPillCloseBtn = document.getElementById("wallet-pill-close");
+  var WALLET_PILL_DISMISS_KEY = "portfolio-wallet-hint-dismissed-v1";
+  var WALLET_PILL_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+  var hideWalletReminder = function () {};
 
   if (qrSvgEl) {
     qrSvgEl.innerHTML = '<rect width="31" height="31" fill="#fff"/><path fill="#111" d="' + QR_SVG_PATH + '"/>';
@@ -715,10 +721,12 @@
       bumpArmBtn.setAttribute("aria-pressed", armed ? "true" : "false");
     }
     if (bumpHud) bumpHud.hidden = !armed;
+    if (armed) hideWalletReminder(false);
   }
 
   function openBumpModal(autoTriggerWallet) {
     if (!bumpModal) return;
+    hideWalletReminder(true);
     bumpModal.hidden = false;
     var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
     if (autoTriggerWallet && isIOS) {
@@ -779,5 +787,100 @@
         if (e.key === "Escape" && !bumpModal.hidden) closeBumpModal();
       });
     }
+
+    // ---------- 7b. Restrained iPhone-only Bottom Apple Wallet Reminder Pill ----------
+    (function initWalletIphoneReminder() {
+      if (!walletPillEl) return;
+      var forceHint = sp.get("wallet_hint") === "1";
+      var ua = navigator.userAgent || "";
+      // Match iPhone / iPod strictly (excludes iPad & macOS, since iPadOS has no Wallet passes UI)
+      var isIPhone = /iPhone|iPod/i.test(ua) && !/iPad/i.test(ua);
+      if (!isIPhone && !forceHint) return;
+      if (wantArm || isBumpLink) return;
+
+      if (!forceHint) {
+        try {
+          var dismissedAt = Number(localStorage.getItem(WALLET_PILL_DISMISS_KEY) || "0");
+          if (dismissedAt > 0 && Date.now() - dismissedAt < WALLET_PILL_COOLDOWN_MS) return;
+        } catch (_) {}
+      }
+
+      var pillShown = false;
+      var pillRetired = false;
+      var hideTimer = null;
+
+      function rememberDismissal() {
+        if (forceHint) return;
+        try { localStorage.setItem(WALLET_PILL_DISMISS_KEY, String(Date.now())); } catch (_) {}
+      }
+
+      hideWalletReminder = function (persist) {
+        if (persist) {
+          pillRetired = true;
+          rememberDismissal();
+        }
+        if (!pillShown && walletPillEl.hidden) return;
+        pillShown = false;
+        walletPillEl.classList.remove("is-visible");
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () {
+          if (!pillShown) walletPillEl.hidden = true;
+        }, 380);
+      };
+
+      function showWalletReminder() {
+        if (pillRetired || pillShown) return;
+        if (bumpModal && !bumpModal.hidden) return;
+        if (bumpArmBtn && bumpArmBtn.classList.contains("is-armed")) return;
+        clearTimeout(hideTimer);
+        pillShown = true;
+        walletPillEl.hidden = false;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            if (pillShown) walletPillEl.classList.add("is-visible");
+          });
+        });
+      }
+
+      var footerEl = document.querySelector("footer");
+      function onScrollCheck() {
+        if (pillRetired) {
+          window.removeEventListener("scroll", onScrollCheck);
+          return;
+        }
+        var y = window.scrollY || window.pageYOffset || 0;
+        var nearBottom = false;
+        if (footerEl) {
+          var fr = footerEl.getBoundingClientRect();
+          nearBottom = fr.top < window.innerHeight - 24;
+        }
+        if (nearBottom) {
+          if (pillShown) hideWalletReminder(false);
+          return;
+        }
+        var threshold = forceHint ? 120 : 320;
+        if (y >= threshold && !pillShown) {
+          showWalletReminder();
+        }
+      }
+
+      window.addEventListener("scroll", onScrollCheck, { passive: true });
+      if (forceHint) {
+        setTimeout(function () {
+          if (!pillRetired && !pillShown) showWalletReminder();
+        }, 550);
+      }
+
+      if (walletPillOpenBtn) {
+        walletPillOpenBtn.addEventListener("click", function () {
+          openBumpModal(false);
+        });
+      }
+      if (walletPillCloseBtn) {
+        walletPillCloseBtn.addEventListener("click", function () {
+          hideWalletReminder(true);
+        });
+      }
+    })();
   })();
 })();

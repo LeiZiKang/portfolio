@@ -20,7 +20,7 @@
 <link rel="canonical" href="https://leizikang.github.io/portfolio/">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="styles/main.css?v=6">
+<link rel="stylesheet" href="styles/main.css?v=7">
 </head>
 <body>
 
@@ -1490,6 +1490,23 @@
 
 </main>
 
+<!-- Restrained iPhone-only Bottom Apple Wallet Card Reminder Pill (previewable on desktop via ?wallet_hint=1) -->
+<aside class="wallet-iphone-pill" id="wallet-iphone-pill" role="region" aria-label="Apple Wallet business card" data-aria-label-en="Apple Wallet business card" data-aria-label-fr="Carte de visite Apple Wallet" data-aria-label-zh="Apple 钱包数字名片" hidden>
+  <button type="button" class="wallet-pill-main" id="wallet-pill-open">
+    <span class="wallet-pill-badge" aria-hidden="true">
+      <i class="wallet-pill-band wallet-pill-band--1"></i>
+      <i class="wallet-pill-band wallet-pill-band--2"></i>
+      <span class="wallet-pill-seal">LL.</span>
+    </span>
+    <span class="wallet-pill-text">
+      <strong class="wallet-pill-title" data-en="Save my card to Apple Wallet" data-fr="Ma carte dans Apple Wallet" data-zh="将我的名片存入 Apple 钱包">Save my card to Apple Wallet</strong>
+      <small class="wallet-pill-sub" data-en="3 editions · Tap to preview" data-fr="3 éditions · Aperçu 3D" data-zh="3 款卡面可选 · 点按预览">3 editions · Tap to preview</small>
+    </span>
+    <span class="wallet-pill-cta" data-en="View" data-fr="Voir" data-zh="查看">View</span>
+  </button>
+  <button type="button" class="wallet-pill-close" id="wallet-pill-close" aria-label="Dismiss reminder" data-aria-label-en="Dismiss reminder" data-aria-label-fr="Masquer le rappel" data-aria-label-zh="不再提醒">×</button>
+</aside>
+
 <!-- Head-to-Head Sender Armed HUD (shown only on sender phone when armed via topbar card button or ?arm=1) -->
 <div class="bump-armed-hud" id="bump-armed-hud" hidden>
   <span class="bump-radar-dot" aria-hidden="true"></span>
@@ -1609,7 +1626,7 @@
 
 <script src="scripts/themes-data.js?v=2"></script>
 <script src="scripts/apps-data.js?v=5"></script>
-<script src="scripts/app.js?v=6"></script>
+<script src="scripts/app.js?v=7"></script>
 <script src="scripts/seasonal.js?v=7" defer></script>
 </body>
 </html>
