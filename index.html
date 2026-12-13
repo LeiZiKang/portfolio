@@ -20,7 +20,7 @@
 <link rel="canonical" href="https://leizikang.github.io/portfolio/">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="styles/main.css?v=7">
+<link rel="stylesheet" href="styles/main.css?v=8">
 </head>
 <body>
 
@@ -1536,79 +1536,138 @@
       <button type="button" class="bump-qr-toggle" id="bump-qr-toggle" aria-pressed="false" title="Show scannable QR code">QR</button>
     </div>
 
-    <!-- Interactive 3D Tilt Replica matching 02 (Braun Field), 01 (Apple Card White Ti) & 05 (Metal Code) -->
+    <!-- Interactive Tinder-Style Swipeable 3-Card Stack: 02 (Braun Field), 01 (Apple Card White Ti) & 05 (Metal Code) -->
     <div class="wallet-tilt-stage" id="wallet-tilt-stage">
-      <div class="wallet-pass-preview" id="wallet-pass-card" data-style="02">
-        <div class="wp-sheen" aria-hidden="true"></div>
-        <div class="wp-top">
-          <div class="wp-brand">
-            <span class="wp-seal" id="wp-seal" aria-hidden="true">LL.</span>
-            <div class="wp-brand-txt">
-              <strong id="wp-brand-name">LEVI LEI</strong>
-              <small id="wp-brand-sub">ENG // 2026</small>
-            </div>
-          </div>
-          <div class="wp-status">
-            <small id="wp-status-lbl">STATUS // 01</small>
-            <span>Remote · On-site</span>
-          </div>
-        </div>
+      <div class="wallet-deck-stack" id="wallet-deck-stack">
 
-        <!-- Style 02 Face: Teenage Engineering / Braun Field -->
-        <div class="wp-plate wp-face-02" data-face="02">
-          <div class="wp-te-top"><span class="wp-te-tag">FIELD // REV.08</span><span>SYS: SWIFT 6 / METAL / TS</span></div>
-          <div class="wp-te-body">
-            <div class="wp-te-left">
-              <div class="wp-te-title">IOS, MACOS &amp;<br>FULL-STACK TS.</div>
-              <div class="wp-te-sub">Quiet, reliable native &amp; web systems.</div>
-              <div class="wp-te-cells">
-                <div><small>01 / SHIPPED</small><b class="is-hi">08 APPS</b></div>
-                <div><small>02 / COMM.</small><b>3+ YEARS</b></div>
-                <div><small>03 / ARCH</small><b>ARM64+WEB</b></div>
+        <!-- Card 02: Teenage Engineering / Braun Field -->
+        <div class="wallet-pass-preview" data-card-id="02" data-style="02" data-stack-pos="0">
+          <div class="wp-sheen" aria-hidden="true"></div>
+          <div class="wp-top">
+            <div class="wp-brand">
+              <span class="wp-seal" aria-hidden="true">LL.</span>
+              <div class="wp-brand-txt">
+                <strong>LEVI LEI</strong>
+                <small>ENG // 2026</small>
               </div>
             </div>
-            <div class="wp-te-grille" aria-hidden="true"><i></i></div>
-          </div>
-        </div>
-
-        <!-- Style 01 Face: Apple Card White Titanium -->
-        <div class="wp-plate wp-face-01" data-face="01" hidden>
-          <div class="wp-ti-body">
-            <div>
-              <div class="wp-ti-eye">IOS · MACOS · WATCHOS · TYPESCRIPT</div>
-              <div class="wp-ti-title">Quiet, reliable<br>Apple &amp; web apps.</div>
-              <div class="wp-ti-sub">8 Shipped Apps · 3+ Yrs · UTC+8</div>
+            <div class="wp-status">
+              <small>STATUS // 01</small>
+              <span>Remote · On-site</span>
             </div>
-            <div class="wp-ti-chip" aria-hidden="true"></div>
+          </div>
+          <div class="wp-plate wp-face-02">
+            <div class="wp-te-top"><span class="wp-te-tag">FIELD // REV.08</span><span>SYS: SWIFT 6 / METAL / TS</span></div>
+            <div class="wp-te-body">
+              <div class="wp-te-left">
+                <div class="wp-te-title">IOS, MACOS &amp;<br>FULL-STACK TS.</div>
+                <div class="wp-te-sub">Quiet, reliable native &amp; web systems.</div>
+                <div class="wp-te-cells">
+                  <div><small>01 / SHIPPED</small><b class="is-hi">08 APPS</b></div>
+                  <div><small>02 / COMM.</small><b>3+ YEARS</b></div>
+                  <div><small>03 / ARCH</small><b>ARM64+WEB</b></div>
+                </div>
+              </div>
+              <div class="wp-te-grille" aria-hidden="true"><i></i></div>
+            </div>
+          </div>
+          <div class="wp-grid">
+            <div>
+              <small>DIRECT MAIL</small>
+              <span>levileiwork@outlook.com</span>
+            </div>
+            <div class="wp-right">
+              <small>GITHUB</small>
+              <span>@LeiZiKang</span>
+            </div>
           </div>
         </div>
 
-        <!-- Style 05 Face: Metal Shader & Swift 6 Code -->
-        <div class="wp-plate wp-face-05" data-face="05" hidden>
-          <div class="wp-mt-bar"><i></i><i></i><i></i><span>LeviCard.metal — arm64</span></div>
-          <pre class="wp-mt-code"><b>struct</b> <em>LeviLei</em>: <em>AppleEngineer</em> {
+        <!-- Card 01: Apple Card White Titanium -->
+        <div class="wallet-pass-preview" data-card-id="01" data-style="01" data-stack-pos="1">
+          <div class="wp-sheen" aria-hidden="true"></div>
+          <div class="wp-top">
+            <div class="wp-brand">
+              <span class="wp-seal" aria-hidden="true">L.</span>
+              <div class="wp-brand-txt">
+                <strong>Levi Lei</strong>
+                <small>APPLE TITANIUM</small>
+              </div>
+            </div>
+            <div class="wp-status">
+              <small>OPEN TO ROLES</small>
+              <span>Remote · On-site</span>
+            </div>
+          </div>
+          <div class="wp-plate wp-face-01">
+            <div class="wp-ti-body">
+              <div>
+                <div class="wp-ti-eye">IOS · MACOS · WATCHOS · TYPESCRIPT</div>
+                <div class="wp-ti-title">Quiet, reliable<br>Apple &amp; web apps.</div>
+                <div class="wp-ti-sub">8 Shipped Apps · 3+ Yrs · UTC+8</div>
+              </div>
+              <div class="wp-ti-chip" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="wp-grid">
+            <div>
+              <small>DIRECT CONTACT</small>
+              <span>levileiwork@outlook.com</span>
+            </div>
+            <div class="wp-right">
+              <small>GITHUB</small>
+              <span>@LeiZiKang</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 05: Metal Shader & Swift 6 Code -->
+        <div class="wallet-pass-preview" data-card-id="05" data-style="05" data-stack-pos="2">
+          <div class="wp-sheen" aria-hidden="true"></div>
+          <div class="wp-top">
+            <div class="wp-brand">
+              <span class="wp-seal" aria-hidden="true">&gt;_</span>
+              <div class="wp-brand-txt">
+                <strong>LEVI LEI</strong>
+                <small>~/apple-web</small>
+              </div>
+            </div>
+            <div class="wp-status">
+              <small>OPEN TO ROLES</small>
+              <span>Remote · On-site</span>
+            </div>
+          </div>
+          <div class="wp-plate wp-face-05">
+            <div class="wp-mt-bar"><i></i><i></i><i></i><span>LeviCard.metal — arm64</span></div>
+            <pre class="wp-mt-code"><b>struct</b> <em>LeviLei</em>: <em>AppleEngineer</em> {
   <b>let</b> stack = [<u>"Swift 6"</u>, <u>"Metal"</u>, <u>"TS"</u>]
   <b>let</b> shippedApps = 8 <span>// macOS · iOS</span>
   <b>let</b> timezone = <u>"UTC+8 · Global"</u>
 }</pre>
+          </div>
+          <div class="wp-grid">
+            <div>
+              <small>STDIN / EMAIL</small>
+              <span>levileiwork@outlook.com</span>
+            </div>
+            <div class="wp-right">
+              <small>GIT REMOTE</small>
+              <span>@LeiZiKang</span>
+            </div>
+          </div>
         </div>
 
         <!-- Optional On-Demand Scannable QR Overlay (for Android face-to-face scan) -->
         <div class="wp-qr-drawer" id="wp-qr-drawer" hidden>
-          <svg id="wp-qr-svg" viewBox="0 0 31 31" width="136" height="136" shape-rendering="crispEdges" aria-label="QR code to leizikang.github.io/portfolio"></svg>
+          <svg id="wp-qr-svg" viewBox="0 0 31 31" width="144" height="144" shape-rendering="crispEdges" aria-label="QR code to leizikang.github.io/portfolio"></svg>
           <small>leizikang.github.io/portfolio</small>
         </div>
 
-        <div class="wp-grid">
-          <div>
-            <small id="wp-sec1-lbl">DIRECT MAIL</small>
-            <span>levileiwork@outlook.com</span>
-          </div>
-          <div class="wp-right">
-            <small id="wp-sec2-lbl">GITHUB</small>
-            <span>@LeiZiKang</span>
-          </div>
-        </div>
+      </div>
+      <div class="wallet-swipe-hint" id="wallet-swipe-hint">
+        <span aria-hidden="true">←</span>
+        <span data-en="Swipe card left or right to switch" data-fr="Glissez la carte pour changer de style" data-zh="左右滑动名片切换款式">Swipe card left or right to switch</span>
+        <span aria-hidden="true">→</span>
       </div>
     </div>
 
@@ -1626,7 +1685,7 @@
 
 <script src="scripts/themes-data.js?v=2"></script>
 <script src="scripts/apps-data.js?v=5"></script>
-<script src="scripts/app.js?v=7"></script>
+<script src="scripts/app.js?v=8"></script>
 <script src="scripts/seasonal.js?v=7" defer></script>
 </body>
 </html>

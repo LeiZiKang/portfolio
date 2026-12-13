@@ -584,6 +584,7 @@
   };
   var QR_SVG_PATH = "M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM26 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM29 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM28 16h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM1 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM27 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM1 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM1 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1z";
 
+  var CARD_ORDER = ["02", "01", "05"];
   var selectedCardId = "02";
   var bumpArmBtn = document.getElementById("bump-arm-btn");
   var bumpHud = document.getElementById("bump-armed-hud");
@@ -592,7 +593,9 @@
   var bumpModal = document.getElementById("bump-modal");
   var bumpCloseBtn = document.getElementById("bump-sheet-close");
   var bumpAddWalletLink = document.getElementById("bump-add-wallet");
-  var passCardEl = document.getElementById("wallet-pass-card");
+  var deckStackEl = document.getElementById("wallet-deck-stack");
+  var deckCards = deckStackEl ? Array.prototype.slice.call(deckStackEl.querySelectorAll(".wallet-pass-preview[data-card-id]")) : [];
+  var swipeHintEl = document.getElementById("wallet-swipe-hint");
   var qrToggleBtn = document.getElementById("bump-qr-toggle");
   var qrDrawerEl = document.getElementById("wp-qr-drawer");
   var qrSvgEl = document.getElementById("wp-qr-svg");
@@ -602,9 +605,54 @@
   var WALLET_PILL_DISMISS_KEY = "portfolio-wallet-hint-dismissed-v1";
   var WALLET_PILL_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
   var hideWalletReminder = function () {};
+  var isSwipingTransition = false;
 
   if (qrSvgEl) {
     qrSvgEl.innerHTML = '<rect width="31" height="31" fill="#fff"/><path fill="#111" d="' + QR_SVG_PATH + '"/>';
+  }
+
+  function getCardEl(id) {
+    for (var i = 0; i < deckCards.length; i++) {
+      if (deckCards[i].getAttribute("data-card-id") === id) return deckCards[i];
+    }
+    return null;
+  }
+
+  function resetCardInlineMotion(card) {
+    if (!card) return;
+    card.classList.remove("is-dragging", "is-flying-out");
+    card.style.removeProperty("--dx");
+    card.style.removeProperty("--dy");
+    card.style.removeProperty("--rot");
+    card.style.removeProperty("--rx");
+    card.style.removeProperty("--ry");
+    card.style.setProperty("--gx", "52%");
+    card.style.setProperty("--gy", "35%");
+  }
+
+  function layoutDeckStack(activeId) {
+    var idx = CARD_ORDER.indexOf(activeId);
+    if (idx === -1) idx = 0;
+    if (deckStackEl) {
+      deckStackEl.classList.remove("is-dragging");
+      deckStackEl.style.setProperty("--drag-p", "0");
+    }
+    deckCards.forEach(function (card) {
+      var cId = card.getAttribute("data-card-id");
+      var cIdx = CARD_ORDER.indexOf(cId);
+      var pos = (cIdx - idx + CARD_ORDER.length) % CARD_ORDER.length;
+      resetCardInlineMotion(card);
+      card.setAttribute("data-stack-pos", String(pos));
+      card.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
+    });
+  }
+
+  function setQrOpen(showQr) {
+    if (!qrDrawerEl || !qrToggleBtn) return;
+    qrDrawerEl.hidden = !showQr;
+    qrToggleBtn.setAttribute("aria-pressed", showQr ? "true" : "false");
+    if (deckStackEl) deckStackEl.classList.toggle("is-qr-open", showQr);
+    if (swipeHintEl) swipeHintEl.hidden = showQr;
   }
 
   function applyCardStyle(id) {
@@ -614,48 +662,68 @@
     document.querySelectorAll("[data-card-pick]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.getAttribute("data-card-pick") === code);
     });
-    if (passCardEl) {
-      passCardEl.setAttribute("data-style", code);
-      passCardEl.querySelectorAll("[data-face]").forEach(function (face) {
-        face.hidden = !(qrDrawerEl && qrDrawerEl.hidden) || face.getAttribute("data-face") !== code;
-      });
-    }
-    var setTxt = function (elId, val) {
-      var el = document.getElementById(elId);
-      if (el) el.textContent = val;
-    };
-    setTxt("wp-seal", meta.seal);
-    setTxt("wp-brand-name", meta.name);
-    setTxt("wp-brand-sub", meta.sub);
-    setTxt("wp-status-lbl", meta.statusLbl);
-    setTxt("wp-sec1-lbl", meta.sec1Lbl);
-    setTxt("wp-sec2-lbl", meta.sec2Lbl);
+    layoutDeckStack(code);
     if (bumpAddWalletLink) bumpAddWalletLink.href = meta.url;
     if (bumpArmBtn && bumpArmBtn.classList.contains("is-armed")) {
       setBumpUrlParam(true);
     }
   }
 
+  function swipeAdvanceCard(direction, startDx, startDy) {
+    // direction: -1 (swiped left -> next card) or +1 (swiped right -> next card in Tinder stack, or previous if desired;
+    // in a 3-card Tinder stack, flinging the top card either left or right peels it off to reveal stack-pos 1!)
+    if (isSwipingTransition) return;
+    var topCard = getCardEl(selectedCardId);
+    var curIdx = CARD_ORDER.indexOf(selectedCardId);
+    var nextId = CARD_ORDER[(curIdx + 1) % CARD_ORDER.length];
+    if (!topCard || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      applyCardStyle(nextId);
+      return;
+    }
+    isSwipingTransition = true;
+    var flyDir = direction >= 0 ? 1 : -1;
+    var throwX = flyDir * Math.max(360, (topCard.offsetWidth || 320) * 1.18);
+    var throwY = (startDy || 0) * 1.15 + 14;
+    var throwRot = flyDir * 17;
+
+    if (deckStackEl) {
+      deckStackEl.classList.remove("is-dragging");
+      deckStackEl.style.setProperty("--drag-p", "1");
+    }
+    topCard.classList.remove("is-dragging");
+    topCard.classList.add("is-flying-out");
+    topCard.style.setProperty("--dx", throwX.toFixed(1) + "px");
+    topCard.style.setProperty("--dy", throwY.toFixed(1) + "px");
+    topCard.style.setProperty("--rot", throwRot.toFixed(1) + "deg");
+    if (swipeHintEl) swipeHintEl.classList.add("is-muted");
+
+    // Pre-highlight destination pill & link immediately so UI feels snappy
+    document.querySelectorAll("[data-card-pick]").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-card-pick") === nextId);
+    });
+    if (bumpAddWalletLink) bumpAddWalletLink.href = CARD_DECK[nextId].url;
+
+    setTimeout(function () {
+      isSwipingTransition = false;
+      applyCardStyle(nextId);
+    }, 255);
+  }
+
   document.querySelectorAll("[data-card-pick]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      if (qrDrawerEl && !qrDrawerEl.hidden && qrToggleBtn) {
-        qrDrawerEl.hidden = true;
-        qrToggleBtn.setAttribute("aria-pressed", "false");
+      if (isSwipingTransition) return;
+      if (qrDrawerEl && !qrDrawerEl.hidden) {
+        setQrOpen(false);
       }
-      applyCardStyle(btn.getAttribute("data-card-pick"));
+      var targetId = btn.getAttribute("data-card-pick");
+      if (targetId === selectedCardId) return;
+      applyCardStyle(targetId);
     });
   });
 
   if (qrToggleBtn && qrDrawerEl) {
     qrToggleBtn.addEventListener("click", function () {
-      var showQr = qrDrawerEl.hidden;
-      qrDrawerEl.hidden = !showQr;
-      qrToggleBtn.setAttribute("aria-pressed", showQr ? "true" : "false");
-      if (passCardEl) {
-        passCardEl.querySelectorAll("[data-face]").forEach(function (face) {
-          face.hidden = showQr || face.getAttribute("data-face") !== selectedCardId;
-        });
-      }
+      setQrOpen(qrDrawerEl.hidden);
     });
   }
 
@@ -668,31 +736,146 @@
     });
   });
 
-  if (passCardEl) {
-    var updateCardTilt = function (clientX, clientY) {
-      var r = passCardEl.getBoundingClientRect();
+  // Tinder-style horizontal drag / swipe + subtle 3D hover sheen on the active top card
+  if (deckStackEl && deckCards.length) {
+    var dragState = null;
+
+    var updateHoverTilt = function (clientX, clientY) {
+      if (dragState || isSwipingTransition) return;
+      var topCard = getCardEl(selectedCardId);
+      if (!topCard) return;
+      var r = topCard.getBoundingClientRect();
       if (!r.width || !r.height) return;
       var nx = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
       var ny = Math.max(0, Math.min(1, (clientY - r.top) / r.height));
-      var ry = ((nx - 0.5) * 16).toFixed(2) + "deg";
-      var rx = ((0.5 - ny) * 13).toFixed(2) + "deg";
-      passCardEl.style.setProperty("--rx", rx);
-      passCardEl.style.setProperty("--ry", ry);
-      passCardEl.style.setProperty("--gx", (nx * 100).toFixed(1) + "%");
-      passCardEl.style.setProperty("--gy", (ny * 100).toFixed(1) + "%");
+      topCard.style.setProperty("--ry", ((nx - 0.5) * 14).toFixed(2) + "deg");
+      topCard.style.setProperty("--rx", ((0.5 - ny) * 11).toFixed(2) + "deg");
+      topCard.style.setProperty("--gx", (nx * 100).toFixed(1) + "%");
+      topCard.style.setProperty("--gy", (ny * 100).toFixed(1) + "%");
     };
-    var resetCardTilt = function () {
-      passCardEl.style.setProperty("--rx", "0deg");
-      passCardEl.style.setProperty("--ry", "0deg");
-      passCardEl.style.setProperty("--gx", "52%");
-      passCardEl.style.setProperty("--gy", "35%");
+
+    var resetHoverTilt = function () {
+      if (dragState || isSwipingTransition) return;
+      var topCard = getCardEl(selectedCardId);
+      if (!topCard) return;
+      topCard.style.setProperty("--rx", "0deg");
+      topCard.style.setProperty("--ry", "0deg");
+      topCard.style.setProperty("--gx", "52%");
+      topCard.style.setProperty("--gy", "35%");
     };
-    passCardEl.addEventListener("pointermove", function (e) { updateCardTilt(e.clientX, e.clientY); });
-    passCardEl.addEventListener("pointerleave", resetCardTilt);
-    passCardEl.addEventListener("touchmove", function (e) {
-      if (e.touches && e.touches[0]) updateCardTilt(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-    passCardEl.addEventListener("touchend", resetCardTilt);
+
+    deckStackEl.addEventListener("pointerdown", function (e) {
+      if (isSwipingTransition) return;
+      if (qrDrawerEl && !qrDrawerEl.hidden) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      var topCard = getCardEl(selectedCardId);
+      if (!topCard || !topCard.contains(e.target)) return;
+
+      var rect = topCard.getBoundingClientRect();
+      dragState = {
+        pointerId: e.pointerId,
+        card: topCard,
+        width: rect.width || 320,
+        height: rect.height || 200,
+        startX: e.clientX,
+        startY: e.clientY,
+        lastX: e.clientX,
+        lastTime: Date.now(),
+        vx: 0,
+        dx: 0,
+        dy: 0,
+        lockedAxis: null // "x" | "y" | null
+      };
+      // Pivot twist direction subtly depends on whether finger grabs upper or lower half (classic Tinder feel)
+      dragState.grabSign = (e.clientY - rect.top) > (rect.height * 0.62) ? -0.72 : 1;
+      try { topCard.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    deckStackEl.addEventListener("pointermove", function (e) {
+      if (!dragState) {
+        if (e.pointerType === "mouse") updateHoverTilt(e.clientX, e.clientY);
+        return;
+      }
+      if (e.pointerId !== dragState.pointerId) return;
+
+      var dx = e.clientX - dragState.startX;
+      var dy = e.clientY - dragState.startY;
+
+      if (!dragState.lockedAxis) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        if (e.pointerType !== "mouse" && Math.abs(dy) > Math.abs(dx) * 1.25) {
+          // User is scrolling vertically; release horizontal swipe capture
+          try { dragState.card.releasePointerCapture(e.pointerId); } catch (_) {}
+          dragState = null;
+          return;
+        }
+        dragState.lockedAxis = "x";
+        dragState.card.classList.add("is-dragging");
+        deckStackEl.classList.add("is-dragging");
+        dragState.card.style.setProperty("--rx", "0deg");
+        dragState.card.style.setProperty("--ry", "0deg");
+      }
+
+      var now = Date.now();
+      var dt = Math.max(1, now - dragState.lastTime);
+      dragState.vx = (e.clientX - dragState.lastX) / dt; // px/ms
+      dragState.lastX = e.clientX;
+      dragState.lastTime = now;
+      dragState.dx = dx;
+      dragState.dy = dy * 0.24;
+
+      var rot = (dx / dragState.width) * 15 * dragState.grabSign;
+      var progress = Math.min(1, Math.abs(dx) / (dragState.width * 0.34));
+      var sheenX = Math.max(0, Math.min(100, 50 + (dx / dragState.width) * 45));
+
+      dragState.card.style.setProperty("--dx", dx.toFixed(1) + "px");
+      dragState.card.style.setProperty("--dy", dragState.dy.toFixed(1) + "px");
+      dragState.card.style.setProperty("--rot", rot.toFixed(2) + "deg");
+      dragState.card.style.setProperty("--gx", sheenX.toFixed(1) + "%");
+      deckStackEl.style.setProperty("--drag-p", progress.toFixed(3));
+    });
+
+    var finishDrag = function (e, cancelled) {
+      if (!dragState || (e && e.pointerId !== dragState.pointerId)) return;
+      var st = dragState;
+      dragState = null;
+      try { st.card.releasePointerCapture(st.pointerId); } catch (_) {}
+
+      if (!st.lockedAxis) return;
+
+      var distThreshold = Math.min(92, st.width * 0.25);
+      var flickCommit = Math.abs(st.vx) > 0.48 && Math.abs(st.dx) > 26;
+      var shouldSwipe = !cancelled && (Math.abs(st.dx) >= distThreshold || flickCommit);
+
+      if (shouldSwipe) {
+        var dir = st.dx !== 0 ? (st.dx > 0 ? 1 : -1) : (st.vx >= 0 ? 1 : -1);
+        swipeAdvanceCard(dir, st.dx, st.dy);
+      } else {
+        // Spring back cleanly to center
+        deckStackEl.classList.remove("is-dragging");
+        deckStackEl.style.setProperty("--drag-p", "0");
+        resetCardInlineMotion(st.card);
+      }
+    };
+
+    deckStackEl.addEventListener("pointerup", function (e) { finishDrag(e, false); });
+    deckStackEl.addEventListener("pointercancel", function (e) { finishDrag(e, true); });
+    deckStackEl.addEventListener("pointerleave", function (e) {
+      if (!dragState && e.pointerType === "mouse") resetHoverTilt();
+    });
+
+    // Keyboard Left / Right arrow support when modal is open
+    window.addEventListener("keydown", function (e) {
+      if (!bumpModal || bumpModal.hidden || isSwipingTransition) return;
+      if (qrDrawerEl && !qrDrawerEl.hidden) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        swipeAdvanceCard(-1, 0, 0);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        swipeAdvanceCard(1, 0, 0);
+      }
+    });
   }
 
   function setBumpUrlParam(on) {
