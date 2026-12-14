@@ -1,10 +1,10 @@
 {
   "$comment": "Shared human + AI 52-week daily build heatmap. Autonomously curated & privacy-filtered (Option C: public / tech_redacted / stealth) by Antigravity (Gemini). Synced inline into index.html via `node scripts/sync-activity.mjs`.",
   "schemaVersion": 2,
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-14",
   "windowWeeks": 52,
-  "windowStart": "2025-12-07",
-  "windowEnd": "2026-12-11",
+  "windowStart": "2025-12-14",
+  "windowEnd": "2026-12-14",
   "curator": "Antigravity · Gemini 4",
   "statusNote": {
     "en": "52-week daily build log · Curated & privacy-filtered by Antigravity (Gemini)",
@@ -13,6 +13,57 @@
     "zh": "近 52 周每日构建热力图 · 由 Antigravity (Gemini) 自主归纳与三级隐私脱敏"
   },
   "days": [
+    {
+      "date": "2026-12-14",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Portfolio · WebGL Winter",
+        "fr": "Portfolio · Hiver WebGL",
+        "es": "Portafolio · Invierno WebGL",
+        "zh": "电子名片 · WebGL 冬景"
+      },
+      "summary": {
+        "en": "Upgraded the portfolio's Christmas snow scene and redesigned its deep snowdrift aesthetics, alongside ongoing stealth R&D.",
+        "fr": "Amélioration de la scène de neige de Noël et refonte esthétique des congères profondes sur le portfolio, en parallèle de travaux de R&D confidentielle.",
+        "es": "Mejoré la escena navideña de nieve y rediseñé la estética de los bancos de nieve en el portafolio, junto con avances continuos de I+D confidencial.",
+        "zh": "升级个人电子名片圣诞冬夜雪景渲染与深层积雪视觉效果，并持续推进私密研发。"
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Portfolio · Apple Wallet · i18n",
+        "fr": "Portfolio · Apple Wallet · i18n",
+        "es": "Portafolio · Apple Wallet · i18n",
+        "zh": "电子名片 · Apple 钱包 · 多语言"
+      },
+      "summary": {
+        "en": "Added full Spanish (ES) localization alongside EN/FR/ZH across the portfolio, and built a horizontal swipe stack with an iPhone bottom reminder pill for the 3-style Apple Wallet deck.",
+        "fr": "Ajout de la localisation complète en espagnol (ES) aux côtés de EN/FR/ZH sur le portfolio, et création d'une pile balayable avec pilule de rappel iPhone pour les 3 cartes Apple Wallet.",
+        "es": "Añadí localización completa en español (ES) junto a EN/FR/ZH en todo el portafolio, y construí una pila deslizable con píldora inferior de recordatorio en iPhone para la baraja de 3 tarjetas Apple Wallet.",
+        "zh": "为个人电子名片补齐完整的西班牙语（ES）四语本地化，并为三款 Apple Wallet 名片新增横向滑动叠卡与 iPhone 底部轻提示胶囊。"
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Portfolio · Stealth R&D",
+        "fr": "Portfolio · R&D confidentielle",
+        "es": "Portafolio · I+D confidencial",
+        "zh": "作品集 · 私密研发"
+      },
+      "summary": {
+        "en": "Synced the public portfolio showcase across 8 shipped apps and 7 open-source tools, alongside an intensive stealth R&D sprint.",
+        "fr": "Synchronisation de la vitrine publique du portfolio (8 applications et 7 outils open source), en parallèle d'un sprint intensif de R&D confidentielle.",
+        "es": "Sincronicé el catálogo público del portafolio (8 apps publicadas y 7 herramientas open source), junto con un intenso sprint de I+D confidencial.",
+        "zh": "同步更新个人作品集公开目录（覆盖 8 款已发布应用与 7 个开源项目），并高强度推进私密研发。"
+      }
+    },
     {
       "date": "2026-12-11",
       "level": 4,
