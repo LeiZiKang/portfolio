@@ -2,8 +2,119 @@
 // APPS_DATA:START
 var APPS_DATA = [
   {
-    "id": "linger",
+    "id": "readout",
     "num": "01",
+    "tier": "commercial",
+    "kind": "app",
+    "domain": "health",
+    "platforms": [
+      "iOS",
+      "watchOS"
+    ],
+    "distribution": [
+      "app_store"
+    ],
+    "name": {
+      "en": "Readout",
+      "fr": "Readout",
+      "es": "Readout",
+      "zh": "Readout 读数"
+    },
+    "cat": {
+      "en": "iOS · watchOS",
+      "fr": "iOS · watchOS",
+      "es": "iOS · watchOS",
+      "zh": "iOS · watchOS"
+    },
+    "tag": {
+      "en": "HRV, Resting HR & Bateman caffeine telemetry · 5 themes + Metal",
+      "fr": "Télémétrie VFC, FC au repos & caféine Bateman · 5 thèmes + Metal",
+      "es": "Telemetría VFC, FC en reposo y cafeína Bateman · 5 temas + Metal",
+      "zh": "HRV、静息心率与 Bateman 咖啡因遥测 · 5 套性格 + Metal"
+    },
+    "year": "2026",
+    "meta": {
+      "en": "v1.1 · iOS 26+ & watchOS 26+ · App Store · 14-day trial · 100% on-device",
+      "fr": "v1.1 · iOS 26+ & watchOS 26+ · App Store · Essai 14 jours · 100 % local",
+      "es": "v1.1 · iOS 26+ y watchOS 26+ · App Store · Prueba 14 días · 100 % local",
+      "zh": "v1.1 · iOS 26+ & watchOS 26+ · App Store · 14 天免费试用 · 100% 纯本机"
+    },
+    "icon": "assets/icons/readout.png",
+    "img": "assets/readout.jpg",
+    "alt": {
+      "en": "Readout iPhone screens showing Instrument baseline ticket, Flying Lap telemetry, and Metal Wet Grid launch",
+      "fr": "Écrans iPhone de Readout montrant le ticket VFC Instrument, le thème Flying Lap et le départ sous la pluie Metal Wet Grid",
+      "es": "Pantallas de Readout en iPhone con el ticket VFC Instrument, telemetría Flying Lap y salida bajo lluvia Metal Wet Grid",
+      "zh": "Readout 读数 iPhone 界面：仪表主题基线状态票、飞驰圈碳纤遥测与 Metal 湿地发车仪式"
+    },
+    "desc": {
+      "en": "Glanceable autonomic & caffeine telemetry for iPhone and Apple Watch. Pairs your HRV and Resting Heart Rate against a transparent 7-day personal baseline (no opaque 0–100 scores) alongside live Bateman caffeine decay and bedtime <50 mg clearance—across a 2-slot Watch app, Lock Screen liquid tank, all-volume Dynamic Island, horizontal OLED Desk Mode, and 5 switchable personalities.",
+      "fr": "Télémétrie VFC et caféine d'un coup d'œil pour iPhone et Apple Watch. Compare votre VFC et fréquence cardiaque au repos à votre référence personnelle transparente sur 7 jours (sans score opaque sur 100) avec courbe pharmacocinétique de Bateman et seuil sommeil < 50 mg — sur Watch à 2 emplacements, écran verrouillé, Dynamic Island, mode bureau OLED et 5 thèmes.",
+      "es": "Telemetría autonómica y de cafeína de un vistazo para iPhone y Apple Watch. Compara tu VFC y frecuencia cardíaca en reposo frente a tu línea base personal transparente de 7 días (sin puntuaciones opacas de 0 a 100) junto con la curva Bateman de cafeína activa y el corte nocturno < 50 mg, en Watch de 2 ranuras, pantalla bloqueada, Dynamic Island, modo escritorio OLED y 5 personalidades.",
+      "zh": "面向 iPhone 与 Apple Watch 的一眼式生理与咖啡因读数伴侣。拒绝黑盒 0–100 评分，用透明的个人 7 日基线对照恢复 HRV 与静息心率，配合 Bateman 双速率咖啡因代谢曲线与睡前 <50 mg 回落时刻——覆盖双槽手表端、锁屏液位水箱、全体积灵动岛、横屏 OLED 工位模式及 5 套一键快切性格主题。"
+    },
+    "tech": [
+      "Swift 6.2",
+      "SwiftUI",
+      "HealthKit",
+      "Metal",
+      "ActivityKit",
+      "WatchKit",
+      "WidgetKit",
+      "StoreKit 2"
+    ],
+    "notes": {
+      "en": [
+        "Powered by the open-source CaffeineKinetics two-rate Bateman absorption/elimination engine (~47 min peak + CYP1A2 clearance) with interactive 3D card flip, CoreHaptics curve scrubbing, and transparent 4-tier 7-day personal HRV/RHR baseline rules.",
+        "100% on-device, read-only HealthKit architecture with zero accounts, zero servers, and zero analytics SDKs (App Store Privacy Label: Data Not Collected)—featuring 5 personalities including Flying Lap's 5.4-second custom Metal wet-grid overtake launch."
+      ],
+      "fr": [
+        "Propulsé par le moteur open source CaffeineKinetics à double cinétique de Bateman (pic ~47 min + élimination CYP1A2) avec retournement 3D interactif, balayage haptique CoreHaptics et règles transparentes sur 7 jours pour VFC/FCR.",
+        "Architecture HealthKit 100 % locale en lecture seule, sans compte, sans serveur ni SDK analytique (étiquette confidentialité : Données non collectées), avec 5 thèmes dont le départ sous la pluie Metal de 5,4 s de Flying Lap."
+      ],
+      "es": [
+        "Impulsado por el motor open source CaffeineKinetics de absorción y eliminación Bateman de dos tasas (pico ~47 min + aclaramiento CYP1A2) con giro 3D interactivo, recorrido háptico CoreHaptics y reglas transparentes de 7 días para VFC/FCR.",
+        "Arquitectura HealthKit 100 % local y de solo lectura, sin cuentas, sin servidores ni SDK de analítica (etiqueta de privacidad: Datos no recopilados), con 5 personalidades incluido el lanzamiento Metal bajo lluvia de 5,4 s en Flying Lap."
+      ],
+      "zh": [
+        "底层搭载自研开源的 CaffeineKinetics 双速率 Bateman 药代动力学引擎（约 47 分钟吸收达峰 + CYP1A2 消除半衰期），支持自然物理 3D 翻卡、CoreHaptics 曲线横滑刻度震感与透明四档 7 日个人 HRV/静息心率基线判定。",
+        "坚持 100% 纯本机只读 HealthKit 架构：零账号、零服务器、零统计 SDK（App Store 隐私标签：未收集数据），内置从克制仪表、牛马打工人到搭载 5.4 秒自定义 Metal 暴雨超车发车仪式的飞驰圈等 5 套性格主题。"
+      ]
+    },
+    "links": [
+      {
+        "label": {
+          "en": "Website & live lab ↗",
+          "fr": "Site & labo interactif ↗",
+          "es": "Sitio web y laboratorio ↗",
+          "zh": "官网与交互实验室 ↗"
+        },
+        "href": "https://readout.levicraft.app/",
+        "primary": true
+      },
+      {
+        "label": {
+          "en": "iOS & watchOS App Store ↗",
+          "fr": "App Store iOS & watchOS ↗",
+          "es": "App Store iOS y watchOS ↗",
+          "zh": "iOS / watchOS App Store ↗"
+        },
+        "href": "https://apps.apple.com/us/app/readout-hrv-heart/id6841541140"
+      },
+      {
+        "label": {
+          "en": "CaffeineKinetics (MIT) ↗",
+          "fr": "CaffeineKinetics (MIT) ↗",
+          "es": "CaffeineKinetics (MIT) ↗",
+          "zh": "开源代谢引擎 (MIT) ↗"
+        },
+        "href": "https://github.com/LeiZiKang/CaffeineKinetics"
+      }
+    ]
+  },
+  {
+    "id": "linger",
+    "num": "02",
     "tier": "commercial",
     "kind": "app",
     "domain": "media",
@@ -121,8 +232,8 @@ var APPS_DATA = [
     ]
   },
   {
-    "id": "readout",
-    "num": "02",
+    "id": "moontide",
+    "num": "03",
     "tier": "commercial",
     "kind": "app",
     "domain": "health",
@@ -134,106 +245,95 @@ var APPS_DATA = [
       "app_store"
     ],
     "name": {
-      "en": "Readout",
-      "fr": "Readout",
-      "es": "Readout",
-      "zh": "Readout 读数"
+      "en": "Moontide",
+      "zh": "Moontide 月汐",
+      "fr": "Moontide",
+      "es": "Moontide"
     },
     "cat": {
       "en": "iOS · watchOS",
+      "zh": "iOS · watchOS",
       "fr": "iOS · watchOS",
-      "es": "iOS · watchOS",
-      "zh": "iOS · watchOS"
+      "es": "iOS · watchOS"
     },
     "tag": {
-      "en": "HRV, Resting HR & Bateman caffeine telemetry · 5 themes + Metal",
-      "fr": "Télémétrie VFC, FC au repos & caféine Bateman · 5 thèmes + Metal",
-      "es": "Telemetría VFC, FC en reposo y cafeína Bateman · 5 temas + Metal",
-      "zh": "HRV、静息心率与 Bateman 咖啡因遥测 · 5 套性格 + Metal"
+      "en": "Privacy-first period companion · Live Activities · Apple Watch",
+      "zh": "隐私优先的经期陪伴 · 灵动岛实时活动 · Apple Watch",
+      "fr": "Suivi de cycle respectueux de la vie privée · Live Activities · Apple Watch",
+      "es": "Seguimiento de ciclo con privacidad · Live Activities · Apple Watch"
     },
     "year": "2026",
     "meta": {
-      "en": "v1.1 · iOS 26+ & watchOS 26+ · App Store · 14-day trial · 100% on-device",
-      "fr": "v1.1 · iOS 26+ & watchOS 26+ · App Store · Essai 14 jours · 100 % local",
-      "es": "v1.1 · iOS 26+ y watchOS 26+ · App Store · Prueba 14 días · 100 % local",
-      "zh": "v1.1 · iOS 26+ & watchOS 26+ · App Store · 14 天免费试用 · 100% 纯本机"
+      "en": "v1.0 · iOS & watchOS · App Store · On-device Apple Health",
+      "zh": "v1.0 · iOS & watchOS · App Store · 纯本地 Apple Health 同步",
+      "fr": "v1.0 · iOS & watchOS · App Store · Apple Santé en local",
+      "es": "v1.0 · iOS y watchOS · App Store · Apple Salud en el dispositivo"
     },
-    "icon": "assets/icons/readout.png",
-    "img": "assets/readout.jpg",
+    "icon": "assets/icons/moontide.png",
+    "img": "assets/moontide.jpg",
     "alt": {
-      "en": "Readout iPhone screens showing Instrument baseline ticket, Flying Lap telemetry, and Metal Wet Grid launch",
-      "fr": "Écrans iPhone de Readout montrant le ticket VFC Instrument, le thème Flying Lap et le départ sous la pluie Metal Wet Grid",
-      "es": "Pantallas de Readout en iPhone con el ticket VFC Instrument, telemetría Flying Lap y salida bajo lluvia Metal Wet Grid",
-      "zh": "Readout 读数 iPhone 界面：仪表主题基线状态票、飞驰圈碳纤遥测与 Metal 湿地发车仪式"
+      "en": "Moontide iPhone check-in, cycle insights, and Apple Watch screens",
+      "zh": "Moontide 月汐 iPhone 今日卡片、周期洞察与 Apple Watch 界面",
+      "fr": "Écrans Moontide sur iPhone et Apple Watch",
+      "es": "Pantallas de Moontide en iPhone y Apple Watch"
     },
     "desc": {
-      "en": "Glanceable autonomic & caffeine telemetry for iPhone and Apple Watch. Pairs your HRV and Resting Heart Rate against a transparent 7-day personal baseline (no opaque 0–100 scores) alongside live Bateman caffeine decay and bedtime <50 mg clearance—across a 2-slot Watch app, Lock Screen liquid tank, all-volume Dynamic Island, horizontal OLED Desk Mode, and 5 switchable personalities.",
-      "fr": "Télémétrie VFC et caféine d'un coup d'œil pour iPhone et Apple Watch. Compare votre VFC et fréquence cardiaque au repos à votre référence personnelle transparente sur 7 jours (sans score opaque sur 100) avec courbe pharmacocinétique de Bateman et seuil sommeil < 50 mg — sur Watch à 2 emplacements, écran verrouillé, Dynamic Island, mode bureau OLED et 5 thèmes.",
-      "es": "Telemetría autonómica y de cafeína de un vistazo para iPhone y Apple Watch. Compara tu VFC y frecuencia cardíaca en reposo frente a tu línea base personal transparente de 7 días (sin puntuaciones opacas de 0 a 100) junto con la curva Bateman de cafeína activa y el corte nocturno < 50 mg, en Watch de 2 ranuras, pantalla bloqueada, Dynamic Island, modo escritorio OLED y 5 personalidades.",
-      "zh": "面向 iPhone 与 Apple Watch 的一眼式生理与咖啡因读数伴侣。拒绝黑盒 0–100 评分，用透明的个人 7 日基线对照恢复 HRV 与静息心率，配合 Bateman 双速率咖啡因代谢曲线与睡前 <50 mg 回落时刻——覆盖双槽手表端、锁屏液位水箱、全体积灵动岛、横屏 OLED 工位模式及 5 套一键快切性格主题。"
+      "en": "Warm, privacy-first cycle logging companion for iPhone and Apple Watch. Plans gentle on-device check-ins near predicted dates so a single tap on the Dynamic Island, Lock Screen Live Activity, or Apple Watch logs straight to Apple Health.",
+      "zh": "面向 iPhone 与 Apple Watch 的温和、隐私优先经期记录伴侣。预测期临近时在灵动岛、锁屏实时活动或手表上轻点即可完成记录，数据直接保存在本地 Apple Health，无账号、无云端上传。",
+      "fr": "Compagnon de suivi de cycle doux et 100 % privé pour iPhone et Apple Watch. Planifie des check-ins discrets à l'approche des dates prévues : un simple tap sur la Dynamic Island, l'écran verrouillé ou l'Apple Watch enregistre directement dans Apple Santé.",
+      "es": "Compañero cálido y 100 % privado para registrar tu ciclo en iPhone y Apple Watch. Programa recordatorios discretos en el dispositivo cerca de las fechas previstas para que un solo toque en Dynamic Island, la pantalla bloqueada o el Apple Watch registre directo en Apple Salud."
     },
     "tech": [
-      "Swift 6.2",
       "SwiftUI",
       "HealthKit",
-      "Metal",
       "ActivityKit",
       "WatchKit",
       "WidgetKit",
-      "StoreKit 2"
+      "App Intents"
     ],
     "notes": {
       "en": [
-        "Powered by the open-source CaffeineKinetics two-rate Bateman absorption/elimination engine (~47 min peak + CYP1A2 clearance) with interactive 3D card flip, CoreHaptics curve scrubbing, and transparent 4-tier 7-day personal HRV/RHR baseline rules.",
-        "100% on-device, read-only HealthKit architecture with zero accounts, zero servers, and zero analytics SDKs (App Store Privacy Label: Data Not Collected)—featuring 5 personalities including Flying Lap's 5.4-second custom Metal wet-grid overtake launch."
-      ],
-      "fr": [
-        "Propulsé par le moteur open source CaffeineKinetics à double cinétique de Bateman (pic ~47 min + élimination CYP1A2) avec retournement 3D interactif, balayage haptique CoreHaptics et règles transparentes sur 7 jours pour VFC/FCR.",
-        "Architecture HealthKit 100 % locale en lecture seule, sans compte, sans serveur ni SDK analytique (étiquette confidentialité : Données non collectées), avec 5 thèmes dont le départ sous la pluie Metal de 5,4 s de Flying Lap."
-      ],
-      "es": [
-        "Impulsado por el motor open source CaffeineKinetics de absorción y eliminación Bateman de dos tasas (pico ~47 min + aclaramiento CYP1A2) con giro 3D interactivo, recorrido háptico CoreHaptics y reglas transparentes de 7 días para VFC/FCR.",
-        "Arquitectura HealthKit 100 % local y de solo lectura, sin cuentas, sin servidores ni SDK de analítica (etiqueta de privacidad: Datos no recopilados), con 5 personalidades incluido el lanzamiento Metal bajo lluvia de 5,4 s en Flying Lap."
+        "All cycle history lives on-device inside Apple Health, keeping iPhone and Apple Watch synced without user accounts or cloud health storage.",
+        "Combines ActivityKit Live Activities, App Intents one-tap logging, and native watchOS glance/check-in screens with localized English and Chinese copy."
       ],
       "zh": [
-        "底层搭载自研开源的 CaffeineKinetics 双速率 Bateman 药代动力学引擎（约 47 分钟吸收达峰 + CYP1A2 消除半衰期），支持自然物理 3D 翻卡、CoreHaptics 曲线横滑刻度震感与透明四档 7 日个人 HRV/静息心率基线判定。",
-        "坚持 100% 纯本机只读 HealthKit 架构：零账号、零服务器、零统计 SDK（App Store 隐私标签：未收集数据），内置从克制仪表、牛马打工人到搭载 5.4 秒自定义 Metal 暴雨超车发车仪式的飞驰圈等 5 套性格主题。"
+        "全部周期数据完全留在设备本地的 Apple Health 中，通过系统原生机制同步 iPhone 与 Apple Watch，无需注册账号或上传云端。",
+        "结合 ActivityKit 灵动岛/锁屏实时活动、App Intents 一键记录与原生 watchOS 表盘端交互，完整支持中英双语。"
+      ],
+      "fr": [
+        "Tout l'historique reste localement dans Apple Santé, synchronisant iPhone et Apple Watch sans compte utilisateur ni stockage cloud de données de santé.",
+        "Combine ActivityKit (Live Activities), App Intents en un tap et écrans watchOS natifs avec localisation soignée."
+      ],
+      "es": [
+        "Todo el historial del ciclo permanece en el dispositivo dentro de Apple Salud, manteniendo sincronizados iPhone y Apple Watch sin cuentas de usuario ni almacenamiento de salud en la nube.",
+        "Combina Live Activities de ActivityKit, registro en un toque con App Intents y vistas nativas en watchOS con textos localizados."
       ]
     },
     "links": [
       {
         "label": {
-          "en": "Website & live lab ↗",
-          "fr": "Site & labo interactif ↗",
-          "es": "Sitio web y laboratorio ↗",
-          "zh": "官网与交互实验室 ↗"
+          "en": "iOS & watchOS App Store ↗",
+          "zh": "iOS / watchOS App Store ↗",
+          "fr": "App Store iOS & watchOS ↗",
+          "es": "App Store iOS y watchOS ↗"
         },
-        "href": "https://readout.levicraft.app/",
+        "href": "https://apps.apple.com/app/id6813858427",
         "primary": true
       },
       {
         "label": {
-          "en": "iOS & watchOS App Store ↗",
-          "fr": "App Store iOS & watchOS ↗",
-          "es": "App Store iOS y watchOS ↗",
-          "zh": "iOS / watchOS App Store ↗"
+          "en": "Website ↗",
+          "zh": "官网 ↗",
+          "fr": "Site web ↗",
+          "es": "Sitio web ↗"
         },
-        "href": "https://apps.apple.com/us/app/readout-hrv-heart/id6841541140"
-      },
-      {
-        "label": {
-          "en": "CaffeineKinetics (MIT) ↗",
-          "fr": "CaffeineKinetics (MIT) ↗",
-          "es": "CaffeineKinetics (MIT) ↗",
-          "zh": "开源代谢引擎 (MIT) ↗"
-        },
-        "href": "https://github.com/LeiZiKang/CaffeineKinetics"
+        "href": "https://moontide-site.pages.dev/"
       }
     ]
   },
   {
     "id": "sugarwatt",
-    "num": "03",
+    "num": "04",
     "tier": "commercial",
     "kind": "app",
     "domain": "hardware",
@@ -339,106 +439,6 @@ var APPS_DATA = [
     ]
   },
   {
-    "id": "moontide",
-    "num": "04",
-    "tier": "commercial",
-    "kind": "app",
-    "domain": "health",
-    "platforms": [
-      "iOS",
-      "watchOS"
-    ],
-    "distribution": [
-      "app_store"
-    ],
-    "name": {
-      "en": "Moontide",
-      "zh": "Moontide 月汐",
-      "fr": "Moontide",
-      "es": "Moontide"
-    },
-    "cat": {
-      "en": "iOS · watchOS",
-      "zh": "iOS · watchOS",
-      "fr": "iOS · watchOS",
-      "es": "iOS · watchOS"
-    },
-    "tag": {
-      "en": "Privacy-first period companion · Live Activities · Apple Watch",
-      "zh": "隐私优先的经期陪伴 · 灵动岛实时活动 · Apple Watch",
-      "fr": "Suivi de cycle respectueux de la vie privée · Live Activities · Apple Watch",
-      "es": "Seguimiento de ciclo con privacidad · Live Activities · Apple Watch"
-    },
-    "year": "2026",
-    "meta": {
-      "en": "v1.0 · iOS & watchOS · App Store · On-device Apple Health",
-      "zh": "v1.0 · iOS & watchOS · App Store · 纯本地 Apple Health 同步",
-      "fr": "v1.0 · iOS & watchOS · App Store · Apple Santé en local",
-      "es": "v1.0 · iOS y watchOS · App Store · Apple Salud en el dispositivo"
-    },
-    "icon": "assets/icons/moontide.png",
-    "img": "assets/moontide.jpg",
-    "alt": {
-      "en": "Moontide iPhone check-in, cycle insights, and Apple Watch screens",
-      "zh": "Moontide 月汐 iPhone 今日卡片、周期洞察与 Apple Watch 界面",
-      "fr": "Écrans Moontide sur iPhone et Apple Watch",
-      "es": "Pantallas de Moontide en iPhone y Apple Watch"
-    },
-    "desc": {
-      "en": "Warm, privacy-first cycle logging companion for iPhone and Apple Watch. Plans gentle on-device check-ins near predicted dates so a single tap on the Dynamic Island, Lock Screen Live Activity, or Apple Watch logs straight to Apple Health.",
-      "zh": "面向 iPhone 与 Apple Watch 的温和、隐私优先经期记录伴侣。预测期临近时在灵动岛、锁屏实时活动或手表上轻点即可完成记录，数据直接保存在本地 Apple Health，无账号、无云端上传。",
-      "fr": "Compagnon de suivi de cycle doux et 100 % privé pour iPhone et Apple Watch. Planifie des check-ins discrets à l'approche des dates prévues : un simple tap sur la Dynamic Island, l'écran verrouillé ou l'Apple Watch enregistre directement dans Apple Santé.",
-      "es": "Compañero cálido y 100 % privado para registrar tu ciclo en iPhone y Apple Watch. Programa recordatorios discretos en el dispositivo cerca de las fechas previstas para que un solo toque en Dynamic Island, la pantalla bloqueada o el Apple Watch registre directo en Apple Salud."
-    },
-    "tech": [
-      "SwiftUI",
-      "HealthKit",
-      "ActivityKit",
-      "WatchKit",
-      "WidgetKit",
-      "App Intents"
-    ],
-    "notes": {
-      "en": [
-        "All cycle history lives on-device inside Apple Health, keeping iPhone and Apple Watch synced without user accounts or cloud health storage.",
-        "Combines ActivityKit Live Activities, App Intents one-tap logging, and native watchOS glance/check-in screens with localized English and Chinese copy."
-      ],
-      "zh": [
-        "全部周期数据完全留在设备本地的 Apple Health 中，通过系统原生机制同步 iPhone 与 Apple Watch，无需注册账号或上传云端。",
-        "结合 ActivityKit 灵动岛/锁屏实时活动、App Intents 一键记录与原生 watchOS 表盘端交互，完整支持中英双语。"
-      ],
-      "fr": [
-        "Tout l'historique reste localement dans Apple Santé, synchronisant iPhone et Apple Watch sans compte utilisateur ni stockage cloud de données de santé.",
-        "Combine ActivityKit (Live Activities), App Intents en un tap et écrans watchOS natifs avec localisation soignée."
-      ],
-      "es": [
-        "Todo el historial del ciclo permanece en el dispositivo dentro de Apple Salud, manteniendo sincronizados iPhone y Apple Watch sin cuentas de usuario ni almacenamiento de salud en la nube.",
-        "Combina Live Activities de ActivityKit, registro en un toque con App Intents y vistas nativas en watchOS con textos localizados."
-      ]
-    },
-    "links": [
-      {
-        "label": {
-          "en": "iOS & watchOS App Store ↗",
-          "zh": "iOS / watchOS App Store ↗",
-          "fr": "App Store iOS & watchOS ↗",
-          "es": "App Store iOS y watchOS ↗"
-        },
-        "href": "https://apps.apple.com/app/id6813858427",
-        "primary": true
-      },
-      {
-        "label": {
-          "en": "Website ↗",
-          "zh": "官网 ↗",
-          "fr": "Site web ↗",
-          "es": "Sitio web ↗"
-        },
-        "href": "https://moontide-site.pages.dev/"
-      }
-    ]
-  },
-  {
     "id": "voltyn",
     "num": "05",
     "tier": "commercial",
@@ -533,8 +533,92 @@ var APPS_DATA = [
     ]
   },
   {
-    "id": "glasswitch",
+    "id": "mindnotes",
     "num": "06",
+    "tier": "commercial",
+    "kind": "app",
+    "domain": "productivity",
+    "platforms": [
+      "macOS"
+    ],
+    "distribution": [
+      "app_store"
+    ],
+    "name": {
+      "en": "MindNotes – Quick Capture",
+      "zh": "MindNotes 悬浮速记",
+      "fr": "MindNotes – Quick Capture",
+      "es": "MindNotes – Quick Capture"
+    },
+    "cat": {
+      "en": "macOS · Productivity",
+      "zh": "macOS · 效率工具",
+      "fr": "macOS · Productivité",
+      "es": "macOS · Productividad"
+    },
+    "tag": {
+      "en": "Floating quick-capture Markdown notes · local-first",
+      "zh": "全局快捷键呼出悬浮窗 · 本地 Markdown 速记",
+      "fr": "Notes Markdown flottantes à capture rapide · local-first",
+      "es": "Notas rápidas flotantes en Markdown · local-first"
+    },
+    "year": "2026",
+    "meta": {
+      "en": "v1.0 · macOS 15+ · Mac App Store",
+      "zh": "v1.0 · macOS 15+ · Mac App Store",
+      "fr": "v1.0 · macOS 15+ · Mac App Store",
+      "es": "v1.0 · macOS 15+ · Mac App Store"
+    },
+    "icon": "assets/icons/mindnotes.png",
+    "img": "assets/mindnotes.jpg",
+    "alt": {
+      "en": "MindNotes screenshot from the Mac App Store",
+      "zh": "MindNotes 的 Mac App Store 截图",
+      "fr": "Capture d'écran MindNotes sur le Mac App Store",
+      "es": "Captura de pantalla de MindNotes en la Mac App Store"
+    },
+    "desc": {
+      "en": "Floating quick-capture note panel for macOS—summon from anywhere via a global shortcut, jot ideas in plain Markdown, and keep everything locally on disk.",
+      "zh": "macOS 悬浮速记工具：任意界面下通过全局快捷键随时呼出记录灵感，纯本地 Markdown 存储，零账号依赖。",
+      "fr": "Panneau de capture rapide flottant pour macOS : ouvrez-le de n'importe où via un raccourci global, notez vos idées en Markdown brut et gardez tout localement sur disque.",
+      "es": "Panel flotante de captura rápida de notas para macOS: invócalo desde cualquier lugar con un atajo global, anota ideas en Markdown plano y guarda todo localmente en disco."
+    },
+    "tech": [
+      "SwiftUI",
+      "AppKit",
+      "NSPanel",
+      "Markdown"
+    ],
+    "notes": {
+      "en": [
+        "Uses a non-activating floating NSPanel so you can capture thoughts without leaving the current Space or fullscreen app."
+      ],
+      "zh": [
+        "基于非激活式悬浮 NSPanel 实现，可在不切换当前桌面或全屏应用的前提下随时呼出记录。"
+      ],
+      "fr": [
+        "Utilise un NSPanel flottant non-activant pour capturer une idée sans quitter votre bureau courant ni votre application plein écran."
+      ],
+      "es": [
+        "Utiliza un NSPanel flotante que no roba foco para capturar ideas sin salir del Space actual ni de apps en pantalla completa."
+      ]
+    },
+    "links": [
+      {
+        "label": {
+          "en": "Mac App Store ↗",
+          "zh": "Mac App Store ↗",
+          "fr": "Mac App Store ↗",
+          "es": "Mac App Store ↗"
+        },
+        "href": "https://apps.apple.com/app/id6819075811",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "glasswitch",
+    "num": "07",
     "tier": "commercial",
     "kind": "app",
     "domain": "system",
@@ -626,8 +710,101 @@ var APPS_DATA = [
     ]
   },
   {
+    "id": "utc-time-looker",
+    "num": "08",
+    "tier": "hybrid",
+    "kind": "app",
+    "domain": "devtools",
+    "platforms": [
+      "macOS"
+    ],
+    "distribution": [
+      "app_store",
+      "github_releases"
+    ],
+    "name": {
+      "en": "UTC Time Looker",
+      "zh": "UTC Time Looker",
+      "fr": "UTC Time Looker",
+      "es": "UTC Time Looker"
+    },
+    "cat": {
+      "en": "macOS · Developer tools",
+      "zh": "macOS · 开发者工具",
+      "fr": "macOS · Outils développeur",
+      "es": "macOS · Herramientas de desarrollo"
+    },
+    "tag": {
+      "en": "Live UTC / ISO 8601 / Unix timestamp converter",
+      "zh": "后端日志 UTC / ISO 8601 / Unix 时间戳实时换算",
+      "fr": "Convertisseur temps réel UTC / ISO 8601 / Unix",
+      "es": "Conversor en vivo de UTC / ISO 8601 / marcas Unix"
+    },
+    "year": "2026",
+    "meta": {
+      "en": "v1.0 · macOS 15.5+ · Mac App Store · MIT source",
+      "zh": "v1.0 · macOS 15.5+ · Mac App Store · MIT 开源",
+      "fr": "v1.0 · macOS 15.5+ · Mac App Store · Code MIT",
+      "es": "v1.0 · macOS 15.5+ · Mac App Store · Código MIT"
+    },
+    "icon": "assets/icons/utc-time-looker.png",
+    "img": "assets/utc-time-looker.jpg",
+    "alt": {
+      "en": "UTC Time Looker screenshot",
+      "zh": "UTC Time Looker 截图",
+      "fr": "Capture d'écran UTC Time Looker",
+      "es": "Captura de pantalla de UTC Time Looker"
+    },
+    "desc": {
+      "en": "Converts UTC dates, ISO 8601 strings, and Unix timestamps into local and target time zones as you type—built for reading UTC timestamps in backend production logs.",
+      "zh": "输入 UTC 日期、ISO 8601 或 Unix 时间戳即实时换算为本地与多时区时间，最初为排查后端线上日志而生。",
+      "fr": "Convertit à la volée les dates UTC, chaînes ISO 8601 et timestamps Unix vers votre fuseau local ou cible — pensé à l'origine pour lire les logs serveur en production.",
+      "es": "Convierte fechas UTC, cadenas ISO 8601 y marcas Unix a tu zona horaria local y de destino mientras escribes — pensado para leer timestamps UTC en logs de producción backend."
+    },
+    "tech": [
+      "SwiftUI",
+      "Foundation",
+      "Unit tests"
+    ],
+    "notes": {
+      "en": [
+        "SwiftUI interface over a Foundation-based parser with unit test coverage for parsing edge cases, DST transitions, and UTC offsets. Open source (MIT)."
+      ],
+      "zh": [
+        "SwiftUI 界面配合基于 Foundation 的解析层，仓库包含解析边界、夏令时与 UTC 偏移的完整单元测试，遵循 MIT 协议开源。"
+      ],
+      "fr": [
+        "Interface SwiftUI sur un parseur Foundation couvert par des tests unitaires pour les cas limites, changements d'heure (DST) et décalages UTC. Open source (MIT)."
+      ],
+      "es": [
+        "Interfaz SwiftUI sobre un analizador basado en Foundation con pruebas unitarias para casos límite, transiciones DST y desfases UTC. Código abierto (MIT)."
+      ]
+    },
+    "links": [
+      {
+        "label": {
+          "en": "Mac App Store ↗",
+          "zh": "Mac App Store ↗",
+          "fr": "Mac App Store ↗",
+          "es": "Mac App Store ↗"
+        },
+        "href": "https://apps.apple.com/app/id6755833650",
+        "primary": true
+      },
+      {
+        "label": {
+          "en": "Source ↗",
+          "zh": "源码 ↗",
+          "fr": "Code source ↗",
+          "es": "Código fuente ↗"
+        },
+        "href": "https://github.com/LeiZiKang/UTCTimeLooker"
+      }
+    ]
+  },
+  {
     "id": "codex-viewer",
-    "num": "07",
+    "num": "09",
     "tier": "hybrid",
     "kind": "app",
     "domain": "devtools",
@@ -724,183 +901,6 @@ var APPS_DATA = [
           "es": "Código fuente ↗"
         },
         "href": "https://github.com/LeiZiKang/CodexSessionViewer"
-      }
-    ]
-  },
-  {
-    "id": "mindnotes",
-    "num": "08",
-    "tier": "commercial",
-    "kind": "app",
-    "domain": "productivity",
-    "platforms": [
-      "macOS"
-    ],
-    "distribution": [
-      "app_store"
-    ],
-    "name": {
-      "en": "MindNotes – Quick Capture",
-      "zh": "MindNotes 悬浮速记",
-      "fr": "MindNotes – Quick Capture",
-      "es": "MindNotes – Quick Capture"
-    },
-    "cat": {
-      "en": "macOS · Productivity",
-      "zh": "macOS · 效率工具",
-      "fr": "macOS · Productivité",
-      "es": "macOS · Productividad"
-    },
-    "tag": {
-      "en": "Floating quick-capture Markdown notes · local-first",
-      "zh": "全局快捷键呼出悬浮窗 · 本地 Markdown 速记",
-      "fr": "Notes Markdown flottantes à capture rapide · local-first",
-      "es": "Notas rápidas flotantes en Markdown · local-first"
-    },
-    "year": "2026",
-    "meta": {
-      "en": "v1.0 · macOS 15+ · Mac App Store",
-      "zh": "v1.0 · macOS 15+ · Mac App Store",
-      "fr": "v1.0 · macOS 15+ · Mac App Store",
-      "es": "v1.0 · macOS 15+ · Mac App Store"
-    },
-    "icon": "assets/icons/mindnotes.png",
-    "img": "assets/mindnotes.jpg",
-    "alt": {
-      "en": "MindNotes screenshot from the Mac App Store",
-      "zh": "MindNotes 的 Mac App Store 截图",
-      "fr": "Capture d'écran MindNotes sur le Mac App Store",
-      "es": "Captura de pantalla de MindNotes en la Mac App Store"
-    },
-    "desc": {
-      "en": "Floating quick-capture note panel for macOS—summon from anywhere via a global shortcut, jot ideas in plain Markdown, and keep everything locally on disk.",
-      "zh": "macOS 悬浮速记工具：任意界面下通过全局快捷键随时呼出记录灵感，纯本地 Markdown 存储，零账号依赖。",
-      "fr": "Panneau de capture rapide flottant pour macOS : ouvrez-le de n'importe où via un raccourci global, notez vos idées en Markdown brut et gardez tout localement sur disque.",
-      "es": "Panel flotante de captura rápida de notas para macOS: invócalo desde cualquier lugar con un atajo global, anota ideas en Markdown plano y guarda todo localmente en disco."
-    },
-    "tech": [
-      "SwiftUI",
-      "AppKit",
-      "NSPanel",
-      "Markdown"
-    ],
-    "notes": {
-      "en": [
-        "Uses a non-activating floating NSPanel so you can capture thoughts without leaving the current Space or fullscreen app."
-      ],
-      "zh": [
-        "基于非激活式悬浮 NSPanel 实现，可在不切换当前桌面或全屏应用的前提下随时呼出记录。"
-      ],
-      "fr": [
-        "Utilise un NSPanel flottant non-activant pour capturer une idée sans quitter votre bureau courant ni votre application plein écran."
-      ],
-      "es": [
-        "Utiliza un NSPanel flotante que no roba foco para capturar ideas sin salir del Space actual ni de apps en pantalla completa."
-      ]
-    },
-    "links": [
-      {
-        "label": {
-          "en": "Mac App Store ↗",
-          "zh": "Mac App Store ↗",
-          "fr": "Mac App Store ↗",
-          "es": "Mac App Store ↗"
-        },
-        "href": "https://apps.apple.com/app/id6819075811",
-        "primary": true
-      }
-    ]
-  },
-  {
-    "id": "utc-time-looker",
-    "num": "09",
-    "tier": "hybrid",
-    "kind": "app",
-    "domain": "devtools",
-    "platforms": [
-      "macOS"
-    ],
-    "distribution": [
-      "app_store",
-      "github_releases"
-    ],
-    "name": {
-      "en": "UTC Time Looker",
-      "zh": "UTC Time Looker",
-      "fr": "UTC Time Looker",
-      "es": "UTC Time Looker"
-    },
-    "cat": {
-      "en": "macOS · Developer tools",
-      "zh": "macOS · 开发者工具",
-      "fr": "macOS · Outils développeur",
-      "es": "macOS · Herramientas de desarrollo"
-    },
-    "tag": {
-      "en": "Live UTC / ISO 8601 / Unix timestamp converter",
-      "zh": "后端日志 UTC / ISO 8601 / Unix 时间戳实时换算",
-      "fr": "Convertisseur temps réel UTC / ISO 8601 / Unix",
-      "es": "Conversor en vivo de UTC / ISO 8601 / marcas Unix"
-    },
-    "year": "2026",
-    "meta": {
-      "en": "v1.0 · macOS 15.5+ · Mac App Store · MIT source",
-      "zh": "v1.0 · macOS 15.5+ · Mac App Store · MIT 开源",
-      "fr": "v1.0 · macOS 15.5+ · Mac App Store · Code MIT",
-      "es": "v1.0 · macOS 15.5+ · Mac App Store · Código MIT"
-    },
-    "icon": "assets/icons/utc-time-looker.png",
-    "img": "assets/utc-time-looker.jpg",
-    "alt": {
-      "en": "UTC Time Looker screenshot",
-      "zh": "UTC Time Looker 截图",
-      "fr": "Capture d'écran UTC Time Looker",
-      "es": "Captura de pantalla de UTC Time Looker"
-    },
-    "desc": {
-      "en": "Converts UTC dates, ISO 8601 strings, and Unix timestamps into local and target time zones as you type—built for reading UTC timestamps in backend production logs.",
-      "zh": "输入 UTC 日期、ISO 8601 或 Unix 时间戳即实时换算为本地与多时区时间，最初为排查后端线上日志而生。",
-      "fr": "Convertit à la volée les dates UTC, chaînes ISO 8601 et timestamps Unix vers votre fuseau local ou cible — pensé à l'origine pour lire les logs serveur en production.",
-      "es": "Convierte fechas UTC, cadenas ISO 8601 y marcas Unix a tu zona horaria local y de destino mientras escribes — pensado para leer timestamps UTC en logs de producción backend."
-    },
-    "tech": [
-      "SwiftUI",
-      "Foundation",
-      "Unit tests"
-    ],
-    "notes": {
-      "en": [
-        "SwiftUI interface over a Foundation-based parser with unit test coverage for parsing edge cases, DST transitions, and UTC offsets. Open source (MIT)."
-      ],
-      "zh": [
-        "SwiftUI 界面配合基于 Foundation 的解析层，仓库包含解析边界、夏令时与 UTC 偏移的完整单元测试，遵循 MIT 协议开源。"
-      ],
-      "fr": [
-        "Interface SwiftUI sur un parseur Foundation couvert par des tests unitaires pour les cas limites, changements d'heure (DST) et décalages UTC. Open source (MIT)."
-      ],
-      "es": [
-        "Interfaz SwiftUI sobre un analizador basado en Foundation con pruebas unitarias para casos límite, transiciones DST y desfases UTC. Código abierto (MIT)."
-      ]
-    },
-    "links": [
-      {
-        "label": {
-          "en": "Mac App Store ↗",
-          "zh": "Mac App Store ↗",
-          "fr": "Mac App Store ↗",
-          "es": "Mac App Store ↗"
-        },
-        "href": "https://apps.apple.com/app/id6755833650",
-        "primary": true
-      },
-      {
-        "label": {
-          "en": "Source ↗",
-          "zh": "源码 ↗",
-          "fr": "Code source ↗",
-          "es": "Código fuente ↗"
-        },
-        "href": "https://github.com/LeiZiKang/UTCTimeLooker"
       }
     ]
   }

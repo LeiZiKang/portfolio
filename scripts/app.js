@@ -94,7 +94,127 @@
 
   // ---------- 2. Interactive Apps Index + Platform Filter + Preview Stage ----------
   var indexEl = document.getElementById("app-index");
+  var dockWrapEl = document.getElementById("apps-dock-wrap");
   var filterEl = document.getElementById("platform-filters");
+  var tipEl = document.getElementById("app-ios-tip");
+  var tipIconEl = document.getElementById("app-tip-icon");
+  var tipTitleEl = document.getElementById("app-tip-title");
+  var tipYearEl = document.getElementById("app-tip-year");
+  var tipTagEl = document.getElementById("app-tip-tag");
+  var tipPlatsEl = document.getElementById("app-tip-plats");
+  var tipCatEl = document.getElementById("app-tip-cat");
+  var tipHideTimer = null;
+  var tipActiveTile = null;
+
+  function canShowHoverTip() {
+    return Boolean(tipEl && dockWrapEl && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  }
+
+  function positionAppTip(tileEl) {
+    if (!tipEl || !dockWrapEl || !tileEl) return;
+    var wrapRect = dockWrapEl.getBoundingClientRect();
+    var tileRect = tileEl.getBoundingClientRect();
+    var tipW = tipEl.offsetWidth || 274;
+    var tipH = tipEl.offsetHeight || 112;
+    var gap = 12;
+
+    // Decide vertical placement: prefer above tile unless blocked by sticky topbar (58px)
+    var spaceAbove = tileRect.top - 72;
+    var placement = spaceAbove >= tipH + gap ? "top" : "bottom";
+    tipEl.setAttribute("data-placement", placement);
+
+    var tileCenterX = (tileRect.left - wrapRect.left) + (tileRect.width / 2);
+    var desiredLeft = tileCenterX - (tipW / 2);
+
+    // Clamp horizontally within viewport with 16px margin
+    var minLeft = 16 - wrapRect.left;
+    var maxLeft = (window.innerWidth - 16 - tipW) - wrapRect.left;
+    var clampedLeft = Math.max(minLeft, Math.min(desiredLeft, maxLeft));
+
+    var topPos = placement === "top"
+      ? (tileRect.top - wrapRect.top) - tipH - gap
+      : (tileRect.bottom - wrapRect.top) + gap;
+
+    var arrowX = Math.max(22, Math.min(tileCenterX - clampedLeft, tipW - 22));
+
+    tipEl.style.left = Math.round(clampedLeft) + "px";
+    tipEl.style.top = Math.round(topPos) + "px";
+    tipEl.style.setProperty("--tip-arrow-x", Math.round(arrowX) + "px");
+  }
+
+  function showAppTip(app, tileEl) {
+    if (!canShowHoverTip() || !app || !tileEl) return;
+    if (tipHideTimer) {
+      clearTimeout(tipHideTimer);
+      tipHideTimer = null;
+    }
+    var lang = state.lang;
+    tipActiveTile = tileEl;
+
+    if (tipIconEl) {
+      if (app.icon) {
+        tipIconEl.setAttribute("src", app.icon);
+        tipIconEl.style.display = "block";
+      } else {
+        tipIconEl.style.display = "none";
+      }
+    }
+    if (tipTitleEl) tipTitleEl.textContent = pick(app.name, lang);
+    if (tipYearEl) tipYearEl.textContent = app.year || "";
+    if (tipTagEl) tipTagEl.textContent = pick(app.tag, lang);
+    if (tipPlatsEl) {
+      tipPlatsEl.innerHTML = (app.platforms || []).map(function (p) {
+        return '<span class="app-ios-tip-plat">' + p + '</span>';
+      }).join("");
+    }
+    if (tipCatEl) {
+      var catParts = pick(app.cat, lang).split("·");
+      var catLabel = (catParts.length > 1 ? catParts[catParts.length - 1] : catParts[0]).trim();
+      var isDupPlatform = (app.platforms || []).some(function (p) {
+        return p.toLowerCase() === catLabel.toLowerCase();
+      });
+      tipCatEl.textContent = isDupPlatform ? "" : catLabel;
+    }
+
+    positionAppTip(tileEl);
+    tipEl.classList.add("is-visible");
+    tipEl.setAttribute("aria-hidden", "false");
+  }
+
+  function hideAppTip(immediate) {
+    if (!tipEl) return;
+    if (tipHideTimer) {
+      clearTimeout(tipHideTimer);
+      tipHideTimer = null;
+    }
+    var doHide = function () {
+      tipActiveTile = null;
+      tipEl.classList.remove("is-visible");
+      tipEl.setAttribute("aria-hidden", "true");
+    };
+    if (immediate) {
+      doHide();
+    } else {
+      tipHideTimer = setTimeout(doHide, 70);
+    }
+  }
+
+  if (indexEl) {
+    indexEl.addEventListener("mouseleave", function () { hideAppTip(true); });
+  }
+  window.addEventListener("scroll", function () {
+    if (tipActiveTile && tipEl && tipEl.classList.contains("is-visible")) {
+      positionAppTip(tipActiveTile);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", function () {
+    if (tipActiveTile && tipEl && tipEl.classList.contains("is-visible")) {
+      positionAppTip(tipActiveTile);
+    }
+  }, { passive: true });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") hideAppTip(true);
+  });
 
   function matchesPlatform(app, plat) {
     if (plat === "all") return true;
@@ -176,6 +296,7 @@
 
   function renderAppList() {
     var lang = state.lang;
+    hideAppTip(true);
     updateFilterLabels();
     var visible = APPS_DATA.filter(function (a) { return matchesPlatform(a, state.platform); });
     if (!visible.some(function (a) { return a.id === state.activeId; }) && visible.length) {
@@ -183,30 +304,13 @@
     }
     indexEl.innerHTML = visible.map(function (app) {
       var active = app.id === state.activeId ? " active" : "";
-      var platsHtml = '<span class="app-plats">' + (app.platforms || []).map(function (p) {
-        return '<span class="app-plat">' + p + '</span>';
-      }).join("") + '</span>';
+      var appName = pick(app.name, lang);
       return (
         '<li class="app-row' + active + '" data-app-id="' + app.id + '">' +
-          '<button type="button" class="app-row-btn" aria-pressed="' + (active ? "true" : "false") + '">' +
-            (app.icon ? '<img class="app-icon" src="' + app.icon + '" alt="" width="52" height="52">' : '') +
-            '<div class="app-cell-body">' +
-              '<div class="app-cell-top">' +
-                '<span class="app-name">' + app.name[lang] + '</span>' +
-                '<span class="app-yr">' + app.year + (active ? " ↗" : "") + '</span>' +
-              '</div>' +
-              '<span class="app-tag">' + app.tag[lang] + '</span>' +
-              platsHtml +
-            '</div>' +
+          '<button type="button" class="app-row-btn" aria-pressed="' + (active ? "true" : "false") + '" aria-label="' + appName + '">' +
+            (app.icon ? '<img class="app-icon" src="' + app.icon + '" alt="" width="62" height="62">' : '') +
+            '<span class="app-tile-label">' + appName + '</span>' +
           '</button>' +
-          '<div class="app-inline-mobile">' +
-            '<div class="shot-frame" style="margin-bottom:14px;"><img src="' + app.img + '" alt="' + app.alt[lang] + '" loading="lazy"></div>' +
-            '<div class="preview-meta">' + app.meta[lang] + '</div>' +
-            '<p class="preview-desc">' + app.desc[lang] + '</p>' +
-            '<p class="preview-tech">' + app.tech.join(" · ") + '</p>' +
-            '<div class="preview-links">' + renderLinksHtml(app.links, lang) + '</div>' +
-            '<details class="editorial-more"><summary>' + (lang === "zh" ? "技术实现" : lang === "fr" ? "Comment c'est conçu" : lang === "es" ? "Cómo está hecho" : "How it's built") + '</summary><div class="more-body">' + renderNotesHtml(app.notes, lang) + '</div></details>' +
-          '</div>' +
         '</li>'
       );
     }).join("");
@@ -214,23 +318,31 @@
     indexEl.querySelectorAll(".app-row").forEach(function (li) {
       var id = li.getAttribute("data-app-id");
       var btn = li.querySelector(".app-row-btn");
+      var appObj = APPS_DATA.find(function (a) { return a.id === id; });
       function activate() {
         if (state.activeId === id) return;
         state.activeId = id;
-        var chosen = APPS_DATA.find(function (a) { return a.id === id; });
         indexEl.querySelectorAll(".app-row").forEach(function (row) {
           var isMe = row.getAttribute("data-app-id") === id;
           row.classList.toggle("active", isMe);
           row.querySelector(".app-row-btn").setAttribute("aria-pressed", isMe ? "true" : "false");
-          var item = APPS_DATA.find(function (a) { return a.id === row.getAttribute("data-app-id"); });
-          row.querySelector(".app-yr").textContent = item.year + (isMe ? " ↗" : "");
         });
-        if (chosen) renderStage(chosen);
+        if (appObj) renderStage(appObj);
       }
       btn.addEventListener("mouseenter", function () {
         if (window.matchMedia("(min-width: 1025px)").matches) activate();
+        showAppTip(appObj, li);
       });
-      btn.addEventListener("focus", activate);
+      btn.addEventListener("mouseleave", function () {
+        hideAppTip(false);
+      });
+      btn.addEventListener("focus", function () {
+        activate();
+        showAppTip(appObj, li);
+      });
+      btn.addEventListener("blur", function () {
+        hideAppTip(false);
+      });
       btn.addEventListener("click", activate);
     });
 
