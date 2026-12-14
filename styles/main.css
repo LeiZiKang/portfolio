@@ -859,14 +859,16 @@ section {
 
 /* ---------- 01. Shipped Apps — Interactive Swiss Index + Sticky Stage ---------- */
 .platform-filters {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  margin-bottom: 22px;
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 6px;
+  min-height: 30px;
+  margin-bottom: 16px;
 }
 .platform-pill {
   appearance: none; background: transparent;
   border: 1px solid var(--line); border-radius: 999px;
-  padding: 6px 13px; cursor: pointer;
-  font: 500 12px/1 var(--mono); color: var(--text-2);
+  padding: 6px 11px; cursor: pointer;
+  font: 500 11.5px/1 var(--mono); color: var(--text-2);
+  white-space: nowrap;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 .platform-pill:hover { border-color: var(--line-strong); color: var(--text); }
@@ -875,9 +877,14 @@ section {
 }
 .apps-stage {
   display: grid;
-  grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
-  gap: 44px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 40px;
   align-items: start;
+}
+.apps-left-col {
+  position: sticky;
+  top: 82px;
+  min-width: 0;
 }
 .apps-dock-wrap {
   position: relative;
@@ -1190,9 +1197,10 @@ section {
 /* Sticky Right Preview Stage */
 .preview-sticky { position: sticky; top: 82px; }
 .preview-kicker {
-  display: flex; justify-content: space-between; align-items: baseline;
+  display: flex; justify-content: space-between; align-items: center;
+  min-height: 30px;
   font: 500 11.5px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 14px;
+  color: var(--muted); margin-bottom: 16px;
 }
 .preview-kicker b { color: var(--accent); font-weight: 600; }
 .shot-frame {
@@ -2033,6 +2041,8 @@ footer p { margin: 0; }
   .wrap, .topbar-inner { padding: 0 24px; }
   .hero-grid { grid-template-columns: 1fr; gap: 28px; }
   .apps-stage { grid-template-columns: 1fr; gap: 28px; }
+  .apps-left-col { position: static; }
+  .platform-filters { flex-wrap: wrap; }
   .apps-dock-wrap { max-width: 440px; }
   .preview-sticky { position: static; }
   .sec-head, .career-block, .skill-row { grid-template-columns: 1fr; gap: 12px; }

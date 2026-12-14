@@ -20,7 +20,7 @@
 <link rel="canonical" href="https://leizikang.github.io/portfolio/">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="styles/main.css?v=9">
+<link rel="stylesheet" href="styles/main.css?v=10">
 </head>
 <body>
 
@@ -270,31 +270,33 @@
     </div>
   </div>
 
-  <div class="platform-filters" id="platform-filters" role="group" aria-label="Filter apps by platform">
-    <button type="button" class="platform-pill active" data-platform="all" data-en="All platforms (8)" data-fr="Toutes les plateformes (8)" data-es="Todas las plataformas (8)" data-zh="全平台 (8)">All platforms (8)</button>
-    <button type="button" class="platform-pill" data-platform="macos" data-en="macOS (6)" data-fr="macOS (6)" data-es="macOS (6)" data-zh="macOS (6)">macOS (6)</button>
-    <button type="button" class="platform-pill" data-platform="ios" data-en="iOS &amp; watchOS (2)" data-fr="iOS &amp; watchOS (2)" data-es="iOS y watchOS (2)" data-zh="iOS &amp; watchOS (2)">iOS &amp; watchOS (2)</button>
-  </div>
-
   <div class="apps-stage">
-    <div class="apps-dock-wrap" id="apps-dock-wrap">
-      <ul class="app-index" id="app-index" aria-label="Shipped Apple apps" data-aria-label-en="Shipped Apple apps" data-aria-label-fr="Apps Apple publiées" data-aria-label-es="Apps Apple publicadas" data-aria-label-zh="已发布的 Apple 全平台应用"></ul>
-      <div class="app-ios-tip" id="app-ios-tip" role="tooltip" aria-hidden="true" data-placement="top">
-        <div class="app-ios-tip-inner">
-          <img class="app-ios-tip-icon" id="app-tip-icon" src="" alt="" width="36" height="36">
-          <div class="app-ios-tip-body">
-            <div class="app-ios-tip-head">
-              <strong class="app-ios-tip-title" id="app-tip-title"></strong>
-              <span class="app-ios-tip-year" id="app-tip-year"></span>
-            </div>
-            <p class="app-ios-tip-tag" id="app-tip-tag"></p>
-            <div class="app-ios-tip-meta">
-              <div class="app-ios-tip-plats" id="app-tip-plats"></div>
-              <span class="app-ios-tip-cat" id="app-tip-cat"></span>
+    <div class="apps-left-col">
+      <div class="platform-filters" id="platform-filters" role="group" aria-label="Filter apps by platform">
+        <button type="button" class="platform-pill active" data-platform="all" data-en="All platforms (8)" data-fr="Toutes les plateformes (8)" data-es="Todas las plataformas (8)" data-zh="全平台 (8)">All platforms (8)</button>
+        <button type="button" class="platform-pill" data-platform="macos" data-en="macOS (6)" data-fr="macOS (6)" data-es="macOS (6)" data-zh="macOS (6)">macOS (6)</button>
+        <button type="button" class="platform-pill" data-platform="ios" data-en="iOS &amp; watchOS (2)" data-fr="iOS &amp; watchOS (2)" data-es="iOS y watchOS (2)" data-zh="iOS &amp; watchOS (2)">iOS &amp; watchOS (2)</button>
+      </div>
+
+      <div class="apps-dock-wrap" id="apps-dock-wrap">
+        <ul class="app-index" id="app-index" aria-label="Shipped Apple apps" data-aria-label-en="Shipped Apple apps" data-aria-label-fr="Apps Apple publiées" data-aria-label-es="Apps Apple publicadas" data-aria-label-zh="已发布的 Apple 全平台应用"></ul>
+        <div class="app-ios-tip" id="app-ios-tip" role="tooltip" aria-hidden="true" data-placement="top">
+          <div class="app-ios-tip-inner">
+            <img class="app-ios-tip-icon" id="app-tip-icon" src="" alt="" width="36" height="36">
+            <div class="app-ios-tip-body">
+              <div class="app-ios-tip-head">
+                <strong class="app-ios-tip-title" id="app-tip-title"></strong>
+                <span class="app-ios-tip-year" id="app-tip-year"></span>
+              </div>
+              <p class="app-ios-tip-tag" id="app-tip-tag"></p>
+              <div class="app-ios-tip-meta">
+                <div class="app-ios-tip-plats" id="app-tip-plats"></div>
+                <span class="app-ios-tip-cat" id="app-tip-cat"></span>
+              </div>
             </div>
           </div>
+          <span class="app-ios-tip-arrow" aria-hidden="true"></span>
         </div>
-        <span class="app-ios-tip-arrow" aria-hidden="true"></span>
       </div>
     </div>
 
