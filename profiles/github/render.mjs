@@ -5,6 +5,7 @@ import { chunk, escapeHtml, ghApi, loadJson } from "../shared/utils.mjs";
 
 const SHORT_APP_SUBS = {
   linger: "Metal HDR desktop lyrics",
+  readout: "HRV, RHR & caffeine curve",
   sugarwatt: "Smart charger telemetry",
   moontide: "Cycle & Watch companion",
   voltyn: "Apple Silicon power",

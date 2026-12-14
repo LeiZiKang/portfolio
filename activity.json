@@ -18,16 +18,25 @@
       "level": 4,
       "tier": "public",
       "tag": {
-        "en": "Portfolio · WebGL Winter",
-        "fr": "Portfolio · Hiver WebGL",
-        "es": "Portafolio · Invierno WebGL",
-        "zh": "电子名片 · WebGL 冬景"
+        "en": "Readout v1.1 · App Store · Metal",
+        "fr": "Readout v1.1 · App Store · Metal",
+        "es": "Readout v1.1 · App Store · Metal",
+        "zh": "Readout 读数 v1.1 · App Store 上架"
       },
       "summary": {
-        "en": "Upgraded the portfolio's Christmas snow scene and redesigned its deep snowdrift aesthetics, alongside ongoing stealth R&D.",
-        "fr": "Amélioration de la scène de neige de Noël et refonte esthétique des congères profondes sur le portfolio, en parallèle de travaux de R&D confidentielle.",
-        "es": "Mejoré la escena navideña de nieve y rediseñé la estética de los bancos de nieve en el portafolio, junto con avances continuos de I+D confidencial.",
-        "zh": "升级个人电子名片圣诞冬夜雪景渲染与深层积雪视觉效果，并持续推进私密研发。"
+        "en": "Launched Readout v1.1 for iPhone & Apple Watch on the App Store with a 10-language interactive web lab—pairing 7-day HRV/RHR baselines with Bateman caffeine kinetics and a 5.4s Metal wet-grid launch.",
+        "fr": "Lancement de Readout v1.1 pour iPhone et Apple Watch sur l'App Store avec un labo web interactif en 10 langues, alliant références VFC/FCR sur 7 jours, cinétique de caféine Bateman et départ Metal sous la pluie.",
+        "es": "Lanzamiento de Readout v1.1 para iPhone y Apple Watch en el App Store con laboratorio web interactivo en 10 idiomas: líneas base VFC/FCR de 7 días, cinética Bateman de cafeína y salida Metal bajo lluvia.",
+        "zh": "Readout（读数）v1.1 正式上架 iPhone 与 Apple Watch App Store 并上线 10 语种交互官网：结合 7 日透明 HRV/静息心率基线、Bateman 咖啡因代谢曲线与 5.4 秒 Metal 雨战超车发车仪式。"
+      },
+      "link": {
+        "href": "https://x.com/LeviLeiDev/status/2132508489612251468",
+        "label": {
+          "en": "Read launch post on X ↗",
+          "fr": "Lire l'annonce sur X ↗",
+          "es": "Ver anuncio en X ↗",
+          "zh": "在 X 查看首发帖 ↗"
+        }
       }
     },
     {
