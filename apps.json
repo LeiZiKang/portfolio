@@ -324,10 +324,10 @@
       "links": [
         {
           "label": {
-            "en": "iOS & watchOS App Store ↗",
-            "zh": "iOS / watchOS App Store ↗",
-            "fr": "App Store iOS & watchOS ↗",
-            "es": "App Store iOS y watchOS ↗"
+            "en": "App Store (iOS · Watch · Mac) ↗",
+            "zh": "App Store（全端）↗",
+            "fr": "App Store (iOS · Watch · Mac) ↗",
+            "es": "App Store (iOS · Watch · Mac) ↗"
           },
           "href": "https://apps.apple.com/app/id6813858427",
           "primary": true
@@ -377,13 +377,13 @@
       },
       "year": "2026",
       "meta": {
-        "en": "iOS & watchOS v1.3 (App Store) · macOS v2.0 (in review)",
-        "zh": "iOS & watchOS v1.3（App Store 已上架）· macOS v2.0（审核中）",
-        "fr": "iOS & watchOS v1.3 (App Store) · macOS v2.0 (en revue)",
-        "es": "iOS y watchOS v1.3 (App Store) · macOS v2.0 (en revisión)"
+        "en": "iOS & watchOS v1.3 · macOS v2.2 (App Store)",
+        "zh": "iOS & watchOS v1.3 · macOS v2.2（App Store 全端已上架）",
+        "fr": "iOS & watchOS v1.3 · macOS v2.2 (App Store)",
+        "es": "iOS y watchOS v1.3 · macOS v2.2 (App Store)"
       },
       "profileSummary": "smart charger telemetry & port control across Apple devices",
-      "profileSub": "iOS & watchOS v1.3 on [App Store](https://apps.apple.com/app/id6838418277) · macOS v2.0 in review",
+      "profileSub": "iOS & watchOS v1.3 · macOS v2.2 on [App Store](https://apps.apple.com/app/id6838418277)",
       "primaryUrl": "https://sugarwatt.levicraft.app/",
       "icon": "assets/icons/sugarwatt.png",
       "img": "assets/sugarwatt.jpg",
@@ -406,7 +406,7 @@
         "iOS",
         "watchOS",
         "MCP",
-        "XcodeGen"
+        "iCloud"
       ],
       "notes": {
         "en": [
@@ -425,10 +425,10 @@
       "links": [
         {
           "label": {
-            "en": "iOS & watchOS App Store ↗",
-            "zh": "iOS / watchOS App Store ↗",
-            "fr": "App Store iOS & watchOS ↗",
-            "es": "App Store iOS y watchOS ↗"
+            "en": "App Store (iOS · Watch · Mac) ↗",
+            "zh": "App Store（全端）↗",
+            "fr": "App Store (iOS · Watch · Mac) ↗",
+            "es": "App Store (iOS · Watch · Mac) ↗"
           },
           "href": "https://apps.apple.com/app/id6838418277",
           "primary": true
