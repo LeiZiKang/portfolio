@@ -1016,6 +1016,44 @@
       ]
     },
     {
+      "name": "DeskStandKit",
+      "tier": "open_source",
+      "kind": "library",
+      "domain": "devtools",
+      "platforms": [
+        "iOS"
+      ],
+      "distribution": [
+        "github_releases",
+        "web"
+      ],
+      "lang": "Swift",
+      "url": "https://github.com/LeiZiKang/DeskStandKit",
+      "websiteUrl": "https://leizikang.github.io/DeskStandKit/",
+      "displayUrl": "github.com/LeiZiKang/DeskStandKit ↗",
+      "profileSummary": "zero-dependency SwiftUI StandBy & OLED Desk Mode container for iPhone & foldable iPhone Duo (v1.0.0, MIT) with dual-side landscape, hinge Tent/Tabletop detection, occlusion avoidance & pixel-drift · [Playground](https://leizikang.github.io/DeskStandKit/)",
+      "desc": {
+        "en": "Zero-dependency SwiftUI StandBy & OLED Desk Mode container (v1.0.0, MIT) for standard iPhone and foldable iPhone Duo—gravity + passive touch-cooldown auto-entry, dual-side landscape + hinge-on-top Tent & L-shape Tabletop postures, iOS 27 camera occlusion avoidance, OLED pixel-drift, and Night Red mode.",
+        "zh": "零依赖 SwiftUI 横屏待机与 OLED 桌面支架容器库（v1.0.0，MIT），原生适配标准 iPhone 与折叠屏 iPhone Duo：重力与防误触冷却自动进退、双侧横屏与铰链朝上倒 V（Tent）/ 折痕 L 形（Tabletop）姿态、iOS 27 镜头挖孔避让、OLED 防烧屏漂移与夜间护眼红光模式。",
+        "fr": "Conteneur SwiftUI StandBy et mode bureau OLED sans dépendance (v1.0.0, MIT) pour iPhone et iPhone Duo pliable : bascule automatique par gravité avec refroidissement tactile, postures Tente et Tablette, évitement d'occlusion caméra iOS 27, dérive anti-marquage OLED et mode rouge nocturne.",
+        "es": "Contenedor SwiftUI StandBy y modo escritorio OLED sin dependencias (v1.0.0, MIT) para iPhone y iPhone Duo plegable: entrada automática por gravedad con enfriamiento táctil, posturas Tienda y Sobremesa, evasión de cámara en iOS 27, deriva anti-quemado OLED y modo rojo nocturno."
+      },
+      "points": [
+        {
+          "en": "Pure SwiftUI + CoreMotion + UIHinge/DeviceHinge & reservedRegions(.occlusion / .division) with zero external dependencies and 17/17 Swift Testing assertions",
+          "zh": "纯 SwiftUI + CoreMotion + UIHinge/DeviceHinge 与 reservedRegions(.occlusion / .division)，零外部依赖并通过 17/17 离线单测",
+          "fr": "Pur SwiftUI + CoreMotion + UIHinge/DeviceHinge et reservedRegions(.occlusion / .division), zéro dépendance externe et 17/17 tests unitaires",
+          "es": "SwiftUI puro + CoreMotion + UIHinge/DeviceHinge y reservedRegions(.occlusion / .division), cero dependencias externas y 17/17 pruebas unitarias"
+        },
+        {
+          "en": "Ships with a live interactive GitHub Pages posture & OLED tone playground and powers Readout's Desk Mode directly via Remote SPM",
+          "zh": "配套 GitHub Pages 交互式姿态与 OLED 色调沙盒，并已通过 Remote SPM 直接驱动 Readout 生产版待机模式",
+          "fr": "Livré avec un playground interactif de postures et tons OLED sur GitHub Pages, utilisé directement en production par Readout via Remote SPM",
+          "es": "Incluye un playground interactivo de posturas y tonos OLED en GitHub Pages e impulsa directamente el modo escritorio de Readout mediante Remote SPM"
+        }
+      ]
+    },
+    {
       "name": "BuildBeacon",
       "tier": "open_source",
       "kind": "app",
