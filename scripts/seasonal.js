@@ -45,7 +45,8 @@
   var storageKey = "portfolio-season-" + season;
   var saved = null;
   try { saved = localStorage.getItem(storageKey); } catch (_) {}
-  var enabled = saved === "off" ? false : saved === "on" ? true : !prefersReduced;
+  // Reduced motion gets a still Christmas scene unless the visitor paused effects.
+  var enabled = saved !== "off" && (saved === "on" || !prefersReduced || season === "christmas");
   document.documentElement.setAttribute("data-season", enabled ? season : "off");
   var displayYear = month === 12 ? now.getFullYear() + 1 : now.getFullYear();
 
@@ -90,7 +91,11 @@
     "body.xmas-shovel-mode,body.xmas-shovel-mode *{cursor:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-32 24 24)'%3E%3Cpath d='M18.5 4.5 h11 a1.6 1.6 0 0 1 1.6 1.6 v3.2 a1.6 1.6 0 0 1 -1.6 1.6 h-3.3 v13.5 h-4.4 v-13.5 h-3.3 a1.6 1.6 0 0 1 -1.6 -1.6 v-3.2 a1.6 1.6 0 0 1 1.6 -1.6 z' fill='%23E3AA71' stroke='%232B180A' stroke-width='1.3'/%3E%3Crect x='21.4' y='21.5' width='5.2' height='4' rx='.8' fill='%23CBD5E1' stroke='%231E293B' stroke-width='1.1'/%3E%3Cpath d='M12.5 24.8 h23 l-2.1 15.2 a3.8 3.8 0 0 1 -3.8 3.2 h-11.2 a3.8 3.8 0 0 1 -3.8 -3.2 z' fill='%23C81E1E' stroke='%23260808' stroke-width='1.3'/%3E%3Cpath d='M14.4 39.8 h19.2 l-.5 2.4 a2.4 2.4 0 0 1 -2.3 1.8 h-13.6 a2.4 2.4 0 0 1 -2.3 -1.8 z' fill='%23E2E8F0'/%3E%3Cpath d='M17.5 28 v9 M24 28 v9 M30.5 28 v9' stroke='%23991B1B' stroke-width='1.4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E\") 12 36, pointer !important;}",
 
     /* Billboard WebGL HDR neon, refractive ice & procedural WebGL Santa Hat canvas */
+    // Contain the transparent canvas gutters on narrow screens, including while paused.
+    ".wrap:has(#billboard-gl-canvas){overflow-x:clip;}",
     ".b-saul-max-stage,.saul-stage{margin-top:48px !important;}",
+    "html[data-season='christmas'] :is(.b-saul-max-stage,.saul-stage){margin-bottom:52px;}",
+    "@media(max-width:640px){html[data-season='christmas'] :is(.b-saul-max-stage,.saul-stage){margin-bottom:44px;}}",
     ".xmas-gl-neon-card{border-color:transparent !important;box-shadow:inset 0 0 42px rgba(255,120,40,.12),0 32px 76px rgba(0,0,0,.85) !important;}",
     ".xmas-gl-neon-card .b-saul-max-bar{top:22px !important;}",
     ".xmas-gl-neon-card .b-onair{margin-left:88px;}",
@@ -217,6 +222,27 @@
     "}"
   ].join("\n");
 
+  // One station map for fragment geometry, hit testing and particle origins.
+  // Each pair gives the horizontal fraction and the unscaled tip depth in CSS px.
+  var bottomIce = [
+    [0.030, 21], [0.049, 34], [0.066, 16], [0.083, 31], [0.101, 26], [0.119, 18],
+    [0.145, 23], [0.174, 12], [0.224, 17], [0.247, 22], [0.302, 14], [0.368, 8],
+    [0.435, 14], [0.514, 9], [0.547, 11], [0.624, 14], [0.683, 17], [0.708, 23],
+    [0.824, 12], [0.856, 20], [0.893, 28], [0.918, 35], [0.944, 22], [0.970, 32]
+  ];
+  var botSnap = new Float32Array(bottomIce.length);
+  var beadStations = [1, 3, 21, 23];
+  var beadPulse = new Float32Array(4);
+
+  // Generate constant subscripts for WebGL 1, including older mobile GLSL compilers.
+  var iceCalls = bottomIce.map(function (station, i) {
+    var snap = "u_botSnap[" + Math.floor(i / 4) + "]." + "xyzw"[i % 4];
+    var bead = beadStations.indexOf(i);
+    var pulse = bead < 0 ? "0.0" : "u_bead." + "xyzw"[bead];
+    return "    addTooth(tooth, vec2((uTop - " + station[0] + ") * u_card.x, botY), " +
+      station[1] + ".0 * iceScale, " + snap + ", " + pulse + ");";
+  }).join("\n");
+
   // GLSL Shader A: Physical HDR Bent-Glass Neon Sign + Snell's Law Refractive Rime Ice & Icicles + Wind-Packed Snow Crust
   var BILLBOARD_FS = [
     "precision highp float;",
@@ -224,6 +250,8 @@
     "uniform vec2 u_res;",
     "uniform vec2 u_card;",
     "uniform float u_pad;",
+    "uniform vec4 u_botSnap[6];",
+    "uniform vec4 u_bead;",
     "uniform float u_time;",
     "uniform vec4 u_outerSeg;",
     "uniform float u_outerLeft;",
@@ -251,6 +279,27 @@
     "  return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;",
     "}",
 
+    `
+    // Coverage, warm root, specular ridge, lateral normal.
+    void addTooth(inout vec4 tooth, vec2 q, float depth, float snap, float pulse) {
+      if(abs(q.x) > 5.5 || q.y > depth + 2.5) return;
+      float t = clamp(q.y / depth, 0.0, 1.0);
+      // On short teeth the glaze itself masks most of the fractured root.
+      float cut = mix(depth, max(3.2, depth * 0.24), snap);
+      float fracture = (fract(floor(q.x * 1.2) * 0.61) - 0.45) * 2.8 * snap;
+      float edge = cut + fracture - q.y;
+      float width = (1.65 + depth * 0.088) * pow(1.0 - t, 0.82) + 0.24;
+      float x = q.x + 0.24 * sin(q.y * 0.87 + depth) * (1.0 - t);
+      float mask = smoothstep(-0.55, 0.55, min(width - abs(x), edge));
+      float ridge = 1.0 - smoothstep(0.0, 0.9, abs(x + width * 0.57));
+      ridge += snap * (1.0 - smoothstep(0.0, 1.2, abs(edge)));
+      float bead = pulse * (1.0 - smoothstep(0.6, 1.7, length(q - vec2(0.0, depth + 0.55))));
+      if(max(mask, bead) > tooth.x) {
+        tooth = vec4(max(mask, bead), 1.0 - smoothstep(0.08, 0.36, t),
+                     ridge + bead * 2.0, clamp(x / width, -1.0, 1.0));
+      }
+    }
+    `,
     "vec2 evalTube(vec2 p, vec2 halfB, float rad, vec4 segs, float segLeft){",
     "  float d = abs(sdRoundBox(p, halfB, rad));",
     "  float bootTop = smoothstep(3.0, 6.5, abs(p.x));",
@@ -301,12 +350,36 @@
     "  float cornerDist = min(min(length(p - vec2(halfCard.x, -halfCard.y)), length(p - vec2(halfCard.x, halfCard.y))), length(p - vec2(-halfCard.x, halfCard.y)));",
     "  float rimeNoise = ridged(px * 0.09);",
     "  float cornerRime = smoothstep(115.0, 12.0, cornerDist) * smoothstep(-28.0, 3.0, boxDist) * smoothstep(3.0, -4.0, boxDist) * smoothstep(0.42, 0.82, rimeNoise);",
-    "  float totalIce = clamp(iceMask + cornerRime * 0.75, 0.0, 1.0);",
+    `
+    float botY = px.y - (u_pad + u_card.y);
+    float side = halfCard.x - abs(p.x);
+    float botRimIce = 0.0;
+    vec4 tooth = vec4(0.0);
+    if(botY > -36.0 && botY < 39.0 && side > -6.0 && (botY > -4.5 || side < 4.5)) {
+      float corner = 1.0 - smoothstep(0.015, 0.12, min(uTop, 1.0 - uTop));
+      float lip = 2.0 + 2.2 * ridged(vec2(px.x * 0.027, 2.8)) + 1.5 * corner;
+      float grains = pow(ridged(vec2(px.x * 0.18, 0.5)), 5.0);
+      lip += 5.0 * grains * smoothstep(3.0, 15.0, side);
+      // Use distance to the rounded frame on the returns, never the card interior.
+      float creep = smoothstep(-36.0, -25.0, botY) * (1.0 - smoothstep(2.0, 4.5, side));
+      float span = max(creep, smoothstep(-4.5, -3.0, botY));
+      float outer = mix(1.4 + rimeNoise, lip, smoothstep(-12.0, 0.0, botY));
+      botRimIce = span * smoothstep(-4.5, -2.2, boxDist)
+        * (1.0 - smoothstep(outer - 0.65, outer + 0.45, boxDist));
+      if(botY >= 1.0) {
+        float iceScale = clamp(u_card.x / 920.0, 0.68, 1.0);
+        `, iceCalls, `
+      }
+    }
+    float bottomIce = max(botRimIce, tooth.x);
+    float totalIce = max(bottomIce, clamp(iceMask + cornerRime * 0.75, 0.0, 1.0));
+    `,
 
     "  vec2 iceGrad = vec2(",
     "    ridged((px + vec2(1.2, 0.0)) * 0.16) - ridged((px - vec2(1.2, 0.0)) * 0.16),",
     "    ridged((px + vec2(0.0, 1.2)) * 0.16) - ridged((px - vec2(0.0, 1.2)) * 0.16)",
     "  );",
+    "  iceGrad.x += tooth.x * tooth.w * 0.32;",
     "  vec2 pRefract = p + iceGrad * totalIce * 7.5;",
 
     "  float hum = 0.975 + 0.025 * sin(u_time * 38.0);",
@@ -335,6 +408,19 @@
     "    hdr = hdr * (1.0 + totalIce * 0.35) + iceTint * totalIce * 0.38 + vec3(1.0) * spec * totalIce * 1.65;",
     "  }",
 
+    `
+    if(bottomIce > 0.0) {
+      float rings = 0.5 + 0.5 * sin(botY * 2.1 + rimeNoise * 3.0);
+      vec3 crystal = mix(vec3(0.70, 0.88, 0.99), vec3(0.93, 0.98, 1.0), rings);
+      // Sample the same live tube circuits on either side of the electrode boots.
+      float endPower = p.x < 0.0 ? u_outerLeft : u_outerSeg.z;
+      float ruby = mix(endPower, u_outerSeg.w, smoothstep(53.0, 63.0, side));
+      vec3 scatter = (rubyGas * ruby + goldGas * u_innerSeg.w * 0.65) * hum;
+      float root = max(botRimIce * 0.48, tooth.y * tooth.x);
+      hdr = mix(hdr, hdr * 0.32 + crystal * vec3(0.30, 0.57, 0.85), bottomIce);
+      hdr += scatter * root * 0.68 + vec3(tooth.z * tooth.x * 1.6);
+    }
+    `,
     "  float snowEnv = smoothstep(0.085, 0.14, uTop) * smoothstep(0.992, 0.955, uTop);",
     "  float snowThick = (3.8 + fbm(vec2(uTop * 8.5 + 1.3, 0.5)) * 12.5 + noise(vec2(uTop * 28.0, 2.1)) * 2.2) * snowEnv;",
     "  float snowUnder = (1.6 + noise(vec2(uTop * 26.0, 6.2)) * 2.8) * snowEnv;",
@@ -345,6 +431,7 @@
     "  float alpha = clamp(lum * 1.18 + max(glass1, glass2) * 0.55 + totalIce * 0.72, 0.0, 1.0);",
     "  col = mix(col, vec3(0.09, 0.12, 0.17) + vec3(glassSpec), max(glass1, glass2) * (1.0 - clamp(lum * 1.6, 0.0, 1.0)));",
 
+    "  alpha = mix(alpha, 0.78 + 0.18 * min(1.0, tooth.z), bottomIce * smoothstep(1.0, 5.0, botY));",
     "  if(snowMask > 0.01){",
     "    float g1 = fbm(px * 0.45), g2 = fbm((px + vec2(1.0, 0.0)) * 0.45), g3 = fbm((px + vec2(0.0, 1.0)) * 0.45);",
     "    vec3 sn = normalize(vec3((g1 - g2) * 1.8, (g1 - g3) * 1.8 - 0.35, 1.0));",
@@ -1006,10 +1093,10 @@
   var snowAudioCtx = null, snowAudioGain = null, snowAudioFilter = null, snowAudioSrc = null, snowAudioBuf = null;
   var auroraEl = null, frostEl = null, navSnowEl = null;
 
-  function playSnowCrunch() {
+  function playSnowCrunch(iceClink) {
     if (!snowAudioPlaying || !snowAudioCtx || snowAudioCtx.state !== "running") return;
     try {
-      var dur = 0.24;
+      var dur = iceClink ? 0.13 : 0.24;
       var sr = snowAudioCtx.sampleRate || 44100;
       var len = Math.floor(sr * dur);
       var buf = snowAudioCtx.createBuffer(1, len, sr);
@@ -1022,10 +1109,10 @@
       src.buffer = buf;
       var filt = snowAudioCtx.createBiquadFilter();
       filt.type = "bandpass";
-      filt.frequency.value = 1150;
-      filt.Q.value = 0.9;
+      filt.frequency.value = iceClink ? 3800 : 1150;
+      filt.Q.value = iceClink ? 9 : 0.9;
       var g = snowAudioCtx.createGain();
-      g.gain.value = 0.28;
+      g.gain.value = iceClink ? 0.18 : 0.28;
       src.connect(filt);
       filt.connect(g);
       g.connect(snowAudioCtx.destination);
@@ -1250,15 +1337,15 @@
 
   var outerSegs = [1, 1, 1, 1, 1];
   var innerSegs = [1, 1, 1, 1, 1];
-  var fxPad = 42, fxW = 0, fxH = 0, fxCardW = 0, fxCardH = 0;
+  var fxPad = 42, fxPadBottom = 56, fxW = 0, fxH = 0, fxCardW = 0, fxCardH = 0;
 
   function shovelTipText() {
     var l = (document.documentElement.lang || "en").toLowerCase();
     if (shovelMode) {
-      if (l.indexOf("zh") === 0) return "点击底部雪堆铲雪 · 再点放回";
-      if (l.indexOf("fr") === 0) return "Cliquez la neige en bas · Échap";
-      if (l.indexOf("es") === 0) return "Haz clic en la nieve abajo · Esc";
-      return "Click snowdrift below · Esc to put back";
+      if (l.indexOf("zh") === 0) return "点冰柱或雪堆 · 再点放回";
+      if (l.indexOf("fr") === 0) return "Touchez la glace ou la neige · Échap";
+      if (l.indexOf("es") === 0) return "Toca el hielo o la nieve · Esc";
+      return "Tap icicles or snow · Esc to put back";
     }
     if (l.indexOf("zh") === 0) return "拿起铲子铲雪";
     if (l.indexOf("fr") === 0) return "Prendre la pelle à neige";
@@ -1313,6 +1400,8 @@
           billLocs = {
             res: billGl.getUniformLocation(billProg, "u_res"),
             card: billGl.getUniformLocation(billProg, "u_card"),
+            snap: billGl.getUniformLocation(billProg, "u_botSnap[0]"),
+            bead: billGl.getUniformLocation(billProg, "u_bead"),
             pad: billGl.getUniformLocation(billProg, "u_pad"),
             time: billGl.getUniformLocation(billProg, "u_time"),
             outerSeg: billGl.getUniformLocation(billProg, "u_outerSeg"),
@@ -1370,7 +1459,7 @@
           setTimeout(function () {
             if (!enabled) { scheduleColdSputter(); return; }
             var arr = Math.random() < 0.65 ? outerSegs : innerSegs;
-            var idx = Math.random() < 0.45 ? 0 : (Math.random() < 0.5 ? 1 : 2);
+            var idx = Math.floor(Math.random() * arr.length);
             var seq = Math.random() < 0.5
               ? [[0, 0.12], [45, 0.95], [90, 0.06], [150, 1.0], [215, 0.28], [260, 1.0]]
               : [[0, 0.18], [60, 1.0], [125, 0.08], [175, 0.82], [215, 0.14], [270, 1.0]];
@@ -1420,6 +1509,7 @@
     // 4. Fixed Top-Right Circular Plants-vs-Zombies Style Snow Shovel Medallion
     shovelBtn = document.createElement("button");
     shovelBtn.id = "xmas-shovel-dock";
+    if (prefersReduced) shovelBtn.style.display = "none";
     shovelBtn.type = "button";
     if (!enabled) shovelBtn.className = "off";
     shovelBtn.setAttribute("aria-label", "Snow shovel");
@@ -1496,7 +1586,7 @@
       navSnowEl.setAttribute("aria-hidden", "true");
       navHost.appendChild(navSnowEl);
       navHost.addEventListener("mouseenter", function () {
-        if (!enabled || !W) return;
+        if (!enabled || prefersReduced || !W) return;
         var rect = navHost.getBoundingClientRect();
         for (var k = 0; k < 10; k++) {
           puffs.push({
@@ -1534,14 +1624,134 @@
   var freezeProgress = 0.0;
   var frostOpacity = 0.0;
 
+  var previewSnap = params.get("snapice") === "1";
+  var snapTimes = new Float64Array(bottomIce.length);
+  var prevIceTime = 0;
+  var iceStep = 1;
+
+  function iceDepth(index) {
+    return bottomIce[index][1] * Math.max(0.68, Math.min(1, fxCardW / 920));
+  }
+
+  function breakTooth(index, rect) {
+    if (botSnap[index] > 0) return false;
+    botSnap[index] = 1;
+    snapTimes[index] = performance.now();
+    var depth = iceDepth(index);
+    // Stable preview trajectories without changing the storm's random source.
+    var seed = 7919 * (index + 1);
+    function random() {
+      if (!previewSnap) return Math.random();
+      seed = (1664525 * seed + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    var count = 5 + Math.floor(random() * 4);
+    for (var i = 0; i < count; i++) {
+      puffs.push({
+        isIcicleShard: true,
+        x: rect.left + bottomIce[index][0] * rect.width + random() * 5 - 2.5,
+        y: rect.bottom + depth * (0.25 + 0.75 * random()),
+        vx: (random() - 0.5) * 3.6, vy: random() * 2 - 0.6,
+        r: 2.4 + random() * 3, rot: random() * Math.PI,
+        vrot: (random() - 0.5) * 0.42
+      });
+    }
+    return true;
+  }
+
+  function updateBottomIce(t) {
+    if (prefersReduced) return;
+    var nowMs = performance.now();
+    for (var i = 0; i < botSnap.length; i++) {
+      if (!botSnap[i]) continue;
+      var age = Math.min(1, (nowMs - snapTimes[i]) / (fastSnow ? 4000 : 24000));
+      botSnap[i] = 1 - age * age * (3 - 2 * age);
+    }
+    if (previewSnap) {
+      // The rim can start below the fold. Keep the one-shot QA burst in view.
+      window.scrollBy({ top: cardEl.getBoundingClientRect().bottom - H * 0.48, behavior: "instant" });
+      var rect = cardEl.getBoundingClientRect();
+      [3, 4, 21].forEach(function (index) { breakTooth(index, rect); });
+      previewSnap = false;
+    }
+    for (var b = 0; b < beadStations.length; b++) {
+      var index = beadStations[b];
+      var phase = (t / (5.3 + 0.48 * b) + b * 0.26) % 1;
+      var pulse = botSnap[index] < 0.05 ? Math.pow(phase, 5) : 0;
+      if (beadPulse[b] > 0.72 && pulse < 0.1 && !botSnap[index] && t - prevIceTime < 0.5) {
+        var r = cardEl.getBoundingClientRect();
+        var y = r.bottom + iceDepth(index);
+        if (y > 0 && y < H) {
+          puffs.push({ isDrop: true, x: r.left + r.width * bottomIce[index][0], y: y, vx: 0, vy: 0.8 });
+        }
+      }
+      beadPulse[b] = pulse;
+    }
+    // Keep gravity and spin consistent across refresh rates, even after a pause.
+    iceStep = prevIceTime && t - prevIceTime < 0.1 ? (t - prevIceTime) * 60 : 1;
+    prevIceTime = t;
+  }
+
+  // Intersect the entire sweep segment with each tooth, including skipped frames.
+  function sweepIce(x0, y0, x1, y1) {
+    var r = cardEl.getBoundingClientRect();
+    if (Math.max(y0, y1) < r.bottom - 4 || Math.min(y0, y1) > r.bottom + 45) return;
+    var dx = x1 - x0;
+    for (var i = 0; i < bottomIce.length; i++) {
+      if (botSnap[i]) continue;
+      var x = r.left + bottomIce[i][0] * r.width;
+      var a = dx ? (x - 10 - x0) / dx : 0;
+      var b = dx ? (x + 10 - x0) / dx : 1;
+      var enter = Math.max(0, Math.min(a, b)), exit = Math.min(1, Math.max(a, b));
+      if (enter > exit || (!dx && Math.abs(x - x0) > 10)) continue;
+      var ya = y0 + enter * (y1 - y0), yb = y0 + exit * (y1 - y0);
+      if (Math.max(ya, yb) >= r.bottom - 4 && Math.min(ya, yb) <= r.bottom + iceDepth(i) + 10) {
+        breakTooth(i, r);
+      }
+    }
+  }
+
   // Interactive mouse/scroll wind wake & fir-tree shake spring state
   var pointerX = -9999, pointerY = -9999, pointerVx = 0, pointerVy = 0;
   var scrollWindY = 0, lastScrollY = window.scrollY || 0;
   var treeShakeAmp = 0, treeShakePhase = 0;
 
   if (season === "christmas") {
+    var lastMove = null, lastTouch = null;
+    function checkSweep(previous, point, time) {
+      if (!previous || !billProg || !enabled || prefersReduced || shovelMode) return;
+      var dt = time - previous.time;
+      var distance = Math.hypot(point.clientX - previous.x, point.clientY - previous.y);
+      if (dt < 180 && distance * 16 / Math.max(16, dt) > 2.4) {
+        sweepIce(previous.x, previous.y, point.clientX, point.clientY);
+      }
+    }
+
+    // Native scrolling cancels the pointer stream. Continue horizontal drags
+    // through passive touch events without taking over scrolling or pinch zoom.
+    function trackTouch(e) {
+      var touch = e.touches.length === 1 ? e.touches[0] : null;
+      if (touch && lastTouch && !lastMove && e.type === "touchmove" &&
+          Math.abs(touch.clientX - lastTouch.x) > Math.abs(touch.clientY - lastTouch.y)) {
+        checkSweep(lastTouch, touch, e.timeStamp);
+      }
+      lastTouch = touch && { x: touch.clientX, y: touch.clientY, time: e.timeStamp };
+    }
+    window.addEventListener("touchstart", trackTouch, { passive: true });
+    window.addEventListener("touchmove", trackTouch, { passive: true });
+    window.addEventListener("touchend", function () { lastTouch = null; });
+    window.addEventListener("touchcancel", function () { lastTouch = null; });
+
+    function rememberPointer(e) {
+      lastMove = { x: e.clientX, y: e.clientY, time: e.timeStamp, id: e.pointerId };
+    }
+    window.addEventListener("pointerdown", rememberPointer, { passive: true });
+    window.addEventListener("pointercancel", function () { lastMove = null; });
+    window.addEventListener("pointerup", function () { lastMove = null; });
     window.addEventListener("pointermove", function (e) {
       if (!enabled) return;
+      if (lastMove && e.pointerId === lastMove.id) checkSweep(lastMove, e, e.timeStamp);
+      rememberPointer(e);
       if (pointerX > -9000) {
         pointerVx = Math.max(-28, Math.min(28, (e.clientX - pointerX) * 0.65));
         pointerVy = Math.max(-28, Math.min(28, (e.clientY - pointerY) * 0.65));
@@ -1563,7 +1773,7 @@
 
     // Click the bottom-right fir tree to shake off snow, or click empty space for a subtle spindrift gust
     window.addEventListener("click", function (e) {
-      if (!enabled || shovelMode) return;
+      if (!enabled || prefersReduced || shovelMode) return;
       if (e.target && e.target.closest && e.target.closest("a, button, input, select, textarea, #xmas-shovel-dock, #xmas-snow-audio")) return;
       var tH = W < 560 ? 165 : (W < 768 ? 245 : 365);
       var tCX = W < 560 ? (W - 52) : (W < 768 ? (W - 84) : (W - 150));
@@ -1614,7 +1824,24 @@
     });
     window.addEventListener("click", function (e) {
       if (!shovelMode || !enabled) return;
-      if (e.target && e.target.closest && (e.target.closest("#xmas-shovel-dock") || e.target.closest("#xmas-snow-audio"))) return;
+      if (e.target.closest && e.target.closest("a, button, input, select, textarea")) return;
+      // Resolve the rim first: it can also be in the snowbank zone on short screens.
+      if (billProg && !prefersReduced) {
+        var rect = cardEl.getBoundingClientRect();
+        if (e.clientY >= rect.bottom - 18 && e.clientY <= rect.bottom + 48 &&
+            e.clientX >= rect.left - 8 && e.clientX <= rect.right + 8) {
+          e.preventDefault();
+          e.stopPropagation();
+          var snapped = false;
+          for (var i = 0; i < bottomIce.length; i++) {
+            if (Math.abs(rect.left + rect.width * bottomIce[i][0] - e.clientX) <= 75) {
+              if (breakTooth(i, rect)) snapped = true;
+            }
+          }
+          if (snapped) playSnowCrunch(true);
+          return;
+        }
+      }
       var bin = Math.max(0, Math.min(BINS - 1, Math.floor((e.clientX / Math.max(1, W)) * BINS)));
       var bankH = Math.max(frontBank[bin], midBank[bin]);
       // Generous bottom snow-clearing zone (works effortlessly whether drift is thin frost or 200px deep!)
@@ -1703,13 +1930,17 @@
       hatGlCanvas.height = Math.floor(hh * dpr);
       hatGl.viewport(0, 0, hatGlCanvas.width, hatGlCanvas.height);
     }
+    resizeBillboard();
+  }
+
+  function resizeBillboard() {
     if (billGlCanvas && billGl && cardEl) {
-      var r = cardEl.getBoundingClientRect();
-      if (r.width >= 80) {
-        fxCardW = Math.round(r.width);
-        fxCardH = Math.round(r.height);
+      // Layout dimensions stay stable while the DOM card tilts under the pointer.
+      if (cardEl.offsetWidth >= 80) {
+        fxCardW = cardEl.offsetWidth;
+        fxCardH = cardEl.offsetHeight;
         fxW = fxCardW + fxPad * 2;
-        fxH = fxCardH + fxPad * 2;
+        fxH = fxCardH + fxPad + fxPadBottom;
         billGlCanvas.style.left = -fxPad + "px";
         billGlCanvas.style.top = -fxPad + "px";
         billGlCanvas.style.width = fxW + "px";
@@ -1875,11 +2106,14 @@
 
       // A. Render WebGL Physical HDR Neon & Snell-Refractive Ice on Billboard
       if (billGl && billProg && fxW > 0) {
+        updateBottomIce(tSec);
         billGl.useProgram(billProg);
+        billGl.uniform4fv(billLocs.snap, botSnap);
+        billGl.uniform4fv(billLocs.bead, beadPulse);
         billGl.uniform2f(billLocs.res, fxW, fxH);
         billGl.uniform2f(billLocs.card, fxCardW, fxCardH);
         billGl.uniform1f(billLocs.pad, fxPad);
-        billGl.uniform1f(billLocs.time, tSec);
+        billGl.uniform1f(billLocs.time, prefersReduced ? 0 : tSec);
         billGl.uniform4f(billLocs.outerSeg, outerSegs[0], outerSegs[1], outerSegs[2], outerSegs[3]);
         billGl.uniform1f(billLocs.outerLeft, outerSegs[4]);
         billGl.uniform4f(billLocs.innerSeg, innerSegs[0], innerSegs[1], innerSegs[2], innerSegs[3]);
@@ -2053,6 +2287,39 @@
       // Shovel burst snow chunks & shattered glacial ice cubes
       for (var p = puffs.length - 1; p >= 0; p--) {
         var pf = puffs[p];
+        // Crystal fragments survive until impact, independent of ordinary puff fade.
+        if (pf.isIcicleShard || pf.isDrop) {
+          pf.x += pf.vx * iceStep;
+          pf.y += (pf.vy + 0.085 * iceStep) * iceStep;
+          pf.vy += 0.17 * iceStep;
+          var bin = Math.max(0, Math.min(BINS - 1, Math.floor(pf.x / W * BINS)));
+          if (pf.y >= H - frontBank[bin] * 0.92) {
+            if (pf.isIcicleShard) depositSnow(pf.x, 0.18);
+            puffs.splice(p, 1);
+            continue;
+          }
+          pCtx.save();
+          pCtx.translate(pf.x, pf.y);
+          pCtx.beginPath();
+          if (pf.isDrop) {
+            pCtx.ellipse(0, 0, 0.9, 1.7, 0, 0, Math.PI * 2);
+          } else {
+            pf.rot += pf.vrot * iceStep;
+            pCtx.rotate(pf.rot);
+            pCtx.moveTo(-pf.r * 0.52, -pf.r * 0.72);
+            pCtx.lineTo(pf.r * 0.28, -pf.r);
+            pCtx.lineTo(pf.r * 0.55, -pf.r * 0.18);
+            pCtx.lineTo(-pf.r * 0.22, pf.r);
+            pCtx.closePath();
+          }
+          pCtx.fillStyle = "rgba(186, 234, 255, 0.72)";
+          pCtx.strokeStyle = "rgba(247, 253, 255, 0.93)";
+          pCtx.lineWidth = 0.85;
+          pCtx.fill();
+          pCtx.stroke();
+          pCtx.restore();
+          continue;
+        }
         pf.x += pf.vx; pf.y += pf.vy; pf.vy += 0.14; pf.vx *= 0.985; pf.life -= 0.022;
         if (pf.rot !== undefined) pf.rot += pf.vrot || 0;
         if (pf.life <= 0) { puffs.splice(p, 1); continue; }
@@ -2099,12 +2366,23 @@
       }
     }
 
-    rafId = requestAnimationFrame(tick);
+    if (season !== "christmas" || !prefersReduced) rafId = requestAnimationFrame(tick);
   }
 
   resize();
   initScene();
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", function () {
+    resize();
+    if (enabled && prefersReduced && season === "christmas") tick();
+  });
+  // Translations and late font loads can reflow the card without a window resize.
+  if (cardEl && billProg && typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(function () {
+      if (fxCardW === cardEl.offsetWidth && fxCardH === cardEl.offsetHeight) return;
+      resizeBillboard();
+      if (enabled && prefersReduced) tick();
+    }).observe(cardEl);
+  }
   if (enabled) tick();
 
   function setEffectsEnabled(nextEnabled, persistKey) {
