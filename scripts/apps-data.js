@@ -439,8 +439,118 @@ var APPS_DATA = [
     ]
   },
   {
-    "id": "voltyn",
+    "id": "meetingrecorder",
     "num": "05",
+    "tier": "commercial",
+    "kind": "app",
+    "domain": "productivity",
+    "platforms": [
+      "macOS"
+    ],
+    "distribution": [
+      "direct_dmg"
+    ],
+    "name": {
+      "en": "MeetingRecorder",
+      "zh": "MeetingRecorder",
+      "fr": "MeetingRecorder",
+      "es": "MeetingRecorder"
+    },
+    "cat": {
+      "en": "macOS · Productivity & AI",
+      "zh": "macOS · 效率与 AI 复盘",
+      "fr": "macOS · Productivité & IA",
+      "es": "macOS · Productividad e IA"
+    },
+    "tag": {
+      "en": "Dual-track recorder for local AI review · ScreenCaptureKit + Metal",
+      "zh": "本地双音轨录屏与 AI Agent 复盘 · ScreenCaptureKit + Metal",
+      "fr": "Enregistreur double piste pour revue IA locale · ScreenCaptureKit + Metal",
+      "es": "Grabador de doble pista para revisión con IA local · ScreenCaptureKit + Metal"
+    },
+    "year": "2026",
+    "meta": {
+      "en": "v2.0.6 · macOS 14+ · Apple Silicon & Intel · 7-day trial / $19 one-time",
+      "zh": "v2.0.6 · macOS 14+ · Apple 芯片与 Intel · 7 天试用 / $19 买断",
+      "fr": "v2.0.6 · macOS 14+ · Apple Silicon & Intel · Essai 7 jours / 19 $ à vie",
+      "es": "v2.0.6 · macOS 14+ · Apple Silicon e Intel · Prueba 7 días / $19 pago único"
+    },
+    "icon": "assets/icons/meetingrecorder.png",
+    "img": "assets/meetingrecorder.jpg",
+    "alt": {
+      "en": "MeetingRecorder dual-track macOS launcher and Metal floating capsule",
+      "zh": "MeetingRecorder 双音轨快捷面板与 Metal 星尘悬浮胶囊",
+      "fr": "Lanceur MeetingRecorder double piste et capsule flottante Metal",
+      "es": "Lanzador MeetingRecorder de doble pista y cápsula flotante Metal"
+    },
+    "desc": {
+      "en": "100% local dual-track macOS screen and meeting recorder with zero cloud bots. Separates system audio (Track 0) and your microphone (Track 1) into one MP4/M4A, pairs with a stealth Metal floating capsule, and installs a 1-click CLI + Agent Skill for Claude Code, Codex, and Gemini.",
+      "zh": "零云端机器人的 100% 本地 macOS 双轨录屏与会议录制工具。将系统声音（Track 0）与麦克风（Track 1）物理分轨写入单个 MP4/M4A，搭配录屏自动隐身的 Metal 星尘胶囊，并一键安装面向 Claude Code、Codex 与 Gemini 的原生 CLI 和复盘 Skill。",
+      "fr": "Enregistreur local double piste pour macOS sans bot cloud. Sépare l’audio système (piste 0) et le micro (piste 1) dans un seul MP4/M4A, avec capsule Metal invisible à l’image et installation en un clic du CLI + Skill pour Claude Code, Codex et Gemini.",
+      "es": "Grabador local de doble pista para macOS sin bots en la nube. Separa el audio del sistema (pista 0) y el micrófono (pista 1) en un único MP4/M4A, con cápsula Metal invisible en el vídeo e instalación en un clic de CLI + Skill para Claude Code, Codex y Gemini."
+    },
+    "tech": [
+      "Swift",
+      "ScreenCaptureKit",
+      "AVAssetWriter",
+      "Metal",
+      "Whisper",
+      "Ed25519",
+      "Cloudflare Workers",
+      "Stripe"
+    ],
+    "notes": {
+      "en": [
+        "Hardware-channel speaker separation via ScreenCaptureKit + AVCaptureSession: writes system audio and microphone onto independent sample-aligned AAC tracks (.mp4 / .m4a) with 10-second crash-safe movie fragmentation and a non-activating Metal stop capsule excluded from captured frames.",
+        "Bundles a native Universal Swift CLI (meetingrecorder-cli) and cross-agent meeting-review Skill (offline Whisper dual-track transcription, 64 kbps mono AI audio export, keyframe extraction), backed by offline Ed25519 licenses on Cloudflare Workers + D1 + Stripe."
+      ],
+      "zh": [
+        "基于 ScreenCaptureKit + AVCaptureSession 实现物理声道级说话人分离：系统音频与麦克风独立对齐写入双 AAC 音轨（.mp4 / .m4a），支持 10 秒防崩溃分片落盘与录屏画面自动隐身的非激活 Metal 星尘控制胶囊。",
+        "内置双架构原生 Swift CLI（meetingrecorder-cli）与跨 Agent 的 meeting-review Skill（离线 Whisper 分轨转写、64 kbps 单声道 AI 语音导出与关键帧抽图），配合 Cloudflare Workers + D1 + Stripe 离线 Ed25519 买断授权与 14 天自助退款。"
+      ],
+      "fr": [
+        "Séparation matérielle des locuteurs via ScreenCaptureKit + AVCaptureSession : écrit l’audio système et le micro sur deux pistes AAC alignées (.mp4 / .m4a) avec fragmentation anti-crash de 10 s et capsule Metal exclue du flux capturé.",
+        "Intègre un CLI Swift universel (meetingrecorder-cli) et le Skill meeting-review (transcription locale Whisper double piste, export audio IA mono 64 kbps, images clés), propulsé par des licences hors ligne Ed25519 sur Cloudflare Workers + D1 + Stripe."
+      ],
+      "es": [
+        "Separación física de hablantes con ScreenCaptureKit + AVCaptureSession: escribe el audio del sistema y el micrófono en pistas AAC independientes alineadas (.mp4 / .m4a) con fragmentación segura cada 10 s y cápsula Metal excluida del vídeo.",
+        "Incluye un CLI Swift universal (meetingrecorder-cli) y el Skill meeting-review (transcripción local Whisper de doble pista, exportación de audio IA mono a 64 kbps y fotogramas clave), respaldado por licencias Ed25519 sin conexión en Cloudflare Workers + D1 + Stripe."
+      ]
+    },
+    "links": [
+      {
+        "label": {
+          "en": "Website & 7-day trial ↗",
+          "zh": "官网与 7 天免费试用 ↗",
+          "fr": "Site & essai 7 jours ↗",
+          "es": "Sitio web y prueba 7 días ↗"
+        },
+        "href": "https://meetingrecorder.levicraft.app/",
+        "primary": true
+      },
+      {
+        "label": {
+          "en": "User Guide ↗",
+          "zh": "使用指南 ↗",
+          "fr": "Guide ↗",
+          "es": "Guía de uso ↗"
+        },
+        "href": "https://meetingrecorder.levicraft.app/guide"
+      },
+      {
+        "label": {
+          "en": "Engineering post ↗",
+          "zh": "技术复盘 ↗",
+          "fr": "Article technique ↗",
+          "es": "Artículo técnico ↗"
+        },
+        "href": "https://levi-blog.pages.dev/blog/local-interview-recorder-ai-review-en/"
+      }
+    ]
+  },
+  {
+    "id": "voltyn",
+    "num": "06",
     "tier": "commercial",
     "kind": "app",
     "domain": "system",
@@ -534,7 +644,7 @@ var APPS_DATA = [
   },
   {
     "id": "glasswitch",
-    "num": "06",
+    "num": "07",
     "tier": "commercial",
     "kind": "app",
     "domain": "system",
@@ -627,7 +737,7 @@ var APPS_DATA = [
   },
   {
     "id": "codex-viewer",
-    "num": "07",
+    "num": "08",
     "tier": "hybrid",
     "kind": "app",
     "domain": "devtools",
@@ -729,7 +839,7 @@ var APPS_DATA = [
   },
   {
     "id": "mindnotes",
-    "num": "08",
+    "num": "09",
     "tier": "commercial",
     "kind": "app",
     "domain": "productivity",
@@ -813,7 +923,7 @@ var APPS_DATA = [
   },
   {
     "id": "utc-time-looker",
-    "num": "09",
+    "num": "10",
     "tier": "hybrid",
     "kind": "app",
     "domain": "devtools",
