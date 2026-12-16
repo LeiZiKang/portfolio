@@ -55,7 +55,17 @@
     "#seasonal-snowdrift-gl,#seasonal-particles-2d{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .35s ease;}",
     "#seasonal-snowdrift-gl{z-index:44;}",
     "#seasonal-particles-2d{z-index:46;}",
-    "#seasonal-snowdrift-gl.off,#seasonal-particles-2d.off{opacity:0;}",
+    "#seasonal-snowdrift-gl.off,#seasonal-particles-2d.off,#xmas-aurora-veil.off,#xmas-frost-vignette.off{opacity:0 !important;}",
+    /* Subtle Night Sky Aurora / Winter Mist Veil (dark mode only, non-intrusive) */
+    "#xmas-aurora-veil{position:fixed;top:0;left:0;right:0;height:42vh;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s ease;background:radial-gradient(62% 75% at 22% 0%,rgba(56,189,248,.09) 0%,rgba(56,189,248,0) 70%),radial-gradient(54% 70% at 78% 4%,rgba(246,197,43,.06) 0%,rgba(246,197,43,0) 68%),radial-gradient(48% 65% at 50% 0%,rgba(129,140,248,.07) 0%,rgba(129,140,248,0) 72%);filter:blur(28px);animation:xmas-aurora-drift 26s ease-in-out infinite alternate;}",
+    "html[data-theme='dark'] #xmas-aurora-veil{opacity:.95;}",
+    "@keyframes xmas-aurora-drift{0%{transform:translate3d(-2%,0,0) scale(1);}50%{transform:translate3d(2%,1.5%,0) scale(1.04);}100%{transform:translate3d(-1%,-1%,0) scale(1.02);}}",
+    /* Delicate Viewport Corner Frost Vignette (grows subtly over time, melts near cursor) */
+    "#xmas-frost-vignette{position:fixed;inset:0;pointer-events:none;z-index:45;opacity:0;transition:opacity .8s ease;background:radial-gradient(circle at 0% 0%,rgba(210,235,255,.16) 0%,rgba(210,235,255,0) 24%),radial-gradient(circle at 100% 0%,rgba(210,235,255,.14) 0%,rgba(210,235,255,0) 22%),radial-gradient(circle at 0% 100%,rgba(195,226,252,.18) 0%,rgba(195,226,252,0) 26%),radial-gradient(circle at 100% 100%,rgba(195,226,252,.18) 0%,rgba(195,226,252,0) 26%);}",
+    /* Delicate DOM Ledge Snow Cap on top nav */
+    ".xmas-nav-snow{position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 8px 8px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(240,248,255,.72) 12%,rgba(255,255,255,.9) 38%,rgba(226,240,255,.78) 68%,rgba(245,250,255,.82) 88%,rgba(255,255,255,0) 100%);box-shadow:0 2px 8px rgba(186,230,253,.28);opacity:0;transform-origin:top center;transition:opacity .6s ease,transform .45s ease;}",
+    "html[data-season='christmas'] .xmas-nav-snow{opacity:.78;}",
+    "@media(prefers-reduced-motion:reduce){#xmas-aurora-veil{animation:none;}}",
     ".ny-badge-brand{display:inline-flex;align-items:center;margin-left:8px;padding:2px 6px;border-radius:999px;font:700 10px/1 var(--mono);letter-spacing:.06em;color:#D6A84A;background:rgba(214,168,74,.14);border:1px solid rgba(214,168,74,.45);vertical-align:middle;}",
     "#season-toggle{font-size:14px;line-height:1;opacity:.88;}",
     "#season-toggle.off{opacity:.38;}",
@@ -869,93 +879,78 @@
     "  float depthInSnow = max(0.0, surfH - yFromBot);",
 
     "  float macroSlope = (hRight - hLeft) / 12.0;",
-    "  vec2 gp = vec2(px.x * 0.16 + seed * 17.0, yFromBot * 0.22 + seed * 9.0);",
-    "  float g0 = fbm(gp), gx = fbm(gp + vec2(0.45, 0.0)), gy = fbm(gp + vec2(0.0, 0.45));",
-    "  float strata = (noise(vec2(px.x * 0.025 + seed, yFromBot * 0.14)) - 0.5) * 0.35;",
-    "  vec3 N = normalize(vec3(-macroSlope * 1.35 + (g0 - gx) * 1.9, 0.38 + (g0 - gy) * 1.9 + strata, 1.0));",
+    "  // Soft wind-carved sastrugi (flowing alpine snow ripples) + pillowy powder relief",
+    "  vec2 sasP = vec2(px.x * 0.018 + yFromBot * 0.008 + seed * 3.1, yFromBot * 0.045 + seed * 1.7);",
+    "  float sastrugi = fbm(sasP) * 0.55 + fbm(sasP * 2.1 + vec2(4.2, 1.9)) * 0.25;",
+    "  vec2 gp = vec2(px.x * 0.09 + seed * 17.0, yFromBot * 0.13 + seed * 9.0);",
+    "  float g0 = fbm(gp), gx = fbm(gp + vec2(0.55, 0.0)), gy = fbm(gp + vec2(0.0, 0.55));",
+    "  float strata = (sastrugi - 0.42) * 0.52;",
+    "  vec3 N = normalize(vec3(-macroSlope * 1.25 + (g0 - gx) * 1.15, 0.48 + (g0 - gy) * 1.15 + strata, 1.0));",
 
-    "  vec3 Lsky = normalize(vec3(-0.32, 0.78, 0.54));",
+    "  vec3 Lsky = normalize(vec3(-0.30, 0.80, 0.52));",
     "  float diff = clamp(dot(N, Lsky), 0.0, 1.0);",
-    "  float powder = 0.58 + 0.42 * pow(diff, 0.75);",
+    "  // Velvety Oren-Nayar-inspired powder wrap lighting (soft, luminous, never muddy)",
+    "  float powder = 0.66 + 0.34 * pow(diff, 0.68);",
 
-    "  float packT = clamp(depthInSnow / max(22.0, surfH), 0.0, 1.0);",
-    "  vec3 albedo = mix(vec3(0.93, 0.96, 1.0), vec3(0.64, 0.75, 0.88), packT * 0.68);",
-    "  albedo *= mix(1.0, 0.70, depthTint);",
+    "  float packT = clamp(depthInSnow / max(28.0, surfH), 0.0, 1.0);",
+    "  // Luminous moonlit alpine palette: ivory-white crest -> periwinkle mid -> clean twilight-blue base",
+    "  vec3 crestCol = vec3(0.98, 0.99, 1.0);",
+    "  vec3 midSnow  = vec3(0.84, 0.90, 0.97);",
+    "  vec3 baseSnow = vec3(0.60, 0.72, 0.86);",
+    "  vec3 albedo = mix(crestCol, midSnow, smoothstep(0.0, 0.42, packT));",
+    "  albedo = mix(albedo, baseSnow, smoothstep(0.36, 1.0, packT) * 0.72);",
+    "  // Subtle sastrugi crest highlight & valley cool tint",
+    "  albedo += vec3(0.05, 0.06, 0.08) * smoothstep(0.46, 0.72, sastrugi);",
+    "  albedo *= mix(1.0, 0.78, depthTint);",
     "  vec3 col = albedo * powder;",
 
-    "  float rimSSS = exp(-depthInSnow * 0.22);",
-    "  col += vec3(0.10, 0.14, 0.20) * rimSSS;",
+    "  // Crisp moonlit backlit powder rim along the snowbank contour",
+    "  float rimSSS = exp(-depthInSnow * 0.16);",
+    "  float crispEdge = exp(-depthInSnow * 0.55);",
+    "  col += vec3(0.14, 0.19, 0.26) * rimSSS + vec3(0.18, 0.21, 0.25) * crispEdge;",
 
-    "  // Bottom-up glaciation: once snow exceeds 50% of page height, overburden weight compresses lower snow into crystalline blue ice 🧊!",
-    "  float iceMask = 0.0;",
+    "  // Graceful pearlescent frosted-firn sheen when snow grows deep (replaces harsh blocky blue ice wall)",
+    "  float frostMask = 0.0;",
     "  if(u_freeze > 0.005){",
-    "    float frontWave = (fbm(vec2(px.x * 0.016 + seed * 2.3, 3.7)) - 0.5) * 38.0",
-    "                    + (ridged(vec2(px.x * 0.055, seed)) - 0.5) * 16.0;",
-    "    float maxIceTop = surfH * 0.64;",
-    "    float iceHorizon = maxIceTop * smoothstep(0.0, 1.0, u_freeze) + frontWave * u_freeze;",
-    "    // Keep at least a fresh powder snow cap of ~28px at the very crest",
-    "    iceHorizon = min(iceHorizon, max(0.0, surfH - 28.0));",
-    "    iceMask = smoothstep(iceHorizon + 26.0, iceHorizon - 18.0, yFromBot) * smoothstep(0.0, 0.18, u_freeze);",
+    "    float wave = (fbm(vec2(px.x * 0.012 + seed * 2.3, 3.7)) - 0.5) * 44.0;",
+    "    float frostHorizon = min(surfH * 0.58 * smoothstep(0.0, 1.0, u_freeze) + wave * u_freeze, max(0.0, surfH - 36.0));",
+    "    frostMask = smoothstep(frostHorizon + 42.0, frostHorizon - 28.0, yFromBot) * smoothstep(0.0, 0.25, u_freeze);",
     "  }",
 
-    "  if(iceMask > 0.005){",
-    "    float iceDepthT = clamp(1.0 - yFromBot / max(1.0, surfH * 0.64), 0.0, 1.0);",
-    "    // Organically domain-warped glacial ice blocks & natural stress fractures (no uniform honeycomb grid!)",
-    "    vec2 warp = vec2(fbm(px * 0.013 + seed), fbm(px * 0.013 + vec2(9.2, 4.7))) * 34.0;",
-    "    vec2 wPx = px + (warp - 17.0);",
-    "    vec2 cell = iceCells(wPx * vec2(0.0082, 0.0102) + vec2(seed * 2.1, 0.4));",
-    "    vec2 subCell = iceCells(wPx * vec2(0.020, 0.024) + vec2(7.4, seed * 3.0));",
-    "    float crackField = smoothstep(0.24, 0.74, fbm(px * 0.0075 + seed * 1.9));",
-    "    float blockBevel = smoothstep(0.052, 0.005, cell.y) * (0.35 + 0.65 * crackField);",
-    "    float subCrack   = smoothstep(0.032, 0.004, subCell.y) * 0.34 * crackField;",
-    "    float longCrack  = pow(clamp(1.0 - abs(fbm(px * vec2(0.007, 0.011) + seed) - 0.5) * 8.5, 0.0, 1.0), 3.0) * 0.55;",
-
-    "    // Smooth, glassy low-frequency crystal normals (zero grainy sandpaper noise!)",
-    "    float s0 = fbm(px * 0.009 + seed), sx = fbm((px + vec2(4.0, 0.0)) * 0.009 + seed), sy = fbm((px + vec2(0.0, 4.0)) * 0.009 + seed);",
-    "    vec3 iceN = normalize(vec3((s0 - sx) * 1.65 - macroSlope * 0.45, (s0 - sy) * 1.65 + 0.28 + blockBevel * 0.22, 1.0));",
-    "    float iceDiff = clamp(dot(iceN, Lsky), 0.0, 1.0);",
-    "    vec3 Hvec = normalize(Lsky + vec3(-0.18, 0.25, 1.0));",
-    "    float iceSpec = pow(max(0.0, dot(iceN, Hvec)), 42.0);",
-    "    // Broad diagonal glass reflection bands across the smooth ice sheet",
-    "    float diagSheen = pow(0.5 + 0.5 * sin((px.x * 0.68 + yFromBot * 0.95) * 0.022 + s0 * 3.2), 6.0) * 0.22;",
-
-    "    // Rich translucent glacier palette (frosty aquamarine firn -> clear cerulean ice -> deep arctic sapphire)",
-    "    vec3 youngIce = vec3(0.66, 0.89, 0.98);",
-    "    vec3 midIce   = vec3(0.15, 0.56, 0.84);",
-    "    vec3 deepIce  = vec3(0.035, 0.22, 0.44);",
-    "    vec3 iceCol = mix(youngIce, midIce, smoothstep(0.0, 0.46, iceDepthT));",
-    "    iceCol = mix(iceCol, deepIce, smoothstep(0.40, 1.0, iceDepthT));",
-    "    iceCol *= mix(1.0, 0.78, depthTint);",
-    "    iceCol *= (0.80 + 0.28 * iceDiff);",
-
-    "    // Crisp frosted block seams, hairline cracks & glossy specular sheen",
-    "    float veins = clamp(blockBevel * 0.78 + subCrack + longCrack, 0.0, 1.0);",
-    "    iceCol = mix(iceCol, vec3(0.86, 0.96, 1.0), veins * 0.65);",
-    "    float bubble = step(0.9965, hash(floor(px * 0.45) + seed)) * (1.0 - veins) * 0.48;",
-    "    iceCol += vec3(0.72, 0.92, 1.0) * (diagSheen + bubble) + vec3(1.0) * (iceSpec * 0.85 + blockBevel * 0.12);",
-
-    "    col = mix(col, clamp(iceCol, 0.0, 1.0), iceMask);",
-    "    // Genuine glassy translucency: let the buried fir tree, warm bulbs & frozen webpage dimly refract through the ice!",
-    "    float clearGlass = (1.0 - veins * 0.75) * iceMask;",
-    "    cov *= (1.0 - clearGlass * (isFront ? 0.36 : 0.64));",
+    "  if(frostMask > 0.005){",
+    "    float fDepthT = clamp(1.0 - yFromBot / max(1.0, surfH * 0.62), 0.0, 1.0);",
+    "    // Silky wind-packed frost ribbons & moonlit pearlescent sheen",
+    "    vec2 fw = vec2(fbm(px * 0.010 + seed), fbm(px * 0.010 + vec2(6.4, 2.9))) * 24.0;",
+    "    float ribbon = smoothstep(0.54, 0.78, fbm((px + fw) * vec2(0.012, 0.028) + seed));",
+    "    float diagSheen = pow(0.5 + 0.5 * sin((px.x * 0.52 + yFromBot * 0.85) * 0.018 + sastrugi * 2.6), 5.0) * 0.16;",
+    "    vec3 pearlTop  = vec3(0.84, 0.93, 0.99);",
+    "    vec3 pearlBase = vec3(0.62, 0.80, 0.94);",
+    "    vec3 frostCol = mix(pearlTop, pearlBase, smoothstep(0.0, 1.0, fDepthT)) * (0.86 + 0.18 * diff);",
+    "    frostCol *= mix(1.0, 0.82, depthTint);",
+    "    frostCol += vec3(0.16, 0.20, 0.24) * ribbon * 0.55 + vec3(0.75, 0.90, 1.0) * diagSheen;",
+    "    col = mix(col, clamp(frostCol, 0.0, 1.0), frostMask * 0.72);",
     "  }",
 
-    "  // Warm tungsten fairy-light glow diffusing & refracting THROUGH the snowdrift / glacier burying the fir tree!",
-    "  float dTree = length(vec2(px.x - u_treePos.x, yFromBot - min(surfH * 0.65, u_treePos.y * 0.32)));",
-    "  float treeGlow = exp(-dTree / (95.0 + iceMask * 45.0)) * min(1.0, surfH / 22.0);",
-    "  vec3 bulbScatter = mix(vec3(1.0, 0.62, 0.24), vec3(0.75, 0.88, 1.0), iceMask * 0.32);",
-    "  col += bulbScatter * treeGlow * (isFront ? (0.38 + iceMask * 0.20) : 0.22);",
+    "  // Warm tungsten fairy-light glow pooling softly across the snowdrift around the fir tree",
+    "  float dTree = length(vec2(px.x - u_treePos.x, yFromBot - min(surfH * 0.72, u_treePos.y * 0.34)));",
+    "  float treeGlow = exp(-dTree / (115.0 + frostMask * 35.0)) * min(1.0, surfH / 18.0);",
+    "  float treePulse = 0.92 + 0.08 * sin(u_time * 2.1);",
+    "  col += vec3(1.0, 0.68, 0.30) * treeGlow * treePulse * (isFront ? 0.42 : 0.26);",
 
+    "  // Subtle warm-coral neon bounce light from the billboard overhead",
     "  float dSign = abs(px.x - u_signCenter.x);",
-    "  float neonRefl = exp(-pow(dSign / 340.0, 2.0)) * (rimSSS + iceMask * 0.35) * u_neonPwr;",
-    "  col += vec3(1.0, 0.42, 0.24) * neonRefl * 0.14;",
+    "  float neonRefl = exp(-pow(dSign / 360.0, 2.0)) * (rimSSS * 0.9 + frostMask * 0.25) * u_neonPwr;",
+    "  col += vec3(1.0, 0.48, 0.28) * neonRefl * 0.16;",
 
+    "  // Crisp winter-night diamond-dust micro-sparkles (cool moonlight + warm gold near the tree)",
     "  if(isFront){",
-    "    vec2 cell = floor(px * 0.85);",
-    "    float rnd = hash(cell + seed);",
-    "    if(rnd > 0.9945){",
-    "      float tw = 0.5 + 0.5 * sin(u_time * 3.2 + rnd * 600.0);",
-    "      col += vec3(0.85, 0.94, 1.0) * pow(tw, 3.0) * 0.65 * (exp(-depthInSnow * 0.05) + iceMask * 0.55);",
+    "    vec2 spCell = floor(px * 0.72);",
+    "    float rnd = hash(spCell + seed);",
+    "    if(rnd > 0.9915){",
+    "      float tw = 0.5 + 0.5 * sin(u_time * (2.6 + fract(rnd * 91.0) * 2.4) + rnd * 600.0);",
+    "      float spark = pow(tw, 3.2) * (0.45 + 0.55 * exp(-depthInSnow * 0.035) + frostMask * 0.45);",
+    "      vec3 sparkCol = mix(vec3(0.88, 0.96, 1.0), vec3(1.0, 0.84, 0.56), clamp(treeGlow * 1.4, 0.0, 1.0));",
+    "      col += sparkCol * spark * 0.82;",
     "    }",
     "  }",
 
@@ -1008,7 +1003,35 @@
   var shovelMode = false, shovelClearAnim = 0;
   var snowAudioBtn = null;
   var snowAudioPlaying = false, snowAudioLoading = false;
-  var snowAudioCtx = null, snowAudioGain = null, snowAudioSrc = null, snowAudioBuf = null;
+  var snowAudioCtx = null, snowAudioGain = null, snowAudioFilter = null, snowAudioSrc = null, snowAudioBuf = null;
+  var auroraEl = null, frostEl = null, navSnowEl = null;
+
+  function playSnowCrunch() {
+    if (!snowAudioPlaying || !snowAudioCtx || snowAudioCtx.state !== "running") return;
+    try {
+      var dur = 0.24;
+      var sr = snowAudioCtx.sampleRate || 44100;
+      var len = Math.floor(sr * dur);
+      var buf = snowAudioCtx.createBuffer(1, len, sr);
+      var ch = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) {
+        var env = Math.sin((i / len) * Math.PI);
+        ch[i] = (Math.random() * 2 - 1) * env * env * 0.45;
+      }
+      var src = snowAudioCtx.createBufferSource();
+      src.buffer = buf;
+      var filt = snowAudioCtx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.value = 1150;
+      filt.Q.value = 0.9;
+      var g = snowAudioCtx.createGain();
+      g.gain.value = 0.28;
+      src.connect(filt);
+      filt.connect(g);
+      g.connect(snowAudioCtx.destination);
+      src.start();
+    } catch (_) {}
+  }
   var snowAudioFallback = null, snowAudioStopTimer = null;
   // Field recording: "20221229 - Abisko Turiststation at night - Wind and snow"
   // by Fabricio Cardenas (Wikimedia Commons, CC BY-SA 4.0), equal-power crossfaded for seamless looping.
@@ -1019,6 +1042,7 @@
     var l = (document.documentElement.lang || "en").toLowerCase();
     if (l.indexOf("zh") === 0) return "雪声";
     if (l.indexOf("fr") === 0) return "Neige";
+    if (l.indexOf("es") === 0) return "Nieve";
     return "Snow";
   }
 
@@ -1027,10 +1051,12 @@
     if (snowAudioPlaying) {
       if (l.indexOf("zh") === 0) return "关闭真实雪声白噪音";
       if (l.indexOf("fr") === 0) return "Couper le bruit de neige";
+      if (l.indexOf("es") === 0) return "Silenciar sonido de nieve";
       return "Mute ambient snow sound";
     }
     if (l.indexOf("zh") === 0) return "开启真实雪声白噪音";
     if (l.indexOf("fr") === 0) return "Activer le bruit de neige";
+    if (l.indexOf("es") === 0) return "Activar sonido de nieve";
     return "Play ambient snow sound";
   }
 
@@ -1160,9 +1186,13 @@
     try {
       if (!snowAudioCtx) {
         snowAudioCtx = new AudioCtx();
+        snowAudioFilter = snowAudioCtx.createBiquadFilter();
+        snowAudioFilter.type = "lowpass";
+        snowAudioFilter.frequency.value = 2600;
         snowAudioGain = snowAudioCtx.createGain();
         snowAudioGain.gain.value = 0.0001;
-        snowAudioGain.connect(snowAudioCtx.destination);
+        snowAudioGain.connect(snowAudioFilter);
+        snowAudioFilter.connect(snowAudioCtx.destination);
       }
       if (snowAudioCtx.state === "suspended") {
         snowAudioCtx.resume().catch(function () {});
@@ -1227,10 +1257,12 @@
     if (shovelMode) {
       if (l.indexOf("zh") === 0) return "点击底部雪堆铲雪 · 再点放回";
       if (l.indexOf("fr") === 0) return "Cliquez la neige en bas · Échap";
+      if (l.indexOf("es") === 0) return "Haz clic en la nieve abajo · Esc";
       return "Click snowdrift below · Esc to put back";
     }
     if (l.indexOf("zh") === 0) return "拿起铲子铲雪";
     if (l.indexOf("fr") === 0) return "Prendre la pelle à neige";
+    if (l.indexOf("es") === 0) return "Tomar la pala de nieve";
     return "Pick up snow shovel";
   }
 
@@ -1443,6 +1475,44 @@
   }
 
   // Foreground 3D Perspective Snowfall & Spray Canvas
+  if (season === "christmas") {
+    auroraEl = document.createElement("div");
+    auroraEl.id = "xmas-aurora-veil";
+    auroraEl.setAttribute("aria-hidden", "true");
+    if (!enabled) auroraEl.className = "off";
+    document.body.appendChild(auroraEl);
+
+    frostEl = document.createElement("div");
+    frostEl.id = "xmas-frost-vignette";
+    frostEl.setAttribute("aria-hidden", "true");
+    if (!enabled) frostEl.className = "off";
+    document.body.appendChild(frostEl);
+
+    var navHost = document.querySelector("header, nav.top-nav, .site-header");
+    if (navHost) {
+      if (getComputedStyle(navHost).position === "static") navHost.style.position = "relative";
+      navSnowEl = document.createElement("div");
+      navSnowEl.className = "xmas-nav-snow";
+      navSnowEl.setAttribute("aria-hidden", "true");
+      navHost.appendChild(navSnowEl);
+      navHost.addEventListener("mouseenter", function () {
+        if (!enabled || !W) return;
+        var rect = navHost.getBoundingClientRect();
+        for (var k = 0; k < 10; k++) {
+          puffs.push({
+            x: rect.left + Math.random() * rect.width,
+            y: rect.top + 4,
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: 0.4 + Math.random() * 1.3,
+            r: 2.0 + Math.random() * 2.4,
+            isIce: false,
+            life: 0.75
+          });
+        }
+      });
+    }
+  }
+
   partCanvas = document.createElement("canvas");
   partCanvas.id = "seasonal-particles-2d";
   if (!enabled) partCanvas.className = "off";
@@ -1462,6 +1532,60 @@
   var heightTexBytes = new Uint8Array(BINS * 4);
   var boughSnowLevel = 0.22;
   var freezeProgress = 0.0;
+  var frostOpacity = 0.0;
+
+  // Interactive mouse/scroll wind wake & fir-tree shake spring state
+  var pointerX = -9999, pointerY = -9999, pointerVx = 0, pointerVy = 0;
+  var scrollWindY = 0, lastScrollY = window.scrollY || 0;
+  var treeShakeAmp = 0, treeShakePhase = 0;
+
+  if (season === "christmas") {
+    window.addEventListener("pointermove", function (e) {
+      if (!enabled) return;
+      if (pointerX > -9000) {
+        pointerVx = Math.max(-28, Math.min(28, (e.clientX - pointerX) * 0.65));
+        pointerVy = Math.max(-28, Math.min(28, (e.clientY - pointerY) * 0.65));
+      }
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      // Warmth of cursor near screen corners gently melts corner frost
+      if (frostOpacity > 0.05 && (e.clientX < 180 || e.clientX > W - 180) && (e.clientY < 180 || e.clientY > H - 180)) {
+        frostOpacity = Math.max(0.04, frostOpacity - 0.025);
+      }
+    }, { passive: true });
+
+    window.addEventListener("scroll", function () {
+      if (!enabled) return;
+      var sy = window.scrollY || 0;
+      scrollWindY = Math.max(-18, Math.min(18, (sy - lastScrollY) * 0.32));
+      lastScrollY = sy;
+    }, { passive: true });
+
+    // Click the bottom-right fir tree to shake off snow, or click empty space for a subtle spindrift gust
+    window.addEventListener("click", function (e) {
+      if (!enabled || shovelMode) return;
+      if (e.target && e.target.closest && e.target.closest("a, button, input, select, textarea, #xmas-shovel-dock, #xmas-snow-audio")) return;
+      var tH = W < 560 ? 165 : (W < 768 ? 245 : 365);
+      var tCX = W < 560 ? (W - 52) : (W < 768 ? (W - 84) : (W - 150));
+      if (Math.abs(e.clientX - tCX) < tH * 0.34 && e.clientY > H - tH * 1.05) {
+        treeShakeAmp = Math.min(6.5, treeShakeAmp + 4.2);
+        boughSnowLevel = Math.max(0.12, boughSnowLevel - 0.16);
+        playSnowCrunch();
+        for (var k = 0; k < 36; k++) {
+          puffs.push({
+            x: tCX + (Math.random() - 0.5) * tH * 0.45,
+            y: H - Math.random() * tH * 0.85,
+            vx: (Math.random() - 0.5) * 4.5,
+            vy: -(0.6 + Math.random() * 2.8),
+            r: 2.2 + Math.random() * 3.8,
+            isIce: false,
+            life: 0.95
+          });
+        }
+        depositSnow(tCX, 1.4);
+      }
+    }, false);
+  }
 
   function setShovelMode(on) {
     shovelMode = on;
@@ -1514,6 +1638,8 @@
           });
         }
         shovelClearAnim = 1;
+        frostOpacity = Math.max(0, frostOpacity * 0.25);
+        playSnowCrunch();
         setShovelMode(false);
       }
     }, true);
@@ -1628,21 +1754,23 @@
   }
 
   function spawnFlake3D(initialRandomY) {
-    var z = 0.30 + Math.pow(Math.random(), 0.72) * 3.5;
+    // 7% ultra-near cinematic bokeh flakes for rich foreground depth
+    var isUltraNear = Math.random() < 0.07;
+    var z = isUltraNear ? (0.21 + Math.random() * 0.14) : (0.32 + Math.pow(Math.random(), 0.72) * 3.5);
     var spanX = W * z * 0.75;
     var spanY = H * z * 0.75;
-    var variant = z < 0.58 ? (9 + Math.floor(Math.random() * 2)) : Math.floor(Math.random() * 9);
+    var variant = (isUltraNear || z < 0.58) ? (9 + Math.floor(Math.random() * 2)) : Math.floor(Math.random() * 9);
     return {
       x: (Math.random() * 2 - 1) * spanX,
       y: initialRandomY ? ((Math.random() * 2 - 1) * spanY) : (-spanY - Math.random() * 140),
       z: z,
       vx: 0, vy: 0, vz: 0,
-      mass: 0.65 + Math.random() * 0.75,
+      mass: isUltraNear ? (0.55 + Math.random() * 0.35) : (0.65 + Math.random() * 0.75),
       drag: 0.025 + Math.random() * 0.045,
-      physSize: 6.5 + Math.random() * 7.5,
+      physSize: isUltraNear ? (10.5 + Math.random() * 6.5) : (6.5 + Math.random() * 7.5),
       variant: variant,
       seed: Math.random() * 100,
-      alpha: z < 0.58 ? (0.22 + Math.random() * 0.24) : Math.min(0.92, 0.35 + (1.4 / z) * 0.35)
+      alpha: isUltraNear ? (0.16 + Math.random() * 0.16) : (z < 0.58 ? (0.22 + Math.random() * 0.24) : Math.min(0.92, 0.35 + (1.4 / z) * 0.35))
     };
   }
 
@@ -1705,8 +1833,45 @@
     var tSec = (performance.now() - startTime) * 0.001;
 
     if (season === "christmas") {
-      var macroWindX = -1.35 + perlin3(tSec * 0.14, 1.7, 0.3) * 3.2;
-      var macroGustZ = perlin3(tSec * 0.11, 5.2, 1.9) * 0.45;
+      // Natural 42-second storm gust breathing cycle (calm snowfall -> gusty flurry -> calm)
+      var stormGust = 0.5 + 0.5 * Math.sin(tSec * 0.15 - 0.8) * Math.cos(tSec * 0.06);
+      var gustMul = 0.72 + stormGust * 0.78;
+      var macroWindX = (-1.15 + perlin3(tSec * 0.14, 1.7, 0.3) * 2.8) * gustMul;
+      var macroGustZ = perlin3(tSec * 0.11, 5.2, 1.9) * 0.45 * gustMul;
+
+      // Damped spring physics for clicked fir-tree snow shake
+      var treeShakeOffset = 0;
+      if (treeShakeAmp > 0.02) {
+        treeShakePhase += 0.36;
+        treeShakeOffset = Math.sin(treeShakePhase) * treeShakeAmp;
+        treeShakeAmp *= 0.94;
+      } else {
+        treeShakeAmp = 0;
+      }
+
+      // Couple Abisko wind audio volume & lowpass brightness to the live storm gust
+      if (snowAudioPlaying && snowAudioCtx && snowAudioGain && snowAudioFilter && frame % 12 === 0) {
+        var nowAudioT = snowAudioCtx.currentTime;
+        var targetVol = SNOW_AUDIO_VOL * (0.78 + stormGust * 0.36);
+        var targetHz = 1750 + stormGust * 1950;
+        snowAudioGain.gain.setTargetAtTime(targetVol, nowAudioT, 0.4);
+        snowAudioFilter.frequency.setTargetAtTime(targetHz, nowAudioT, 0.4);
+      }
+
+      // Gently grow subtle viewport corner frost vignette over time
+      if (frostEl && frame % 15 === 0) {
+        var maxFrost = fastSnow ? 0.88 : 0.62;
+        frostOpacity = Math.min(maxFrost, frostOpacity + (fastSnow ? 0.015 : 0.0022));
+        frostEl.style.opacity = frostOpacity.toFixed(3);
+      }
+      if (navSnowEl && frame % 20 === 0) {
+        navSnowEl.style.transform = "scaleY(" + (0.6 + boughSnowLevel * 1.35).toFixed(2) + ")";
+      }
+
+      // Decay pointer & scroll wind wake smoothly
+      pointerVx *= 0.88;
+      pointerVy *= 0.88;
+      scrollWindY *= 0.86;
 
       // A. Render WebGL Physical HDR Neon & Snell-Refractive Ice on Billboard
       if (billGl && billProg && fxW > 0) {
@@ -1791,7 +1956,7 @@
         driftGl.uniform2f(driftLocs.treePos, treeCX, treeH);
         driftGl.uniform2f(driftLocs.signCenter, signRect ? (signRect.left + signRect.right) * 0.5 : W * 0.5, signRect ? signRect.bottom : 300);
         driftGl.uniform1f(driftLocs.neonPwr, neonPwr);
-        driftGl.uniform1f(driftLocs.wind, macroWindX);
+        driftGl.uniform1f(driftLocs.wind, macroWindX + treeShakeOffset);
         driftGl.uniform1f(driftLocs.storm, boughSnowLevel);
         driftGl.uniform1f(driftLocs.freeze, freezeProgress);
         driftGl.uniform1f(driftLocs.time, tSec);
@@ -1808,8 +1973,21 @@
         var f = flakes3D[i];
         var eddy = curlWind3D(f.x * 0.0022, f.y * 0.0022, f.z * 0.65, tSec * 0.28);
         var targetVx = macroWindX + eddy.vx * 2.35;
-        var targetVy = (2.15 + f.mass * 1.65) + eddy.vy * 0.95;
+        var targetVy = (2.15 + f.mass * 1.65) + eddy.vy * 0.95 - scrollWindY * 0.35;
         var targetVz = (macroGustZ + eddy.vz * 0.35) * 0.015;
+
+        // Interactive pointer wind wake: flakes near the cursor swirl in its wake
+        if (Math.abs(pointerVx) > 0.25 || Math.abs(pointerVy) > 0.25) {
+          var estSx = halfW + f.x / f.z;
+          var estSy = halfH + f.y / f.z;
+          var dxP = estSx - pointerX, dyP = estSy - pointerY;
+          var d2P = dxP * dxP + dyP * dyP;
+          if (d2P < 28900) { // within 170px radius
+            var wakeInf = (1 - Math.sqrt(d2P) / 170) * 0.55;
+            targetVx += pointerVx * wakeInf;
+            targetVy += pointerVy * wakeInf;
+          }
+        }
 
         f.vx += (targetVx - f.vx) * f.drag;
         f.vy += (targetVy - f.vy) * f.drag;
@@ -1937,6 +2115,8 @@
       toggleBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
     }
     partCanvas.classList.toggle("off", !enabled);
+    if (auroraEl) auroraEl.classList.toggle("off", !enabled);
+    if (frostEl) frostEl.classList.toggle("off", !enabled);
     if (driftGlCanvas) driftGlCanvas.classList.toggle("off", !enabled);
     if (billGlCanvas) billGlCanvas.classList.toggle("off", !enabled);
     if (hatGlCanvas) hatGlCanvas.classList.toggle("off", !enabled);

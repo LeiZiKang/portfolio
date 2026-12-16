@@ -1,0 +1,11 @@
+{
+  "$comment": "X (@LeviLeiDev) manual opt-in profile copy configuration.",
+  "schemaVersion": 1,
+  "handle": "@LeviLeiDev",
+  "url": "https://x.com/LeviLeiDev",
+  "maxBioChars": 160,
+  "bio": "iOS & macOS (Swift/Metal) + Full-Stack TS. Shipped {appCount} Apple apps (Linger, SugarWatt) & OSS tools (BuildBeacon, iphone-mirror-use). Remote/On-site · UTC+8",
+  "location": "Shanghai · UTC+8",
+  "website": "https://leizikang.github.io/portfolio/",
+  "outputFile": "tmp/profiles/x.md"
+}

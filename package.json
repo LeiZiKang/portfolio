@@ -1,0 +1,15 @@
+{
+  "name": "levi-portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Zero-build personal portfolio and multi-platform public profile hub",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "profiles:status": "node scripts/profiles.mjs status",
+    "profiles:taxonomy": "node scripts/profiles.mjs taxonomy",
+    "profiles:diff": "node scripts/profiles.mjs diff",
+    "profiles:preview": "node scripts/profiles.mjs preview",
+    "profiles:sync": "node scripts/profiles.mjs sync --target=all",
+    "profiles:push:github": "node scripts/profiles.mjs sync --target=github --push"
+  }
+}

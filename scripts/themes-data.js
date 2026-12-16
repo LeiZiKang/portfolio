@@ -1,4 +1,4 @@
-// AUTO-GENERATED from sites/portfolio/themes/registry.json via `node scripts/sync-theme.mjs`. Do not hand-edit.
+// AUTO-GENERATED from themes/registry.json via `node scripts/sync-theme.mjs`. Do not hand-edit.
 // THEMES_DATA:START
 var THEMES_CONFIG = {
   "activeTheme": "christmas",
