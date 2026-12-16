@@ -18,24 +18,24 @@
       "level": 4,
       "tier": "public",
       "tag": {
-        "en": "MeetingRecorder v2.0.6 · Blog",
-        "fr": "MeetingRecorder v2.0.6 · Blog",
-        "es": "MeetingRecorder v2.0.6 · Blog",
-        "zh": "MeetingRecorder v2.0.6 · 技术博客"
+        "en": "WorkIgnore v1.0 · MeetingRecorder v2.0.6",
+        "fr": "WorkIgnore v1.0 · MeetingRecorder v2.0.6",
+        "es": "WorkIgnore v1.0 · MeetingRecorder v2.0.6",
+        "zh": "WorkIgnore v1.0 · MeetingRecorder v2.0.6"
       },
       "summary": {
-        "en": "Launched MeetingRecorder v2.0.6 for macOS—100% local dual-track screen & meeting recorder with stealth Metal capsule, Universal CLI + AI review Skill, and bilingual engineering post.",
-        "fr": "Lancement de MeetingRecorder v2.0.6 sur macOS : enregistreur local double piste avec capsule Metal furtive, CLI universel + Skill IA et article technique bilingue.",
-        "es": "Lanzamiento de MeetingRecorder v2.0.6 para macOS: grabador local de pantalla y reuniones de doble pista con cápsula Metal invisible, CLI universal + Skill de revisión IA y artículo técnico bilingüe.",
-        "zh": "正式发布 macOS 版 MeetingRecorder v2.0.6（100% 本地双音轨录屏与会议录制、录屏隐身 Metal 星尘胶囊、一键安装 CLI 与 AI 复盘 Skill），并上线中英双语技术复盘。"
+        "en": "Launched WorkIgnore v1.0.0 (Apple Silicon 0% DDC/CI blackout + 60fps Metal shaders while AI agents run) alongside MeetingRecorder v2.0.6 and its bilingual engineering post.",
+        "fr": "Lancement de WorkIgnore v1.0.0 (noir absolu + coupure DDC/CI 0 % et shaders Metal 60 fps pendant que vos agents tournent) aux côtés de MeetingRecorder v2.0.6 et son article technique.",
+        "es": "Lanzamiento de WorkIgnore v1.0.0 (negro puro + atenuación DDC/CI al 0 % y shaders Metal a 60 fps mientras tus agentes corren) junto con MeetingRecorder v2.0.6 y su artículo técnico.",
+        "zh": "正式发布 macOS 版 WorkIgnore v1.0.0（Apple Silicon 0% DDC/CI 物理息屏调光 + 60fps Metal 着色器，让 AI Agent 彻夜运行），并同步上线 MeetingRecorder v2.0.6 与双语技术复盘。"
       },
       "link": {
-        "href": "https://meetingrecorder.levicraft.app/",
+        "href": "https://workignore.levicraft.app/",
         "label": {
-          "en": "Visit MeetingRecorder ↗",
-          "fr": "Voir MeetingRecorder ↗",
-          "es": "Visitar MeetingRecorder ↗",
-          "zh": "访问 MeetingRecorder 官网 ↗"
+          "en": "Visit WorkIgnore ↗",
+          "fr": "Voir WorkIgnore ↗",
+          "es": "Visitar WorkIgnore ↗",
+          "zh": "访问 WorkIgnore 官网 ↗"
         }
       }
     },

@@ -549,8 +549,109 @@ var APPS_DATA = [
     ]
   },
   {
-    "id": "voltyn",
+    "id": "workignore",
     "num": "06",
+    "tier": "commercial",
+    "kind": "app",
+    "domain": "system",
+    "platforms": [
+      "macOS"
+    ],
+    "distribution": [
+      "direct_dmg"
+    ],
+    "name": {
+      "en": "WorkIgnore",
+      "zh": "WorkIgnore",
+      "fr": "WorkIgnore",
+      "es": "WorkIgnore"
+    },
+    "cat": {
+      "en": "macOS · System & AI Workflow",
+      "zh": "macOS · 息屏护眼与 AI 工作流",
+      "fr": "macOS · Système & flux IA",
+      "es": "macOS · Sistema y flujo IA"
+    },
+    "tag": {
+      "en": "True blackout & 0% DDC/CI dimming while AI agents run · Metal",
+      "zh": "息屏不休眠 · 外接屏 0% DDC/CI 背光归零与 Metal 护眼 · 让 Agent 彻夜跑",
+      "fr": "Noir absolu & rétroéclairage DDC/CI 0 % pendant que vos agents tournent · Metal",
+      "es": "Negro absoluto y retroiluminación DDC/CI al 0 % mientras tus agentes corren · Metal"
+    },
+    "year": "2026",
+    "meta": {
+      "en": "v1.0.0 · macOS 14+ · Apple Silicon · 14-day trial / $12 one-time",
+      "zh": "v1.0.0 · macOS 14+ · Apple 芯片 · 14 天试用 / $12 首发买断",
+      "fr": "v1.0.0 · macOS 14+ · Apple Silicon · Essai 14 jours / 12 $ à vie",
+      "es": "v1.0.0 · macOS 14+ · Apple Silicon · Prueba 14 días / $12 pago único"
+    },
+    "icon": "assets/icons/workignore.png",
+    "img": "assets/workignore.jpg",
+    "alt": {
+      "en": "WorkIgnore macOS Sleep Blackout window, hardware DDC/CI display controls, and Screens Asleep wake prompt",
+      "zh": "WorkIgnore macOS 睡眠黑屏主窗口、DDC/CI 硬件背光控制与唤醒卡片",
+      "fr": "Fenêtre WorkIgnore sur macOS avec contrôle matériel DDC/CI et carte de réveil d’écran",
+      "es": "Ventana de WorkIgnore en macOS con control de hardware DDC/CI y tarjeta para despertar pantallas"
+    },
+    "desc": {
+      "en": "Turn off your displays without stopping your AI coding agents, builds, or downloads. Combines software #000000 blackout with 0% built-in Retina and external I2C DDC/CI hardware backlight dimming while holding scoped macOS power assertions—plus 4 native 60fps Metal Relax shaders, Timed Breaks, and Away Notes.",
+      "zh": "关掉刺眼的屏幕，不中断后台跑着的 AI Coding Agent、编译与下载。结合纯黑 #000000 遮罩与内建屏 / 外接显示器 I2C DDC/CI 0% 物理背光归零，在会话期精准持有 macOS 防休眠断言，并内置 4 套原生 60fps Metal 放松着色器、定时小憩与离开留言屏。",
+      "fr": "Éteignez vos écrans sans interrompre vos agents IA, compilations ou téléchargements. Associe un noir logiciel #000000 à une coupure matérielle du rétroéclairage Retina et externe I2C DDC/CI à 0 % tout en maintenant le Mac éveillé, avec 4 shaders Metal 60 fps, pauses minutées et écran d’absence.",
+      "es": "Apaga tus pantallas sin detener tus agentes de código IA, compilaciones ni descargas. Combina negro puro #000000 con atenuación física al 0 % en pantallas Retina y monitores externos vía I2C DDC/CI manteniendo el Mac activo, además de 4 shaders Metal a 60 fps, descansos temporizados y notas de ausencia."
+    },
+    "tech": [
+      "Swift 6",
+      "SwiftUI",
+      "AppKit",
+      "Metal",
+      "IOKit / DDC",
+      "Sparkle",
+      "Ed25519",
+      "Cloudflare Workers"
+    ],
+    "notes": {
+      "en": [
+        "Hardware-level display blackout on Apple Silicon: drives built-in Retina brightness and external monitor I2C DDC/CI luminance down to 0% with crash-safe brightness recovery journals and scoped IOPMAssertion sleep prevention so overnight AI runs never stall.",
+        "Includes 4 procedural 60fps Metal Relax shaders (Aurora, Breathe, Ocean, Campfire), Timed Breaks, and Away status screens with optional PBKDF2-SHA256 local unlock—distributed as a Developer ID notarized Universal/arm64 app with Sparkle updates and offline Ed25519 licenses (up to 3 Macs, 14-day trial & self-service refunds)."
+      ],
+      "zh": [
+        "Apple Silicon 硬件级息屏调光：同时将内建 Retina 屏幕与外接显示器 I2C DDC/CI 物理背光降至 0%，内置崩溃亮度恢复日志与会话级 IOPMAssertion 防休眠断言，确保夜间长耗时 Agent 任务零中断。",
+        "涵盖 Sleep 纯黑息屏、4 套 60fps 原生 Metal 放松着色器（极光、呼吸、深海、篝火）、定时小憩与带可选 PBKDF2-SHA256 本地解锁的离开状态屏；采用 Developer ID 签名公证直发、Sparkle 自动更新与离线 Ed25519 买断授权（支持 3 台 Mac、14 天试用与自助退款）。"
+      ],
+      "fr": [
+        "Extinction matérielle sur Apple Silicon : abaisse la luminosité Retina intégrée et le rétroéclairage externe I2C DDC/CI à 0 % avec journal de restauration anti-crash et assertions IOPMAssertion ciblées pour laisser tourner les agents toute la nuit.",
+        "Réunit 4 shaders Metal procéduraux à 60 fps (Aurora, Breathe, Ocean, Campfire), pauses minutées et écran d’absence avec déverrouillage local PBKDF2-SHA256 optionnel — distribué hors App Store (notarisé Apple, Sparkle et licences hors ligne Ed25519 pour 3 Mac avec essai et remboursement sous 14 jours)."
+      ],
+      "es": [
+        "Apagado físico en Apple Silicon: reduce a 0 % el brillo Retina integrado y la luminancia I2C DDC/CI de monitores externos con registro de recuperación ante fallos y aserciones IOPMAssertion acotadas para que las tareas nocturnas de IA nunca se detengan.",
+        "Incluye 4 shaders Metal procedurales a 60 fps (Aurora, Breathe, Ocean, Campfire), descansos temporizados y pantalla de ausencia con desbloqueo local PBKDF2-SHA256 opcional — distribuido con notarización de Apple, actualizaciones Sparkle y licencias Ed25519 sin conexión para 3 Mac con prueba y reembolso automático de 14 días."
+      ]
+    },
+    "links": [
+      {
+        "label": {
+          "en": "Website & 14-day trial ↗",
+          "zh": "官网与 14 天免费试用 ↗",
+          "fr": "Site & essai 14 jours ↗",
+          "es": "Sitio web y prueba 14 días ↗"
+        },
+        "href": "https://workignore.levicraft.app/",
+        "primary": true
+      },
+      {
+        "label": {
+          "en": "User Guide ↗",
+          "zh": "使用指南 ↗",
+          "fr": "Guide ↗",
+          "es": "Guía de uso ↗"
+        },
+        "href": "https://workignore.levicraft.app/guide/"
+      }
+    ]
+  },
+  {
+    "id": "voltyn",
+    "num": "07",
     "tier": "commercial",
     "kind": "app",
     "domain": "system",
@@ -644,7 +745,7 @@ var APPS_DATA = [
   },
   {
     "id": "glasswitch",
-    "num": "07",
+    "num": "08",
     "tier": "commercial",
     "kind": "app",
     "domain": "system",
@@ -737,7 +838,7 @@ var APPS_DATA = [
   },
   {
     "id": "codex-viewer",
-    "num": "08",
+    "num": "09",
     "tier": "hybrid",
     "kind": "app",
     "domain": "devtools",
@@ -839,7 +940,7 @@ var APPS_DATA = [
   },
   {
     "id": "mindnotes",
-    "num": "09",
+    "num": "10",
     "tier": "commercial",
     "kind": "app",
     "domain": "productivity",
@@ -923,7 +1024,7 @@ var APPS_DATA = [
   },
   {
     "id": "utc-time-looker",
-    "num": "10",
+    "num": "11",
     "tier": "hybrid",
     "kind": "app",
     "domain": "devtools",
