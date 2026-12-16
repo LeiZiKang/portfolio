@@ -153,10 +153,10 @@ var APPS_DATA = [
     },
     "year": "2026",
     "meta": {
-      "en": "v1.1 · iOS 26+ & watchOS 26+ · App Store · 14-day trial · 100% on-device",
-      "fr": "v1.1 · iOS 26+ & watchOS 26+ · App Store · Essai 14 jours · 100 % local",
-      "es": "v1.1 · iOS 26+ y watchOS 26+ · App Store · Prueba 14 días · 100 % local",
-      "zh": "v1.1 · iOS 26+ & watchOS 26+ · App Store · 14 天免费试用 · 100% 纯本机"
+      "en": "v1.1.1 · iOS 26+ & watchOS 26+ · App Store · 14-day trial · 100% on-device",
+      "fr": "v1.1.1 · iOS 26+ & watchOS 26+ · App Store · Essai 14 jours · 100 % local",
+      "es": "v1.1.1 · iOS 26+ y watchOS 26+ · App Store · Prueba 14 días · 100 % local",
+      "zh": "v1.1.1 · iOS 26+ & watchOS 26+ · App Store · 14 天免费试用 · 100% 纯本机"
     },
     "icon": "assets/icons/readout.png",
     "img": "assets/readout.jpg",
