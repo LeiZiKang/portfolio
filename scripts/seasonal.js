@@ -91,8 +91,8 @@
     "body.xmas-shovel-mode,body.xmas-shovel-mode *{cursor:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-32 24 24)'%3E%3Cpath d='M18.5 4.5 h11 a1.6 1.6 0 0 1 1.6 1.6 v3.2 a1.6 1.6 0 0 1 -1.6 1.6 h-3.3 v13.5 h-4.4 v-13.5 h-3.3 a1.6 1.6 0 0 1 -1.6 -1.6 v-3.2 a1.6 1.6 0 0 1 1.6 -1.6 z' fill='%23E3AA71' stroke='%232B180A' stroke-width='1.3'/%3E%3Crect x='21.4' y='21.5' width='5.2' height='4' rx='.8' fill='%23CBD5E1' stroke='%231E293B' stroke-width='1.1'/%3E%3Cpath d='M12.5 24.8 h23 l-2.1 15.2 a3.8 3.8 0 0 1 -3.8 3.2 h-11.2 a3.8 3.8 0 0 1 -3.8 -3.2 z' fill='%23C81E1E' stroke='%23260808' stroke-width='1.3'/%3E%3Cpath d='M14.4 39.8 h19.2 l-.5 2.4 a2.4 2.4 0 0 1 -2.3 1.8 h-13.6 a2.4 2.4 0 0 1 -2.3 -1.8 z' fill='%23E2E8F0'/%3E%3Cpath d='M17.5 28 v9 M24 28 v9 M30.5 28 v9' stroke='%23991B1B' stroke-width='1.4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E\") 12 36, pointer !important;}",
 
     /* Billboard WebGL HDR neon, refractive ice & procedural WebGL Santa Hat canvas */
-    // Contain the transparent canvas gutters at viewport level (not .wrap, so the corner Santa hat isn't clipped on desktop), including while paused.
-    "html:has(#billboard-gl-canvas),body:has(#billboard-gl-canvas){overflow-x:clip;}",
+    // Contain the transparent canvas gutters on narrow screens, including while paused.
+    ".wrap:has(#billboard-gl-canvas){overflow-x:clip;}",
     ".b-saul-max-stage,.saul-stage{margin-top:48px !important;}",
     "html[data-season='christmas'] :is(.b-saul-max-stage,.saul-stage){margin-bottom:52px;}",
     "@media(max-width:640px){html[data-season='christmas'] :is(.b-saul-max-stage,.saul-stage){margin-bottom:44px;}}",

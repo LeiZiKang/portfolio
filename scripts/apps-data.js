@@ -265,10 +265,10 @@ var APPS_DATA = [
     },
     "year": "2026",
     "meta": {
-      "en": "iOS & watchOS v1.3 (App Store) · macOS v2.0 (in review)",
-      "zh": "iOS & watchOS v1.3（App Store 已上架）· macOS v2.0（审核中）",
-      "fr": "iOS & watchOS v1.3 (App Store) · macOS v2.0 (en revue)",
-      "es": "iOS y watchOS v1.3 (App Store) · macOS v2.0 (en revisión)"
+      "en": "iOS & watchOS v1.3.1 (App Store) · macOS v2.0 (in review)",
+      "zh": "iOS & watchOS v1.3.1（App Store 已上架）· macOS v2.0（审核中）",
+      "fr": "iOS & watchOS v1.3.1 (App Store) · macOS v2.0 (en revue)",
+      "es": "iOS y watchOS v1.3.1 (App Store) · macOS v2.0 (en revisión)"
     },
     "icon": "assets/icons/sugarwatt.png",
     "img": "assets/sugarwatt.jpg",
@@ -371,10 +371,10 @@ var APPS_DATA = [
     },
     "year": "2026",
     "meta": {
-      "en": "v1.0 · iOS & watchOS · App Store · On-device Apple Health",
-      "zh": "v1.0 · iOS & watchOS · App Store · 纯本地 Apple Health 同步",
-      "fr": "v1.0 · iOS & watchOS · App Store · Apple Santé en local",
-      "es": "v1.0 · iOS y watchOS · App Store · Apple Salud en el dispositivo"
+      "en": "v1.1 · iOS & watchOS · App Store · On-device Apple Health",
+      "zh": "v1.1 · iOS & watchOS · App Store · 纯本地 Apple Health 同步",
+      "fr": "v1.1 · iOS & watchOS · App Store · Apple Santé en local",
+      "es": "v1.1 · iOS y watchOS · App Store · Apple Salud en el dispositivo"
     },
     "icon": "assets/icons/moontide.png",
     "img": "assets/moontide.jpg",
@@ -775,10 +775,10 @@ var APPS_DATA = [
     },
     "year": "2026",
     "meta": {
-      "en": "v1.1 · macOS 26+ · Mac App Store",
-      "zh": "v1.1 · macOS 26+ · Mac App Store",
-      "fr": "v1.1 · macOS 26+ · Mac App Store",
-      "es": "v1.1 · macOS 26+ · Mac App Store"
+      "en": "v1.2 · macOS 26+ · Mac App Store",
+      "zh": "v1.2 · macOS 26+ · Mac App Store",
+      "fr": "v1.2 · macOS 26+ · Mac App Store",
+      "es": "v1.2 · macOS 26+ · Mac App Store"
     },
     "icon": "assets/icons/glasswitch.png",
     "img": "assets/glasswitch.jpg",
