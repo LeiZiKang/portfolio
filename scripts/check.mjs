@@ -44,8 +44,6 @@ const requiredFiles = [
   "profiles/blog/render.mjs",
   "profiles/x/config.json",
   "profiles/x/render.mjs",
-  "profiles/linkedin/config.json",
-  "profiles/linkedin/render.mjs",
   "apps.json",
   "activity.json",
   "assets/og.jpg",
@@ -68,7 +66,6 @@ const jsTargets = [
   "profiles/wallet/render.mjs",
   "profiles/blog/render.mjs",
   "profiles/x/render.mjs",
-  "profiles/linkedin/render.mjs",
   "scripts/sync-banner.mjs",
   "scripts/sync-theme.mjs",
   "scripts/sync-og.mjs",
@@ -175,14 +172,12 @@ const profileJsonFiles = [
   "profiles/wallet/config.json",
   "profiles/blog/config.json",
   "profiles/x/config.json",
-  "profiles/linkedin/config.json",
 ];
 const profileRawPairs = profileJsonFiles.map((rel) => [rel, readFileSync(resolve(root, rel), "utf8")]);
 const identity = JSON.parse(profileRawPairs[0][1]);
 const taxonomy = JSON.parse(profileRawPairs[1][1]);
 const ghCfg = JSON.parse(profileRawPairs[2][1]);
 const xCfg = JSON.parse(profileRawPairs[6][1]);
-const liCfg = JSON.parse(profileRawPairs[7][1]);
 
 const validProjectTiers = new Set(Object.keys(taxonomy.axes?.tier?.values || {}));
 const validKinds = new Set(Object.keys(taxonomy.axes?.kind?.values || {}));
@@ -212,8 +207,6 @@ for (const proj of ghCfg.openSource?.featured || []) {
 }
 const renderedXBio = String(xCfg.bio || "").replace(/\{appCount\}/g, String((catalog.apps || []).length));
 assert(renderedXBio.length <= xCfg.maxBioChars, `profiles/x/config.json: bio length ${renderedXBio.length} exceeds ${xCfg.maxBioChars}`);
-const renderedLiHeadline = String(liCfg.headline || "").replace(/\{appCount\}/g, String((catalog.apps || []).length));
-assert(renderedLiHeadline.length <= liCfg.maxHeadlineChars, `profiles/linkedin/config.json: headline length ${renderedLiHeadline.length} exceeds ${liCfg.maxHeadlineChars}`);
 
 // 6b. Owner/Agent-controlled theme registry validation
 const themesRaw = readFileSync(resolve(root, "themes/registry.json"), "utf8");
@@ -277,5 +270,5 @@ if (errors.length) {
 }
 
 console.log(
-  `Portfolio check PASSED (${catalog.apps.length} apps, ${catalog.ossTools.length} OSS tools, ${ghCfg.openSource.featured.length} GitHub OSS cards, 6 platform profiles, ${themesReg.themes.length} site themes, ${activity.days.length} active heatmap days, active banner: ${bannerMatch[1]}, EN/FR/ES/ZH 100%, privacy firewall clean).`
+  `Portfolio check PASSED (${catalog.apps.length} apps, ${catalog.ossTools.length} OSS tools, ${ghCfg.openSource.featured.length} GitHub OSS cards, 5 platform profiles, ${themesReg.themes.length} site themes, ${activity.days.length} active heatmap days, active banner: ${bannerMatch[1]}, EN/FR/ES/ZH 100%, privacy firewall clean).`
 );

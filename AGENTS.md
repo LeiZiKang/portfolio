@@ -8,7 +8,7 @@ Zero-build static personal portfolio hosted on GitHub Pages (`https://leizikang.
 - `styles/main.css` — Design tokens (warm paper light mode + warm obsidian dark mode) and layout styles.
 - `profiles/identity.json` — Shared public identity (name, role, availability, contact, social handles, links, experience, writing, stack) driving all platforms.
 - `profiles/taxonomy.json` — Canonical 3-axis orthogonal project taxonomy (`tier` × `kind` × `distribution`, plus `domain`), enforced across `apps.json` by `scripts/check.mjs`.
-- `profiles/<platform>/` — Per-platform profile folders (`github/`, `portfolio/`, `wallet/`, `blog/`, `x/`, `linkedin/`), each owning its own `config.json`, `render.mjs`, and platform-specific `assets/`.
+- `profiles/<platform>/` — Per-platform profile folders (`github/`, `portfolio/`, `wallet/`, `blog/`, `x/`), each owning its own `config.json`, `render.mjs`, and platform-specific `assets/`.
 - `scripts/profiles.mjs` — Unified Multi-Profile Hub CLI (`status`, `diff`, `preview`, `sync --target=... [--push]`).
 - `scripts/apps-data.js` — Auto-generated from `apps.json` via `node scripts/profiles.mjs sync --target=portfolio` (or `node scripts/sync-profile.mjs`). Do not hand-edit.
 - `scripts/app.js` — Theme toggle, `EN / FR / 中` switcher, interactive app preview stage, and pluggable top banner loader.
@@ -40,10 +40,10 @@ node scripts/profiles.mjs taxonomy
 # 2. Diff desired profiles/github layout against live github.com/LeiZiKang
 node scripts/profiles.mjs diff
 
-# 3. Preview opt-in social copy packs (X / LinkedIn) & Blog JSON payload (written to tmp/profiles/)
-node scripts/profiles.mjs preview --target=x,linkedin,blog
+# 3. Preview opt-in X copy & Blog JSON payload (written to tmp/profiles/)
+node scripts/profiles.mjs preview --target=x,blog
 
-# 4. Sync local targets (Portfolio + local GitHub preview + Wallet + Blog export + X/LinkedIn copy packs)
+# 4. Sync local targets (Portfolio + local GitHub preview + Wallet + Blog export + X copy)
 node scripts/profiles.mjs sync --target=all
 
 # 5. Push GitHub Profile (README + Bento SVG cards + dashed dividers) atomically
@@ -60,7 +60,7 @@ node scripts/sync-og.mjs
 # 8. Sync activity.json -> <!-- ACTIVITY_FEED:START/END --> in index.html
 node scripts/sync-activity.mjs
 
-# 9. Verify structure, JS syntax, all 6 platform profiles, char limits, activity schema, privacy firewall & 100% EN/FR/ZH coverage
+# 9. Verify structure, JS syntax, all 5 platform profiles, char limits, activity schema, privacy firewall & 100% EN/FR/ZH coverage
 node scripts/check.mjs
 ```
 

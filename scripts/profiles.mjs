@@ -9,13 +9,12 @@
  *   - profiles/wallet/       (Apple Wallet .pkpass deck & vCard)
  *   - profiles/blog/         (levi-blog.pages.dev JSON payload & optional --blog-dir sync)
  *   - profiles/x/            (@LeviLeiDev opt-in copy pack with 160-char check)
- *   - profiles/linkedin/     (Headline, About, Featured opt-in copy pack with limit check)
  *
  * Usage:
  *   node scripts/profiles.mjs status [--offline]
  *   node scripts/profiles.mjs diff [--target=github]
- *   node scripts/profiles.mjs preview [--target=x,linkedin,blog,github]
- *   node scripts/profiles.mjs sync [--target=all|portfolio|github|wallet|blog|x|linkedin|social] [--push] [--blog-dir=<path>]
+ *   node scripts/profiles.mjs preview [--target=x,blog,github]
+ *   node scripts/profiles.mjs sync [--target=all|portfolio|github|wallet|blog|x|social] [--push] [--blog-dir=<path>]
  */
 
 import { spawnSync } from "node:child_process";
@@ -33,11 +32,10 @@ import * as portfolioProfile from "../profiles/portfolio/render.mjs";
 import * as walletProfile from "../profiles/wallet/render.mjs";
 import * as blogProfile from "../profiles/blog/render.mjs";
 import * as xProfile from "../profiles/x/render.mjs";
-import * as linkedinProfile from "../profiles/linkedin/render.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
-const ALL_TARGETS = ["portfolio", "github", "wallet", "blog", "x", "linkedin"];
+const ALL_TARGETS = ["portfolio", "github", "wallet", "blog", "x"];
 
 function parseArgs(argv) {
   const args = argv.slice(2);
@@ -63,7 +61,6 @@ function expandTargets(raw, fallback = ALL_TARGETS) {
     if (part === "all") ALL_TARGETS.forEach((t) => out.add(t));
     else if (part === "social") {
       out.add("x");
-      out.add("linkedin");
     } else if (ALL_TARGETS.includes(part)) {
       out.add(part);
     } else {
@@ -80,8 +77,8 @@ Usage:
   node scripts/profiles.mjs status [--offline]
   node scripts/profiles.mjs taxonomy
   node scripts/profiles.mjs diff [--target=github]
-  node scripts/profiles.mjs preview [--target=x,linkedin,blog,github]
-  node scripts/profiles.mjs sync [--target=all|portfolio|github|wallet|blog|x|linkedin|social] [--push] [--blog-dir=<path>]
+  node scripts/profiles.mjs preview [--target=x,blog,github]
+  node scripts/profiles.mjs sync [--target=all|portfolio|github|wallet|blog|x|social] [--push] [--blog-dir=<path>]
 
 Each platform lives in its own folder under profiles/<platform>/ (config.json + render.mjs).
 Safe by default: "sync" writes local outputs only unless --push is passed for GitHub Profile.`);
@@ -140,7 +137,6 @@ if (cmd === "status") {
   const wStatus = walletProfile.getStatus(ctx);
   const bCfg = blogProfile.loadConfig(rootDir);
   const x = xProfile.render(ctx);
-  const li = linkedinProfile.render(ctx);
 
   const missingWebOss = (ghCfg.openSource?.featured || [])
     .filter((p) => !p.demoUrl)
@@ -178,9 +174,6 @@ if (cmd === "status") {
   );
   console.log(`• blog      : ${bCfg.url} (export: ${bCfg.exportFile})`);
   console.log(`• x         : ${x.config.handle} · bio ${x.length}/${x.max} chars (${x.ok ? "OK ✓" : "OVER LIMIT ✗"}) · manual copy pack`);
-  console.log(
-    `• linkedin  : /in/${li.config.handle} · headline ${li.headlineLength}/${li.maxHeadline} (${li.headlineLength <= li.maxHeadline ? "OK ✓" : "OVER ✗"}) · about ${li.aboutLength}/${li.maxAbout} (${li.aboutLength <= li.maxAbout ? "OK ✓" : "OVER ✗"}) · manual copy pack`
-  );
   process.exit(0);
 }
 
@@ -203,13 +196,10 @@ if (cmd === "diff") {
 }
 
 if (cmd === "preview") {
-  const chosen = expandTargets(flags.target, ["x", "linkedin", "blog"]);
+  const chosen = expandTargets(flags.target, ["x", "blog"]);
   for (const t of chosen) {
     if (t === "x") {
       const res = xProfile.sync(ctx);
-      console.log(res.markdown);
-    } else if (t === "linkedin") {
-      const res = linkedinProfile.sync(ctx);
       console.log(res.markdown);
     } else if (t === "blog") {
       const res = blogProfile.sync(ctx);
@@ -264,9 +254,6 @@ if (cmd === "sync") {
     } else if (t === "x") {
       const res = xProfile.sync(ctx);
       console.log(`[x] generated manual copy pack -> ${res.config.outputFile} (${res.length}/${res.max} chars)`);
-    } else if (t === "linkedin") {
-      const res = linkedinProfile.sync(ctx);
-      console.log(`[linkedin] generated manual copy pack -> ${res.config.outputFile} (headline ${res.headlineLength}/${res.maxHeadline}, about ${res.aboutLength}/${res.maxAbout})`);
     }
   }
   process.exit(0);
