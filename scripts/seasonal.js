@@ -38,7 +38,7 @@
 
   var fastSnow = params.get("fastsnow") === "1";
   var skiPreview = season === "christmas" && params.get("ski");
-  var seedSki = skiPreview === "1" || skiPreview === "play";
+  var seedSki = skiPreview === "1" || skiPreview === "play" || skiPreview === "intro";
   var deepIcePreview = params.get("deepice") === "1";
   var now = new Date();
   var month = now.getMonth() + 1;
@@ -74,7 +74,7 @@
     "#season-toggle.off{opacity:.38;}",
 
     /* Fixed Top-Right Circular PvZ-Style Snow Shovel Medallion */
-    "#xmas-shovel-dock,#xmas-ski-dock{position:fixed;top:74px;right:26px;z-index:54;width:68px;height:68px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;appearance:none;-webkit-appearance:none;border:2.2px solid rgba(246,197,43,.68);background:radial-gradient(circle at 34% 26%,rgba(50,43,35,.96) 0%,rgba(22,20,18,.97) 64%,rgba(11,10,9,.98) 100%);box-shadow:inset 0 0 0 3px rgba(12,12,11,.86),inset 0 1px 10px rgba(246,197,43,.25),0 12px 30px rgba(0,0,0,.74),0 0 0 1px rgba(0,0,0,.85);color:#F2EFE9;transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,box-shadow .18s ease,opacity .25s ease;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}",
+    "#xmas-shovel-dock{position:fixed;top:74px;right:26px;z-index:54;width:68px;height:68px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;appearance:none;-webkit-appearance:none;border:2.2px solid rgba(246,197,43,.68);background:radial-gradient(circle at 34% 26%,rgba(50,43,35,.96) 0%,rgba(22,20,18,.97) 64%,rgba(11,10,9,.98) 100%);box-shadow:inset 0 0 0 3px rgba(12,12,11,.86),inset 0 1px 10px rgba(246,197,43,.25),0 12px 30px rgba(0,0,0,.74),0 0 0 1px rgba(0,0,0,.85);color:#F2EFE9;transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,box-shadow .18s ease,opacity .25s ease;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}",
     "#xmas-shovel-dock::before{content:'';position:absolute;inset:4px;border-radius:50%;border:1px dashed rgba(246,197,43,.3);pointer-events:none;transition:border-color .18s ease,transform .4s ease;}",
     "#xmas-shovel-dock:hover{transform:translateY(-2px) scale(1.06);border-color:#F6C52B;box-shadow:inset 0 0 0 3px rgba(12,12,11,.86),inset 0 1px 12px rgba(246,197,43,.38),0 16px 36px rgba(0,0,0,.82),0 0 20px rgba(234,106,56,.28);}",
     "#xmas-shovel-dock:hover .shovel-icon-live{transform:rotate(6deg) scale(1.05);}",
@@ -124,7 +124,7 @@
     "#xmas-snow-audio.is-playing .xsa-track{background:rgba(246,197,43,.28);border-color:#f6c52b;}",
     "#xmas-snow-audio.is-playing .xsa-thumb{transform:translateX(10px);background:#f6c52b;box-shadow:0 0 6px #f6c52b;}",
     "@media(prefers-reduced-motion:reduce){#xmas-snow-audio .xsa-eq i{animation:none;}}",
-    "@media(max-width:768px){#hat-gl-canvas{left:-36px;top:-42px;width:150px;height:138px;}.xmas-gl-neon-card .b-onair{margin-left:56px;}#xmas-shovel-dock,#xmas-ski-dock{top:68px;right:14px;width:54px;height:54px;}#xmas-shovel-dock .shovel-icon-live{width:32px;height:32px;}#xmas-shovel-tip{display:none;}}",
+    "@media(max-width:768px){#hat-gl-canvas{left:-36px;top:-42px;width:150px;height:138px;}.xmas-gl-neon-card .b-onair{margin-left:56px;}#xmas-shovel-dock{top:68px;right:14px;width:54px;height:54px;}#xmas-shovel-dock .shovel-icon-live{width:32px;height:32px;}#xmas-shovel-tip{display:none;}}",
     "@media(max-width:720px){#xmas-snow-audio{position:static;margin:12px auto 0;}}",
     "@media(max-width:560px){#hat-gl-canvas{left:-18px;top:-36px;width:130px;height:118px;}.xmas-gl-neon-card .b-onair{margin-left:48px;}}"
   ].join("");
@@ -2080,23 +2080,68 @@
   function createSkiAdventure() {
     const c = pCtx, gold = "#F6C52B", snow = "#F8FAFC", ink = "#192637";
     const bestKey = "portfolio-xmas-ski-best";
-    const words = {
-      en: ["Glacier frozen · Play Ski Adventure", "Space / Tap to jump · Hold to backflip · ← → Carve · Esc to exit", "Tap to jump · Hold to backflip", "Caught by Boss Bunny!", "Score", "Coins", "Distance", "Backflips", "Best", "Play Again", "Exit"],
-      fr: ["Glacier gelé · Jouer à Aventure à ski", "Espace / Toucher pour sauter · Maintenir pour un salto arrière · ← → Virer · Échap pour quitter", "Toucher pour sauter · Maintenir pour un salto arrière", "Rattrapé par le Lapin Boss !", "Score", "Pièces", "Distance", "Saltos arrière", "Record", "Rejouer", "Quitter"],
-      es: ["Glaciar helado · Jugar a Aventura de esquí", "Espacio / Toca para saltar · Mantén para girar hacia atrás · ← → Virar · Esc para salir", "Toca para saltar · Mantén para girar hacia atrás", "¡Te alcanzó el Conejo Boss!", "Puntos", "Monedas", "Distancia", "Mortales atrás", "Récord", "Volver a jugar", "Salir"],
-      zh: ["冰川已冻结 · 开始滑雪大冒险", "空格 / 轻触跳跃 · 长按后空翻 · ← → 转向 · Esc 退出", "轻触跳跃 · 长按后空翻", "被兔兔 Boss 追上啦！", "得分", "金币", "距离", "后空翻", "最佳", "再玩一次", "退出"]
+    const copy = {
+      en: {
+        prop: "Grab snowboard · Ride", hint: "Space / Tap to jump · Hold to backflip · ← → Carve · Esc to exit", tap: "Tap to jump · Hold to backflip",
+        kicker: "Ski Adventure", title: "Glacier Snowboard Run", caught: "Caught by Boss Bunny!",
+        guide: ["Space / Tap: Jump", "Hold: 360° Grab", "Follow Guide · Outrun Boss"],
+        stats: ["Score", "Coins", "Distance", "Backflips", "Best"], badge: "New Best",
+        start: "Drop In", cancel: "Put Back", replay: "Ride Again", exit: "Exit"
+      },
+      fr: {
+        prop: "Prendre le snowboard · Glisser", hint: "Espace / Toucher pour sauter · Maintenir pour un salto arrière · ← → Virer · Échap pour quitter", tap: "Toucher pour sauter · Maintenir pour un salto arrière",
+        kicker: "Aventure alpine", title: "Descente en Snowboard", caught: "Rattrapé par le Lapin Boss !",
+        guide: ["Espace ou toucher pour sauter", "Maintenir pour un grab à 360°", "Suis le guide · Sème le Boss"],
+        stats: ["Score", "Pièces", "Distance", "Saltos arrière", "Record"], badge: "Nouveau record",
+        start: "S’élancer", cancel: "Reposer", replay: "Rejouer", exit: "Quitter"
+      },
+      es: {
+        prop: "Tomar snowboard · Deslizarse", hint: "Espacio / Toca para saltar · Mantén para girar hacia atrás · ← → Virar · Esc para salir", tap: "Toca para saltar · Mantén para girar hacia atrás",
+        kicker: "Aventura alpina", title: "Descenso en Snowboard", caught: "¡Te alcanzó el Conejo Boss!",
+        guide: ["Espacio o toque para saltar", "Mantén para un grab de 360°", "Sigue al guía · Escapa del jefe"],
+        stats: ["Puntos", "Monedas", "Distancia", "Mortales atrás", "Récord"], badge: "Nuevo récord",
+        start: "Lanzarse", cancel: "Devolver", replay: "Volver a jugar", exit: "Salir"
+      },
+      zh: {
+        prop: "拔出单板 · 开滑", hint: "空格 / 轻触跳跃 · 长按后空翻 · ← → 转向 · Esc 退出", tap: "轻触跳跃 · 长按后空翻",
+        kicker: "雪山奇遇", title: "冰川单板大冒险", caught: "被兔兔 Boss 追上啦！",
+        guide: ["空格 / 轻触跳跃", "长按抓板空翻 360°", "跟紧向导兔 · 甩开兔兔 Boss"],
+        stats: ["得分", "金币", "距离", "后空翻", "最佳"], badge: "新纪录",
+        start: "开始冲坡", cancel: "放回雪板", replay: "再滑一局", exit: "收起雪板"
+      }
     };
     const css = document.createElement("style");
     css.textContent = `
-      #xmas-ski-dock {top:154px;border-color:rgba(125,211,252,.75);box-shadow:inset 0 0 0 3px #0c0c0b,0 8px 26px #0009,0 0 20px #7dd3fc55}
-      #xmas-ski-dock:disabled {opacity:0;pointer-events:none;transform:scale(.6)}
-      #xmas-ski-dock:is(:hover,:focus-visible,[aria-pressed=true]) {border-color:#f6c52b;box-shadow:inset 0 0 0 3px #0c0c0b,0 8px 26px #0009,0 0 20px #f6c52b66}
-      #xmas-ski-dock svg {width:68%;filter:drop-shadow(0 2px 3px #0009)}
-      #xmas-ski-tip {border-color:#7dd3fc88;white-space:normal;width:max-content;max-width:calc(100vw - 110px)}
-      #xmas-ski-dock:is(:hover,:focus-visible,.unlocked) #xmas-ski-tip {opacity:1;transform:translateY(-50%)}
+      #xmas-snowboard-prop {
+        position:fixed;right:36px;bottom:var(--crest,8px);z-index:54;width:36px;height:114px;
+        padding:0;border:0;appearance:none;background:none;cursor:pointer;overflow:visible;
+        transition:opacity .2s,transform .25s ease-out
+      }
+      [data-season="off"] #xmas-snowboard-prop {display:none}
+      #xmas-snowboard-prop.is-riding {opacity:0;pointer-events:none;transform:translateY(-20px) scale(.9)}
+      #xmas-snowboard-prop .deck {
+        display:block;width:100%;height:100%;overflow:visible;transform:rotate(14deg);
+        filter:drop-shadow(1px 3px 3px #03102499);transition:transform .25s cubic-bezier(.2,.8,.3,1.4),filter .2s
+      }
+      #xmas-snowboard-prop:is(:hover,:focus-visible) .deck {
+        transform:translateY(-6px) rotate(9deg);filter:drop-shadow(0 0 5px #ffbf40da)
+      }
+      #xmas-snowboard-prop .powder {position:absolute;width:220%;left:-92%;bottom:-7%;pointer-events:none;overflow:visible}
+      #xmas-snowboard-prop .sheen {animation:deck-glint 6s ease-in-out infinite}
+      #xmas-snowboard-prop.is-riding .sheen {animation-play-state:paused}
+      @keyframes deck-glint {
+        0%,86% {transform:translateY(-25px)}
+        100% {transform:translateY(132px)}
+      }
+      #xmas-ski-tip {
+        right:calc(100% + 13px);width:max-content;max-width:calc(100vw - 80px);white-space:normal;
+        border-radius:24px;padding:7px 12px;background:#10141cde;backdrop-filter:blur(12px);
+        border-color:#e2e8f05c;color:#fff8e3;box-shadow:0 4px 14px #070c16a6
+      }
+      #xmas-snowboard-prop:is(:hover,:focus-visible,.hinting) #xmas-ski-tip {opacity:1;transform:translateY(-50%)}
       #seasonal-snowdrift-gl.ski-course {background:linear-gradient(#0e121a00 10%,#0e121a66 22%,#0b1222ed 40%,#142844 60%)}
       #seasonal-particles-2d.skiing {pointer-events:auto;touch-action:none;user-select:none}
-      #xmas-ski-hud,#xmas-ski-summary {position:fixed;z-index:55;left:50%;transform:translateX(-50%);background:rgba(15,16,20,.86);border:1px solid rgba(246,197,43,.45);color:#f2efe9;font:700 13px/1.2 var(--mono);font-variant-numeric:tabular-nums;backdrop-filter:blur(14px);box-shadow:0 4px 20px #0003}
+      #xmas-ski-hud {position:fixed;z-index:55;left:50%;transform:translateX(-50%);background:rgba(15,16,20,.86);border:1px solid rgba(246,197,43,.45);color:#f2efe9;font:700 13px/1.2 var(--mono);font-variant-numeric:tabular-nums;backdrop-filter:blur(14px);box-shadow:0 4px 20px #0003}
       #xmas-ski-hud {top:66px;border-radius:32px;padding:3px 6px 3px 14px}
       #xmas-ski-hud:not([hidden]) {display:flex;align-items:center;gap:10px}
       #xmas-ski-hud span {display:flex;align-items:center;gap:4px;white-space:nowrap}
@@ -2105,25 +2150,73 @@
       #xmas-ski-hud .record {color:#cbd5e1}
       #xmas-ski-hud b {background:#561422;border:1px solid #ea6a38;border-radius:16px;padding:1px 6px;color:#fde68a}
       #xmas-ski-hud small {position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:70vw;padding:5px 10px;border-radius:14px;background:#101114dc;color:#e2e8f0;text-align:center;pointer-events:none;transition:opacity .5s}
-      #xmas-ski-hud button,#xmas-ski-summary button {background:#ffffff1a;border:0;color:inherit;font:inherit;cursor:pointer;border-radius:24px;padding:0}
+      #xmas-ski-hud button {background:#ffffff1a;border:0;color:inherit;font:inherit;cursor:pointer;border-radius:24px;padding:0}
       #xmas-ski-hud button {width:30px;height:30px;display:grid;place-items:center}
-      #xmas-ski-hud button:hover,#xmas-ski-summary button:hover {background:#ffffff36}
-      #xmas-ski-summary {top:50%;transform:translate(-50%,-50%);width:min(320px,92vw);max-height:76vh;overflow:auto;border-radius:22px;padding:22px;text-align:center}
-      @media(min-height:620px) {
-        #xmas-ski-summary {top:auto;bottom:3vh;transform:translateX(-50%);padding:16px 22px}
+      #xmas-ski-hud button:hover {background:#ffffff36}
+      #xmas-ski-scrim {position:fixed;inset:0;z-index:55;background:rgba(4,7,13,.58);touch-action:none;backdrop-filter:blur(3px)}
+      html:has(#xmas-ski-scrim:not([hidden])) {overflow:hidden}
+      body:has(#xmas-ski-scrim:not([hidden])) :is(.wallet-iphone-pill,.wallet-swipe-hint) {visibility:hidden}
+      body:has(#xmas-ski-scrim:not([hidden])) .topbar {pointer-events:none}
+      body:has(#xmas-ski-scrim:not([hidden])) #language-toggle {pointer-events:auto}
+      .ski-card {
+        position:fixed;z-index:56;top:50%;left:50%;transform:translate(-50%,-50%);
+        width:min(392px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;
+        --pad:clamp(16px,5.6vw,24px);padding:var(--pad);border-radius:24px;
+        background:radial-gradient(ellipse at top,#60472b4d,transparent 65%),rgba(14,16,22,.92);
+        border:1.5px solid rgba(246,197,43,.5);box-shadow:0 24px 80px #0009,inset 0 1px #fff2;
+        backdrop-filter:blur(18px);color:#fff7df;font:500 14px/1.35 var(--sans);text-align:center
       }
-      #xmas-ski-summary h2 {margin:0 0 14px;font:700 25px/1.1 Georgia,serif;color:#fff3c4}
-      #xmas-ski-summary div {display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff20}
-      #xmas-ski-summary button {padding:11px 14px;margin:18px 3px 0}
-      @media(min-height:620px) and (max-height:760px) {
-        #xmas-ski-summary {padding:12px 18px}
-        #xmas-ski-summary div {padding-block:4px}
-        #xmas-ski-summary h2 {font-size:21px;margin-bottom:6px}
-        #xmas-ski-summary button {margin-top:10px}
+      .ski-card h2 {margin:9px auto 0;font:700 clamp(22px,6.9vw,29px)/1.11 var(--serif);letter-spacing:-.035em;text-wrap:balance;color:inherit}
+      .ski-card .kicker,.ski-card .ribbon,.ski-card .stats span {
+        font:700 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.1em
       }
-      #xmas-ski-summary button:first-of-type {background:#f6c52b;color:#101114}
+      .ski-card .kicker {display:flex;justify-content:center;align-items:center;gap:9px;color:#f6c52b;letter-spacing:.16em}
+      .ski-card .kicker::before,.ski-card .kicker::after {content:"";width:21px;height:1px;background:#f6c52b88}
+      .ski-card .ribbon:not([hidden]) {
+        display:inline-block;border-radius:24px;padding:4px 11px;background:#f6c52b;color:#18140c;margin-top:12px
+      }
+      #xmas-ski-intro .ribbon {margin:0 0 9px;color:#ffe699;background:#f6c52b18;border:1px solid #f6c52b66}
+      .ski-card .showcase {position:relative;isolation:isolate;margin:6px calc(-1 * var(--pad)) 12px;padding:8% 4%}
+      .ski-card .range {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+      .ski-card .board {position:relative;transform:rotate(-8deg);filter:drop-shadow(0 8px 7px #000b)}
+      .ski-card .board img {display:block;width:100%;height:auto;filter:none}
+      .ski-card .base {position:relative;backface-visibility:hidden}
+      .ski-card .base::after {
+        content:"";position:absolute;inset:0;mask:var(--base) center/contain no-repeat;
+        background:linear-gradient(115deg,transparent 43%,#fff6 49%,#fff1 50%,#fff4 51%,transparent 56%) 100% 0/260% 100%;
+        animation:ski-shine 5s 650ms ease-in-out infinite
+      }
+      @keyframes ski-shine {0% {background-position:100% 0} 25%,100% {background-position:0 0}}
+      #xmas-ski-intro .front {position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;transform:rotateX(180deg);animation:ski-front .75s ease-in-out}
+      #xmas-ski-intro .base {animation:ski-flip .75s ease-in-out}
+      @keyframes ski-front {from {transform:perspective(520px) rotateX(0)} to {transform:perspective(520px) rotateX(180deg)}}
+      @keyframes ski-flip {from {transform:perspective(520px) rotateX(-180deg)} to {transform:perspective(520px) rotateX(0)}}
+      #xmas-ski-summary .board {width:76%;margin:0 auto 20px;transform:rotate(-5deg)}
+      .ski-card .guide {list-style:none;padding:0;margin:0;text-align:left}
+      .ski-card .guide li {display:flex;align-items:center;gap:12px;padding:10px 5px;border-top:1px solid #fff2}
+      .ski-card .guide svg {flex:none;color:#f6c52b}
+      .ski-card .stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px;font-variant-numeric:tabular-nums}
+      .ski-card .stats div {padding:10px 0;background:#ffffff09;border:1px solid #fff1;border-radius:12px}
+      .ski-card .stats span {color:#cec9bd;letter-spacing:.05em}
+      .ski-card .stats strong {display:block;font:700 23px/1.3 var(--mono)}
+      .ski-card .stats div:last-child {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:#f6c52b12;border-color:#f6c52b38}
+      .ski-card .stats div:last-child :is(span,strong) {color:#ffdb66}
+      .ski-card .stats div:last-child strong {font-size:17px}
+      .ski-card .actions {display:flex;gap:10px;margin-top:16px}
+      .ski-card button {appearance:none;cursor:pointer;font:650 14px/1.2 var(--sans);padding:0 10px;min-height:46px;border:1px solid #fff3;border-radius:14px;color:inherit;background:#ffffff08}
+      .ski-card .primary {flex:1;color:#17130c;border-color:#ffdb66;background:linear-gradient(#ffda62,#f6bd21);box-shadow:0 4px 14px #f6c52b1c}
+      .ski-card .secondary {width:39%}
+      .ski-card .dismiss {position:absolute;right:8px;top:8px;min-height:36px;width:36px;border:0;border-radius:50%;background:none;color:#ece5d4}
+      .ski-card button:hover {background-color:#fff2;filter:brightness(1.12)}
+      .ski-card button:focus-visible {outline:2px solid #fff3c4;outline-offset:3px}
+      @media (max-width:360px) {
+        .ski-card .guide {font-size:13px}
+        .ski-card .stats span {font-size:10px}
+        .ski-card button {font-size:13px;padding:0 6px}
+      }
       @media(max-width:768px) {
-        #xmas-ski-dock {top:132px}
+        #xmas-snowboard-prop {right:14px;width:28px;height:88px}
+        #wallet-iphone-pill.is-visible ~ #xmas-snowboard-prop {bottom:max(var(--crest,8px),calc(74px + env(safe-area-inset-bottom,0px)))}
         #xmas-ski-hud {top:64px;left:12px;transform:none;max-width:calc(100vw - 84px);padding:3px 5px 3px 9px;font-size:11px}
         #xmas-ski-hud:not([hidden]) {gap:5px;flex-wrap:wrap;justify-content:center;border-radius:17px}
         #xmas-ski-hud .record {display:none}
@@ -2140,20 +2233,67 @@
       document.body.appendChild(node);
       return node;
     }
-    const dock = mount("button", "dock", `
-      <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path stroke="#38BDF8" stroke-width="5" d="M4 38Q6 42 12 41L37 38Q42 37 44 33"/>
-        <path stroke="#F8FAFC" stroke-width="2.6" d="M4 37Q6 41 12 40L37 37Q42 36 44 32"/>
-        <path stroke="#accde8" stroke-width="7" d="M14 37l-2-7 9-5 11 4-3 6"/>
-        <path stroke="#12151C" stroke-width="5" d="M14 37l-2-7 9-5 11 4-3 6"/>
-        <path stroke="#e11235" stroke-width="3" d="M22 14Q12 7 5 14"/>
-        <path stroke="#EAB308" stroke-width="6" d="M22 15l-8 6-7-1"/>
-        <path stroke="#FACC15" stroke-width="13" d="M20 23l4-8-5-1"/>
-        <path stroke="#FACC15" stroke-width="5" d="M26 17l6 5 8-3"/>
-        <circle cx="28" cy="9" r="7" fill="#12151C" stroke="#accde8"/>
-        <path stroke="#38BDF8" stroke-width="4" d="M28 9l7-1"/>
-      </svg><span id="xmas-ski-tip"></span>`);
-    dock.disabled = true;
+    const prop = document.createElement("button");
+    prop.id = "xmas-snowboard-prop";
+    prop.type = "button";
+    prop.innerHTML = `
+      <svg class="deck" viewBox="0 0 36 114" aria-hidden="true">
+        <defs>
+          <path id="board-cut" d="M18 1Q33 1 33 15C33 31 29 42 29 57S33 83 33 99Q33 113 18 113T3 99C3 83 7 72 7 57S3 31 3 15Q3 1 18 1Z"/>
+          <clipPath id="board-mask"><use href="#board-cut"/></clipPath>
+          <linearGradient id="board-edge">
+            <stop stop-color="#ffb443"/><stop offset=".28" stop-color="#fffad6"/>
+            <stop offset=".7" stop-color="#E2E8F0"/><stop offset="1" stop-color="#7DD3FC"/>
+          </linearGradient>
+          <linearGradient id="board-gold" x2="1" y2=".3">
+            <stop stop-color="#ffef8c"/><stop offset=".4" stop-color="#FACC15"/><stop offset="1" stop-color="#F6C52B"/>
+          </linearGradient>
+          <linearGradient id="board-strap" x2="0" y2="1">
+            <stop stop-color="#586273"/><stop offset=".4" stop-color="#252c38"/><stop offset="1" stop-color="#080b12"/>
+          </linearGradient>
+          <g id="board-binding" stroke-linejoin="round">
+            <rect x="-11" y="-6" width="25" height="16" rx="6" fill="#471b0499"/>
+            <rect x="-12" y="-7" width="24" height="14" rx="5" fill="#10131c" stroke="#697280"/>
+            <path fill="#363f50" d="M-8-5H7Q14 0 7 5H-8Z"/>
+            <path d="M-8-6Q-16-1-9 6L-13 4Q-18-3-12-10L-8-9Z" fill="url(#board-strap)" stroke="#060910"/>
+            <path d="M-13-5L-12-8L-9-7" fill="none" stroke="#b3c3ce"/>
+            <path d="M-6-8L0-7L-2 7H-7ZM6-6H9L8 6H4Z" fill="url(#board-strap)" stroke="#060910" stroke-width="1.5"/>
+            <path d="M-6-6L-1-5M6-4H9" stroke="#8d97a5"/>
+            <path d="M-5 4H-2M5 3H8" stroke="#dce9f4" stroke-width="2"/>
+          </g>
+        </defs>
+        <g id="board-face">
+        <use href="#board-cut" x="1" y="1" stroke="#275377" stroke-width="2"/>
+        <g clip-path="url(#board-mask)">
+          <use href="#board-cut" fill="url(#board-gold)"/>
+          <circle cx="23" cy="14" r="7" fill="#EA6A38"/>
+          <path d="M1 25L13 10L21 22L26 16L35 28V36L0 32ZM0 64L36 42V56L0 78ZM0 101L36 81V116H0Z" fill="#141821"/>
+          <path d="M7 19L13 10L19 19L14 16L12 18L12 15ZM5 70L31 54V57L5 73Z" fill="#fffde8"/>
+          <path d="M4 57L32 40V44L4 61ZM4 73L32 56V62L4 79ZM1 91L34 72V78L1 97Z" fill="#EA6A38"/>
+          <path d="M4 49L29 34M9 99L31 86" stroke="#fff2ba" stroke-width="1.4"/>
+          <path d="M3 9L8 51L10 9Z" fill="#fff5"/>
+          <path class="sheen" d="M0 6L36-8V6L0 20Z" fill="#fff9"/>
+        </g>
+        <use href="#board-cut" fill="none" stroke="url(#board-edge)" stroke-width="2"/>
+        <use href="#board-binding" transform="translate(18 34) rotate(-17)"/>
+        <use href="#board-binding" transform="translate(18 80) rotate(15)"/>
+        </g>
+      </svg>
+      <svg class="powder" viewBox="0 0 80 26" aria-hidden="true">
+        <defs>
+          <linearGradient id="powder-blue" x2=".1" y2="1">
+            <stop stop-color="#fff"/><stop offset=".5" stop-color="#e0f5ff"/>
+            <stop offset="1" stop-color="#86b7db" stop-opacity=".25"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="39" cy="21" rx="39" ry="6" fill="#153c6238"/>
+        <path fill="url(#powder-blue)" d="M-8 25Q4 19 14 19Q24 7 33 5Q42 3 48 9Q59 0 69 16Q78 18 87 25Q40 33-8 25Z"/>
+        <path fill="url(#powder-blue)" d="M0 21Q5 15 14 16Q20 5 28 10Q33 3 41 9Q47 12 52 6Q62 2 66 14Q73 13 80 21Q41 29 0 21Z"/>
+        <path fill="#fff" d="M11 18Q19 7 28 10Q34 0 44 7L33 9L28 14Q22 11 11 18ZM41 15Q49 14 52 6Q62 2 66 14Q58 7 54 11Z"/>
+        <path fill="#c1e2fb" d="M22 21Q36 11 48 17Q57 12 70 21Q56 18 45 22Z"/>
+        <g fill="#fff"><circle cx="23" cy="6" r="1.5"/><circle cx="16" cy="10" r=".8"/><circle cx="59" cy="2" r="1"/></g>
+      </svg><span id="xmas-ski-tip"></span>`;
+    document.body.appendChild(prop);
     const icon = shape => `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${shape}</svg>`;
     const hud = mount("div", "hud", `
       <span>${icon('<circle cx="8" cy="8" r="7" stroke="#fff3c4" stroke-width="1.6"/><circle cx="6" cy="5" r="2" fill="#fff3c4"/>')}<strong></strong></span>
@@ -2162,33 +2302,132 @@
       <b hidden></b><span class="record"></span>
       <button>${icon('<path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 2v5h5M2 7a6 6 0 1 1 1 5"/>')}</button>
       <button>${icon('<path fill="none" stroke="currentColor" stroke-width="2" d="M3 3l10 10M13 3L3 13"/>')}</button><small></small>`);
-    const summary = mount("section", "summary", "<h2></h2>" +
-      "<div><span></span><strong></strong></div>".repeat(5) + "<button></button><button></button>");
-    hud.hidden = summary.hidden = true;
+    // One outline master for both close-ups and the rider. Path lettering keeps
+    // the cut-outs and spacing identical across fonts, languages and canvas.
+    const baseArt = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 132" width="640" height="132">
+      <title>BORN TO BE WILD</title>
+      <defs>
+        <path id="cut" d="M5 66Q5 5 68 5C145 5 191 16 320 16S495 5 572 5Q635 5 635 66T572 127C495 127 449 116 320 116S145 127 68 127Q5 127 5 66Z"/>
+        <clipPath id="trim"><use href="#cut"/></clipPath>
+        <linearGradient id="steel" x2=".38" y2="1">
+          <stop stop-color="#fff3c4"/><stop offset=".26" stop-color="#8797a6"/>
+          <stop offset=".49" stop-color="white"/><stop offset=".72" stop-color="#61768d"/><stop offset="1" stop-color="#c1eaff"/>
+        </linearGradient>
+        <g id="racing" transform="scale(.84 1)">
+          <path fill="#38BDF8" d="M29 132L85 0H98L42 132Z"/>
+          <path fill="#EA6A38" d="M47 132L103 0H127L71 132Z"/>
+          <path fill="#F6C52B" d="M76 132L132 0H141L85 132Z"/>
+          <path fill="#FFF3C4" d="M23 132L79 0H82L26 132Z"/>
+        </g>
+        <path id="B" d="M0 0H31L40 9V28L34 34L41 41V63L32 72H0ZM14 12V29H23L26 26V15L23 12ZM14 41V60H24L27 57V44L24 41Z"/>
+        <path id="O" d="M9 0H32L41 9V63L32 72H9L0 63V9ZM17 12L14 15V57L17 60H24L27 57V15L24 12Z"/>
+      </defs>
+      <use href="#cut" y="2" stroke="#476078" stroke-width="6"/>
+      <g clip-path="url(#trim)">
+        <use href="#cut" fill="#11141B"/>
+        <use href="#racing"/><use href="#racing" transform="rotate(180 320 66)"/>
+        <path d="M152 19Q320 30 489 19M151 113Q320 102 488 113" fill="none" stroke="#f6c52b" stroke-width="2"/>
+        <path fill="#FFF3C4" d="M12 78L32 43L41 60L48 52L54 68L47 63L40 73L32 56L23 78ZM589 68L606 64L616 43L615 64L630 68L613 71L604 91L605 71Z"/>
+        <g transform="translate(132 30) skewX(-10) scale(.90 1)" fill-rule="evenodd" fill="#FFF3C4">
+          <use href="#B"/><use href="#O" x="47"/>
+          <path transform="translate(94)" d="M0 0H32L41 9V36L33 44L44 72H28L19 46H14V72H0ZM14 12V34H24L27 31V15L24 12Z"/>
+          <path transform="translate(144)" d="M0 0H14L30 39V0H43V72H29L13 33V72H0Z"/>
+          <g transform="translate(199 2) scale(.45)" fill="#F6C52B">
+            <path d="M0 0H41V13H28V72H13V13H0ZM48 80H88V93H63V109H84V122H63V139H88V152H48Z"/>
+            <use href="#O" x="47"/><use href="#B" y="80"/>
+          </g>
+          <g transform="translate(251)" fill="#F6C52B">
+            <path d="M0 0H15L20 47L27 0H40L47 47L52 0H67L56 72H40L33 34L27 72H11ZM73 0H88V72H73ZM96 0H111V59H133V72H96Z"/>
+            <path d="M139 0H170L181 11V61L170 72H139ZM154 13V59H162L166 55V17L162 13Z"/>
+          </g>
+          <path d="M-1 35H42M46 35H89M93 35H111M391 35H433" stroke="#11141B" stroke-width="3"/>
+        </g>
+      </g>
+      <use href="#cut" fill="none" stroke="url(#steel)" stroke-width="5"/>
+    </svg>`;
+    const baseURL = "data:image/svg+xml," + encodeURIComponent(baseArt);
+    const board = `<div class="board">
+      <div class="base"><img lang="en" src="${baseURL}" width="640" height="132" alt="BORN TO BE WILD"></div>
+    </div>`;
+    const scrim = mount("div", "scrim", "");
+    const actions = `<div class="actions"><button class="primary"></button><button class="secondary"></button></div>`;
+    const intro = mount("section", "intro", `
+      <button class="dismiss">✕</button><div class="kicker"></div><h2></h2>
+      <div class="showcase">
+        <svg class="range" viewBox="0 0 390 148" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ski-dusk" x2="0" y2="1">
+              <stop stop-color="#e4ab57" stop-opacity=".38"/><stop offset="1" stop-color="#a8dfff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="106" cy="60" r="34" fill="#ea6a38" opacity=".8"/>
+          <path fill="url(#ski-dusk)" d="M0 68L54 32L77 52L121 39L149 62L208 14L242 46L272 36L317 80L358 47L390 58V148H0Z"/>
+          <path d="M0 68L54 32L77 52L121 39L149 62L208 14L242 46L272 36L317 80L358 47L390 58M4 108L70 63L130 95L183 74L243 100L321 59L390 103" fill="none" stroke="#ffdfa0" opacity=".46"/>
+          <path fill="#ffe4a5" opacity=".7" d="M173 43L208 14L232 37L210 26L212 35L202 27ZM23 53L54 32L70 46L55 40L48 46L49 41Z"/>
+          <path stroke="#fff3c4" d="M148 14v10m-5-5h10M309 103v12m-6-6h12M342 15v6m-3-3h6M58 17h2M265 17h2M253 114h2M278 124h2"/>
+        </svg>
+        ${board}
+      </div>
+      <div class="ribbon" hidden></div>
+      <ul class="guide">${[
+        "M4 20h16M12 16V3m-6 6 6-6 6 6",
+        "M20 10a8 8 0 1 1-3-5M20 3v7h-7",
+        "M3 17l8-12 4 6 2-3 5 9H3Zm5-7 3 2 3-2"
+      ].map(d => `<li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span></span></li>`).join("")}</ul>
+      ${actions}`);
+    intro.querySelector(".board").insertAdjacentHTML("afterbegin", `
+      <svg class="front" viewBox="0 0 114 36" preserveAspectRatio="none" aria-hidden="true">
+        <use href="#board-face" transform="translate(114 0) rotate(90)"/>
+      </svg>`);
+    const summary = mount("section", "summary", `
+      ${board}<h2></h2><div class="ribbon" hidden></div>
+      <div class="stats">${"<div><span></span><strong></strong></div>".repeat(5)}</div>
+      ${actions}`);
+    const riderBase = summary.querySelector(".base img");
+    const language = document.getElementById("language-toggle");
+    for (const panel of [intro, summary]) {
+      panel.className = "ski-card";
+      panel.style.setProperty("--base", `url("${baseURL}")`);
+      panel.setAttribute("role", "dialog");
+      panel.querySelector("h2").id = panel.id + "-title";
+      panel.setAttribute("aria-labelledby", panel.id + "-title");
+      panel.querySelector(".primary").onclick = start;
+      panel.querySelector(".secondary").onclick = exit;
+    }
+    hud.hidden = scrim.hidden = intro.hidden = summary.hidden = true;
     const metrics = hud.querySelectorAll("strong"), badge = hud.querySelector("b");
     const hint = hud.querySelector("small"), record = hud.querySelector(".record");
     const keys = new Set();
-    let run = null, best = 0, autoPlay = enabled && skiPreview === "play";
+    let run = null, best = 0, preview = enabled && skiPreview;
     try { best = Number(localStorage.getItem(bestKey)) || 0; } catch (_) {}
 
     function label(node, text) {
       node.setAttribute("aria-label", text);
     }
     function translate() {
-      const t = words[document.documentElement.lang.slice(0, 2)] || words.en;
-      dock.lastElementChild.textContent = run ? t[10] : t[0];
-      label(dock, dock.lastElementChild.textContent);
-      dock.setAttribute("aria-pressed", String(!!run));
-      hint.textContent = W <= 768 ? t[2] : t[1];
-      metrics.forEach((node, i) => node.parentNode.title = t[[5, 6, 4][i]]);
-      record.textContent = t[8].toUpperCase() + " " + best;
-      summary.firstElementChild.textContent = t[3];
-      summary.querySelectorAll("span").forEach((node, i) => node.textContent = t[i + 4]);
+      const t = copy[document.documentElement.lang.slice(0, 2)] || copy.en;
+      prop.lastElementChild.textContent = t.prop;
+      label(prop, t.prop);
+      hint.textContent = W <= 768 ? t.tap : t.hint;
+      metrics.forEach((node, i) => node.parentNode.title = t.stats[[1, 2, 0][i]]);
+      record.textContent = t.stats[4].toUpperCase() + " " + best;
       hud.querySelectorAll("button").forEach((node, i) => {
-        node.title = t[i + 9];
+        node.title = i ? t.exit : t.replay;
         label(node, node.title);
-        summary.querySelectorAll("button")[i].textContent = node.title;
       });
+      label(intro.querySelector(".dismiss"), t.cancel);
+      intro.querySelector(".kicker").textContent = t.kicker;
+      intro.querySelector("h2").textContent = t.title;
+      intro.querySelectorAll("li span").forEach((node, i) => node.textContent = t.guide[i]);
+      intro.querySelector(".ribbon").hidden = best <= 0;
+      intro.querySelector(".ribbon").textContent = record.textContent;
+      intro.querySelector(".primary").textContent = t.start;
+      intro.querySelector(".secondary").textContent = t.cancel;
+      summary.querySelector("h2").textContent = t.caught;
+      summary.querySelector(".ribbon").textContent = t.badge.toUpperCase();
+      summary.querySelectorAll(".stats span").forEach((node, i) => node.textContent = t.stats[i]);
+      summary.querySelector(".primary").textContent = t.replay;
+      summary.querySelector(".secondary").textContent = t.exit;
     }
     translate();
     new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -2199,14 +2438,51 @@
       best = run.score;
       try { localStorage.setItem(bestKey, String(best)); } catch (_) {}
     }
+    // Measure the tail in layout coordinates so lifting the deck never moves the puff.
+    const tailX = () => prop.offsetLeft + prop.offsetWidth * .18;
+    function powderPuff() {
+      const x = tailX(), y = prop.offsetTop + prop.offsetHeight;
+      for (let i = 0; i < 14; i++) {
+        puffs.push({
+          x: x + Math.random() * 22 - 11, y: y - 5,
+          vx: (Math.random() - .5) * 4, vy: -1 - Math.random() * 2.5,
+          r: 2 + Math.random() * 4, life: .75
+        });
+      }
+    }
+    function showPanel(panel) {
+      intro.hidden = panel !== intro;
+      summary.hidden = panel !== summary;
+      scrim.hidden = !panel;
+      if (panel) panel.querySelector(".primary").focus({ preventScroll: true });
+    }
+    function pluck() {
+      setShovelMode(false);
+      powderPuff();
+      prop.classList.remove("hinting");
+      prop.classList.add("is-riding");
+      prop.disabled = true;
+    }
+    function openIntro() {
+      if (!enabled || run) return;
+      pluck();
+      showPanel(intro);
+    }
     function exit() {
       saveBest();
       keys.clear();
       run = null;
-      hud.hidden = summary.hidden = true;
+      hud.hidden = true;
+      showPanel(null);
       driftGlCanvas.classList.remove("ski-course");
       partCanvas.classList.remove("skiing");
-      if (document.activeElement === dock || hud.contains(document.activeElement) || summary.contains(document.activeElement)) document.activeElement.blur();
+      prop.disabled = false;
+      prop.classList.remove("is-riding");
+      if (enabled) {
+        plantBoard();
+        powderPuff();
+        prop.focus({ preventScroll: true });
+      }
       translate();
     }
     function finish() {
@@ -2215,17 +2491,18 @@
       run.over = true;
       partCanvas.classList.remove("skiing");
       hud.hidden = true;
-      summary.hidden = false;
       translate();
+      summary.querySelector(".ribbon").hidden = !(run.score > 0 && run.score >= best);
       const values = [run.score, run.coins, distance(), run.flips, best];
       summary.querySelectorAll("strong").forEach((node, i) => node.textContent = values[i]);
-      summary.querySelector("button").focus({ preventScroll: true });
+      showPanel(summary);
     }
     function start() {
-      if (dock.disabled || !enabled || shovelClearAnim) return;
-      if (run) exit();
-      dock.classList.remove("unlocked");
-      setShovelMode(false);
+      if (!enabled) return;
+      if (!prop.disabled) pluck();
+      saveBest();
+      keys.clear();
+      showPanel(null);
       run = {
         last: performance.now(), age: 0, x: 0, lane: .34, speed: 285,
         y: surface(0), vy: 0, angle: 0, spin: 0, air: false, grace: 0, buffer: 0,
@@ -2238,12 +2515,17 @@
       translate();
       updateHud();
     }
-    dock.onclick = () => run ? exit() : start();
-    for (const panel of [hud, summary]) {
-      const [restart, close] = panel.querySelectorAll("button");
-      restart.onclick = start;
-      close.onclick = exit;
-    }
+    // Pointer language changes should leave Space / Enter ready to ride.
+    language?.addEventListener("click", e => {
+      if (e.detail && !scrim.hidden) {
+        (intro.hidden ? summary : intro).querySelector(".primary").focus({ preventScroll: true });
+      }
+    });
+    prop.onclick = openIntro;
+    intro.querySelector(".dismiss").onclick = scrim.onclick = exit;
+    const [restart, close] = hud.querySelectorAll("button");
+    restart.onclick = start;
+    close.onclick = exit;
     const distance = () => Math.floor(run.x / 10) + "m";
     function updateHud() {
       [run.coins, distance(), run.score].forEach((value, i) => {
@@ -2262,21 +2544,23 @@
       else run.buffer = .14;
     }
     window.addEventListener("keydown", e => {
-      if (!run || e.metaKey || e.ctrlKey || e.altKey) return;
+      if ((!run && intro.hidden) || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "Escape") {
-        if (document.activeElement?.matches("button")) document.activeElement.blur();
+        e.preventDefault();
         exit();
         return;
       }
-      if (run.over) {
-        if (e.code === "Space" || e.key === "Enter") {
-          const button = e.target.closest("button");
-          if (button && !summary.contains(button)) return;
+      if (!scrim.hidden) {
+        const panel = intro.hidden ? summary : intro;
+        if (e.key === "Tab") {
+          const stops = [...panel.querySelectorAll("button"), language].filter(Boolean);
+          const next = stops.indexOf(e.target) + (e.shiftKey ? -1 : 1);
           e.preventDefault();
-          if (!e.repeat) {
-            if (button === summary.lastElementChild) exit();
-            else start();
-          }
+          stops[(next + stops.length) % stops.length].focus({ preventScroll: true });
+        } else if (e.code === "Space" || e.key === "Enter") {
+          if (e.target === language || e.target.closest(".secondary,.dismiss")) return;
+          e.preventDefault();
+          if (!e.repeat) start();
         }
         return;
       }
@@ -2477,24 +2761,39 @@
       }
     }
 
-    let tipTimer;
+    let bankWidth, tailBin, lastCrest, hinted = skiPreview === "play";
+    function plantBoard() {
+      // Only remeasure the fixed prop on a viewport change, never per snowflake.
+      if (bankWidth !== W) {
+        bankWidth = W;
+        tailBin = Math.max(0, Math.min(BINS - 1, Math.round(tailX() / W * (BINS - 1))));
+      }
+      const crest = Math.max(frontBank[tailBin], midBank[tailBin]) * 1.08;
+      const bottom = Math.max(8, Math.min(H * .34, Math.round(crest)));
+      if (bottom !== lastCrest) {
+        prop.style.setProperty("--crest", bottom + "px");
+        lastCrest = bottom;
+      }
+    }
     function sync(peak) {
-      const ready = enabled && !prefersReduced && !shovelClearAnim && H > 0 &&
-        (dock.disabled ? peak >= H * .50 && freezeProgress >= .15 : peak >= H * .44);
-      const wasReady = !dock.disabled;
-      if (ready !== wasReady) {
-        dock.disabled = !ready;
-        if (!ready) exit();
-        else {
-          translate();
-          if (!params.has("ski")) {
-            dock.classList.add("unlocked");
-            clearTimeout(tipTimer);
-            tipTimer = setTimeout(() => dock.classList.remove("unlocked"), 3500);
-          }
+      if (!enabled) {
+        if (run || !intro.hidden) exit();
+        prop.classList.remove("hinting");
+        return;
+      }
+      if (!run && intro.hidden && W && H) {
+        plantBoard();
+        if (preview === "play" || preview === "intro") {
+          if (preview === "play") start();
+          else openIntro();
+          preview = null;
+        } else if (!hinted && !shovelMode && !shovelClearAnim &&
+            (skiPreview === "1" || (peak >= H * .50 && freezeProgress >= .15))) {
+          hinted = true;
+          prop.classList.add("hinting");
+          setTimeout(() => prop.classList.remove("hinting"), 3500);
         }
       }
-      if (ready && autoPlay) { autoPlay = false; start(); }
       if (!run || run.over) return;
       const now = performance.now();
       let elapsed = Math.min(.08, (now - run.last) / 1000);
@@ -2542,7 +2841,8 @@
       const size = W <= 768 ? .8 : 1;
       c.translate(x, y - 15 * size);
       const pitch = r.air && !r.spin ? Math.atan2(r.vy, r.speed) * .45 : r.angle;
-      c.rotate(pitch - (r.caught ? Math.min(1, r.pounce / .68) * (tau + 1.24) : r.stumble * tau));
+      const rotation = pitch - (r.caught ? Math.min(1, r.pounce / .68) * (tau + 1.24) : r.stumble * tau);
+      c.rotate(rotation);
       c.scale(size, size);
       c.translate(0, 15);
       if (r.boost) {
@@ -2550,11 +2850,21 @@
         c.shadowBlur = 9;
       }
       const grab = tuck ? Math.sin(r.spin / 2) : 0;
-      const deck = [-23, -4, -20, -1, -15, 0, 15, 0, 20, -1, 23, -4];
-      line(deck, "#183957", 5);
-      line(deck, "#38BDF8", 3.6);
-      c.translate(0, -1);
-      line(deck, snow, 2);
+      // Roll the underside into view through inversion and on the final pounce.
+      const reveal = Math.max(-Math.cos(rotation), r.caught ? Math.min(1, (r.pounce - .46) * 7) : 0);
+      if (reveal > .55 && riderBase.naturalWidth) {
+        c.save();
+        c.rotate(Math.PI);
+        c.drawImage(riderBase, -26, -9 * reveal, 52, 11 * reveal);
+        c.restore();
+        c.translate(0, -1);
+      } else {
+        const deck = [-23, -4, -20, -1, -15, 0, 15, 0, 20, -1, 23, -4];
+        line(deck, "#183957", 5);
+        line(deck, "#38BDF8", 3.6);
+        c.translate(0, -1);
+        line(deck, snow, 2);
+      }
       c.shadowBlur = 0;
       const hip = -15 + grab * 4;
       for (const side of [-1, 1]) {
