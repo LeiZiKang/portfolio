@@ -64,7 +64,7 @@
     "html[data-theme='dark'] #xmas-aurora-veil{opacity:.95;}",
     "@keyframes xmas-aurora-drift{0%{transform:translate3d(-2%,0,0) scale(1);}50%{transform:translate3d(2%,1.5%,0) scale(1.04);}100%{transform:translate3d(-1%,-1%,0) scale(1.02);}}",
     /* Delicate Viewport Corner Frost Vignette (grows subtly over time, melts near cursor) */
-    "#xmas-frost-vignette{position:fixed;inset:0;pointer-events:none;z-index:45;opacity:0;transition:opacity .8s ease;background:radial-gradient(circle at 0% 0%,rgba(210,235,255,.16) 0%,rgba(210,235,255,0) 24%),radial-gradient(circle at 100% 0%,rgba(210,235,255,.14) 0%,rgba(210,235,255,0) 22%),radial-gradient(circle at 0% 100%,rgba(195,226,252,.18) 0%,rgba(195,226,252,0) 26%),radial-gradient(circle at 100% 100%,rgba(195,226,252,.18) 0%,rgba(195,226,252,0) 26%);}",
+    "#xmas-frost-vignette{position:fixed;inset:0;pointer-events:none;z-index:45;opacity:0;background:radial-gradient(circle at 0% 0%,rgba(210,235,255,.16) 0%,rgba(210,235,255,0) 24%),radial-gradient(circle at 100% 0%,rgba(210,235,255,.14) 0%,rgba(210,235,255,0) 22%),radial-gradient(circle at 0% 100%,rgba(195,226,252,.18) 0%,rgba(195,226,252,0) 26%),radial-gradient(circle at 100% 100%,rgba(195,226,252,.18) 0%,rgba(195,226,252,0) 26%);}",
     /* Delicate DOM Ledge Snow Cap on top nav */
     ".xmas-nav-snow{position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 8px 8px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(240,248,255,.72) 12%,rgba(255,255,255,.9) 38%,rgba(226,240,255,.78) 68%,rgba(245,250,255,.82) 88%,rgba(255,255,255,0) 100%);box-shadow:0 2px 8px rgba(186,230,253,.28);opacity:0;transform-origin:top center;transition:opacity .6s ease,transform .45s ease;}",
     "html[data-season='christmas'] .xmas-nav-snow{opacity:.78;}",
@@ -94,7 +94,7 @@
 
     /* Billboard WebGL HDR neon, refractive ice & procedural WebGL Santa Hat canvas */
     // Contain the transparent canvas gutters at viewport level (not .wrap, so the corner Santa hat isn't clipped on desktop), including while paused.
-    "html:has(#billboard-gl-canvas),body:has(#billboard-gl-canvas){overflow-x:clip;}",
+    "html.xmas-billboard-clip,html.xmas-billboard-clip body{overflow-x:clip;}",
     ".b-saul-max-stage,.saul-stage{margin-top:48px !important;}",
     "html[data-season='christmas'] :is(.b-saul-max-stage,.saul-stage){margin-bottom:52px;}",
     "@media(max-width:640px){html[data-season='christmas'] :is(.b-saul-max-stage,.saul-stage){margin-bottom:44px;}}",
@@ -1402,6 +1402,7 @@
       if (!enabled) billGlCanvas.className = "off";
       billGlCanvas.setAttribute("aria-hidden", "true");
       stageEl.appendChild(billGlCanvas);
+      document.documentElement.classList.add("xmas-billboard-clip");
 
       billGl = billGlCanvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: true });
       if (billGl) {
@@ -1635,6 +1636,7 @@
   var boughSnowLevel = 0.22;
   var freezeProgress = 0.0;
   var frostOpacity = 0.0;
+  var lastFrostOpacityStr = "", lastNavSnowTransform = "";
 
   var previewSnap = params.get("snapice") === "1";
   var snapTimes = new Float64Array(bottomIce.length);
@@ -1933,9 +1935,8 @@
     pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     if (driftGlCanvas && driftGl) {
-      const driftDpr = Math.min(dpr, 1.5);
-      driftGlCanvas.width = Math.floor(W * driftDpr);
-      driftGlCanvas.height = Math.floor(H * driftDpr);
+      driftGlCanvas.width = Math.floor(W * dpr);
+      driftGlCanvas.height = Math.floor(H * dpr);
       driftGl.viewport(0, 0, driftGlCanvas.width, driftGlCanvas.height);
     }
     if (hatGlCanvas && hatGl) {
@@ -2121,17 +2122,17 @@
       #xmas-snowboard-prop.is-riding {opacity:0;pointer-events:none;transform:translateY(-20px) scale(.9)}
       #xmas-snowboard-prop .deck {
         display:block;width:100%;height:100%;overflow:visible;transform:rotate(14deg);
-        filter:drop-shadow(1px 3px 3px #03102499);transition:transform .25s cubic-bezier(.2,.8,.3,1.4),filter .2s
+        transition:transform .25s cubic-bezier(.2,.8,.3,1.4)
       }
       #xmas-snowboard-prop:is(:hover,:focus-visible) .deck {
-        transform:translateY(-6px) rotate(9deg);filter:drop-shadow(0 0 5px #ffbf40da)
+        transform:translateY(-6px) rotate(9deg)
       }
+      #xmas-snowboard-prop .aura {opacity:0;transition:opacity .2s}
+      #xmas-snowboard-prop:is(:hover,:focus-visible) .aura {opacity:1}
       #xmas-snowboard-prop .powder {position:absolute;width:220%;left:-92%;bottom:-7%;pointer-events:none;overflow:visible}
-      #xmas-snowboard-prop .sheen {animation:deck-glint 6s ease-in-out infinite}
-      #xmas-snowboard-prop.is-riding .sheen {animation-play-state:paused}
-      @keyframes deck-glint {
-        0%,86% {transform:translateY(-25px)}
-        100% {transform:translateY(132px)}
+      #xmas-snowboard-prop .sheen {transform:translateY(-25px)}
+      #xmas-snowboard-prop:is(:hover,:focus-visible,.hinting) .sheen {
+        transform:translateY(132px);transition:transform .65s ease
       }
       #xmas-ski-tip {
         right:calc(100% + 13px);width:max-content;max-width:calc(100vw - 80px);white-space:normal;
@@ -2154,10 +2155,10 @@
       #xmas-ski-hud button {width:30px;height:30px;display:grid;place-items:center}
       #xmas-ski-hud button:hover {background:#ffffff36}
       #xmas-ski-scrim {position:fixed;inset:0;z-index:55;background:rgba(4,7,13,.58);touch-action:none;backdrop-filter:blur(3px)}
-      html:has(#xmas-ski-scrim:not([hidden])) {overflow:hidden}
-      body:has(#xmas-ski-scrim:not([hidden])) :is(.wallet-iphone-pill,.wallet-swipe-hint) {visibility:hidden}
-      body:has(#xmas-ski-scrim:not([hidden])) .topbar {pointer-events:none}
-      body:has(#xmas-ski-scrim:not([hidden])) #language-toggle {pointer-events:auto}
+      html.xmas-ski-modal {overflow:hidden}
+      html.xmas-ski-modal body :is(.wallet-iphone-pill,.wallet-swipe-hint) {visibility:hidden}
+      html.xmas-ski-modal body .topbar {pointer-events:none}
+      html.xmas-ski-modal body #language-toggle {pointer-events:auto}
       .ski-card {
         position:fixed;z-index:56;top:50%;left:50%;transform:translate(-50%,-50%);
         width:min(392px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;
@@ -2181,7 +2182,7 @@
       .ski-card .board {position:relative;transform:rotate(-8deg);filter:drop-shadow(0 8px 7px #000b)}
       .ski-card .board img {display:block;width:100%;height:auto;filter:none}
       .ski-card .base {position:relative;backface-visibility:hidden}
-      .ski-card .base::after {
+      .ski-card:not([hidden]) .base::after {
         content:"";position:absolute;inset:0;mask:var(--base) center/contain no-repeat;
         background:linear-gradient(115deg,transparent 43%,#fff6 49%,#fff1 50%,#fff4 51%,transparent 56%) 100% 0/260% 100%;
         animation:ski-shine 5s 650ms ease-in-out infinite
@@ -2262,6 +2263,16 @@
             <path d="M-5 4H-2M5 3H8" stroke="#dce9f4" stroke-width="2"/>
           </g>
         </defs>
+        <g transform="translate(1 3)" fill="#031024" stroke="#031024">
+          <use href="#board-cut" stroke-width="10" opacity=".08"/>
+          <use href="#board-cut" stroke-width="6" opacity=".14"/>
+          <use href="#board-cut" stroke-width="2" opacity=".24"/>
+        </g>
+        <g class="aura" fill="none" stroke="#ffbf40">
+          <use href="#board-cut" stroke-width="16" opacity=".08"/>
+          <use href="#board-cut" stroke-width="10" opacity=".16"/>
+          <use href="#board-cut" stroke-width="6" opacity=".32"/>
+        </g>
         <g id="board-face">
         <use href="#board-cut" x="1" y="1" stroke="#275377" stroke-width="2"/>
         <g clip-path="url(#board-mask)">
@@ -2454,6 +2465,7 @@
       intro.hidden = panel !== intro;
       summary.hidden = panel !== summary;
       scrim.hidden = !panel;
+      document.documentElement.classList.toggle("xmas-ski-modal", Boolean(panel));
       if (panel) panel.querySelector(".primary").focus({ preventScroll: true });
     }
     function pluck() {
@@ -3154,32 +3166,13 @@
       skier(r);
       c.restore();
     }
-    return { sync, exit, height, paint, get active() { return !!run; }, get playing() { return run && !run.over; } };
+    return { sync, exit, height, paint, get active() { return !!run; } };
   }
 
   const ski = season === "christmas" && !prefersReduced ? createSkiAdventure() : null;
 
-  let billboardVisible = true;
-  if (stageEl && typeof IntersectionObserver !== "undefined") {
-    new IntersectionObserver(entries => {
-      billboardVisible = entries[entries.length - 1].isIntersecting;
-      if (billboardVisible && enabled && prefersReduced) tick();
-    }).observe(stageEl);
-  }
-  let nextStormFrame = 0;
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && enabled && !rafId) tick();
-  });
-  function tick(now = performance.now()) {
-    if (!enabled || document.hidden) { rafId = null; return; }
-    if (season === "christmas" && !prefersReduced && !ski?.playing) {
-      // Carry fractional time across vsyncs (including 90/144 Hz displays).
-      if (now + .5 < nextStormFrame) {
-        rafId = requestAnimationFrame(tick);
-        return;
-      }
-      nextStormFrame = (now - nextStormFrame > 16.67 ? now : nextStormFrame) + 1000 / 60;
-    } else nextStormFrame = 0;
+  function tick() {
+    if (!enabled) { rafId = null; return; }
     frame++;
     var tSec = (performance.now() - startTime) * 0.001;
 
@@ -3213,10 +3206,18 @@
       if (frostEl && frame % 15 === 0) {
         var maxFrost = fastSnow ? 0.88 : 0.62;
         frostOpacity = Math.min(maxFrost, frostOpacity + (fastSnow ? 0.015 : 0.0022));
-        frostEl.style.opacity = frostOpacity.toFixed(3);
+        const opacity = frostOpacity.toFixed(3);
+        if (opacity !== lastFrostOpacityStr) {
+          frostEl.style.opacity = opacity;
+          lastFrostOpacityStr = opacity;
+        }
       }
       if (navSnowEl && frame % 20 === 0) {
-        navSnowEl.style.transform = "scaleY(" + (0.6 + boughSnowLevel * 1.35).toFixed(2) + ")";
+        const transform = "scaleY(" + (0.6 + boughSnowLevel * 1.35).toFixed(2) + ")";
+        if (transform !== lastNavSnowTransform) {
+          navSnowEl.style.transform = transform;
+          lastNavSnowTransform = transform;
+        }
       }
 
       // Decay pointer & scroll wind wake smoothly
@@ -3225,7 +3226,7 @@
       scrollWindY *= 0.86;
 
       // A. Render WebGL Physical HDR Neon & Snell-Refractive Ice on Billboard
-      if (billboardVisible && billGl && billProg && fxW > 0) {
+      if (billGl && billProg && fxW > 0) {
         updateBottomIce(tSec);
         billGl.useProgram(billProg);
         billGl.uniform4fv(billLocs.snap, botSnap);
@@ -3244,7 +3245,7 @@
       }
 
       // B. Render Procedural WebGL Velvet & Shearling Santa Hat (coupled live to billboard neon & wind!)
-      if (billboardVisible && hatGl && hatProg) {
+      if (hatGl && hatProg) {
         hatGl.useProgram(hatProg);
         hatGl.uniform1f(hatLocs.time, tSec);
         hatGl.uniform1f(hatLocs.wind, macroWindX);
