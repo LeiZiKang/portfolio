@@ -37,6 +37,8 @@
   }
 
   var fastSnow = params.get("fastsnow") === "1";
+  var skiPreview = season === "christmas" && params.get("ski");
+  var seedSki = skiPreview === "1" || skiPreview === "play";
   var deepIcePreview = params.get("deepice") === "1";
   var now = new Date();
   var month = now.getMonth() + 1;
@@ -72,7 +74,7 @@
     "#season-toggle.off{opacity:.38;}",
 
     /* Fixed Top-Right Circular PvZ-Style Snow Shovel Medallion */
-    "#xmas-shovel-dock{position:fixed;top:74px;right:26px;z-index:54;width:68px;height:68px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;appearance:none;-webkit-appearance:none;border:2.2px solid rgba(246,197,43,.68);background:radial-gradient(circle at 34% 26%,rgba(50,43,35,.96) 0%,rgba(22,20,18,.97) 64%,rgba(11,10,9,.98) 100%);box-shadow:inset 0 0 0 3px rgba(12,12,11,.86),inset 0 1px 10px rgba(246,197,43,.25),0 12px 30px rgba(0,0,0,.74),0 0 0 1px rgba(0,0,0,.85);color:#F2EFE9;transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,box-shadow .18s ease,opacity .25s ease;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}",
+    "#xmas-shovel-dock,#xmas-ski-dock{position:fixed;top:74px;right:26px;z-index:54;width:68px;height:68px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;appearance:none;-webkit-appearance:none;border:2.2px solid rgba(246,197,43,.68);background:radial-gradient(circle at 34% 26%,rgba(50,43,35,.96) 0%,rgba(22,20,18,.97) 64%,rgba(11,10,9,.98) 100%);box-shadow:inset 0 0 0 3px rgba(12,12,11,.86),inset 0 1px 10px rgba(246,197,43,.25),0 12px 30px rgba(0,0,0,.74),0 0 0 1px rgba(0,0,0,.85);color:#F2EFE9;transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,box-shadow .18s ease,opacity .25s ease;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}",
     "#xmas-shovel-dock::before{content:'';position:absolute;inset:4px;border-radius:50%;border:1px dashed rgba(246,197,43,.3);pointer-events:none;transition:border-color .18s ease,transform .4s ease;}",
     "#xmas-shovel-dock:hover{transform:translateY(-2px) scale(1.06);border-color:#F6C52B;box-shadow:inset 0 0 0 3px rgba(12,12,11,.86),inset 0 1px 12px rgba(246,197,43,.38),0 16px 36px rgba(0,0,0,.82),0 0 20px rgba(234,106,56,.28);}",
     "#xmas-shovel-dock:hover .shovel-icon-live{transform:rotate(6deg) scale(1.05);}",
@@ -84,7 +86,7 @@
     "#xmas-shovel-dock.active .shovel-icon-live{opacity:0;transform:translate(-10px,-10px) scale(.75);}",
     "#xmas-shovel-dock.active .shovel-icon-ghost{opacity:.26;}",
     "#xmas-shovel-dock.off{display:none;}",
-    "#xmas-shovel-tip{position:absolute;right:74px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;padding:5px 10px;border-radius:6px;background:rgba(18,17,15,.95);border:1px solid rgba(246,197,43,.38);color:#F2EFE9;font:500 11.5px/1.2 var(--mono);letter-spacing:.02em;box-shadow:0 8px 20px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease;}",
+    "#xmas-shovel-tip,#xmas-ski-tip{position:absolute;right:74px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;padding:5px 10px;border-radius:6px;background:rgba(18,17,15,.95);border:1px solid rgba(246,197,43,.38);color:#F2EFE9;font:500 11.5px/1.2 var(--mono);letter-spacing:.02em;box-shadow:0 8px 20px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease;}",
     "#xmas-shovel-dock:hover #xmas-shovel-tip,#xmas-shovel-dock.active #xmas-shovel-tip{opacity:1;transform:translateY(-50%) translateX(0);}",
 
     /* Large crisp 48x48 snow-shovel cursor when picked up from circular dock */
@@ -122,7 +124,7 @@
     "#xmas-snow-audio.is-playing .xsa-track{background:rgba(246,197,43,.28);border-color:#f6c52b;}",
     "#xmas-snow-audio.is-playing .xsa-thumb{transform:translateX(10px);background:#f6c52b;box-shadow:0 0 6px #f6c52b;}",
     "@media(prefers-reduced-motion:reduce){#xmas-snow-audio .xsa-eq i{animation:none;}}",
-    "@media(max-width:768px){#hat-gl-canvas{left:-36px;top:-42px;width:150px;height:138px;}.xmas-gl-neon-card .b-onair{margin-left:56px;}#xmas-shovel-dock{top:68px;right:14px;width:54px;height:54px;}#xmas-shovel-dock .shovel-icon-live{width:32px;height:32px;}#xmas-shovel-tip{display:none;}}",
+    "@media(max-width:768px){#hat-gl-canvas{left:-36px;top:-42px;width:150px;height:138px;}.xmas-gl-neon-card .b-onair{margin-left:56px;}#xmas-shovel-dock,#xmas-ski-dock{top:68px;right:14px;width:54px;height:54px;}#xmas-shovel-dock .shovel-icon-live{width:32px;height:32px;}#xmas-shovel-tip{display:none;}}",
     "@media(max-width:720px){#xmas-snow-audio{position:static;margin:12px auto 0;}}",
     "@media(max-width:560px){#hat-gl-canvas{left:-18px;top:-36px;width:130px;height:118px;}.xmas-gl-neon-card .b-onair{margin-left:48px;}}"
   ].join("");
@@ -743,6 +745,7 @@
     "uniform float u_neonPwr;",
     "uniform float u_wind;",
     "uniform float u_storm;",       // 0.15 .. 1.0 snow build-up on pine boughs
+    "uniform bool u_course;",
     "uniform float u_freeze;",      // 0.0 .. 1.0 bottom-up glaciation once snowdrift exceeds 50% page height
     "uniform float u_time;",
 
@@ -956,7 +959,7 @@
     "  float u = px.x / max(1.0, u_res.x);",
     "  float treeU = u_treePos.x / max(1.0, u_res.x);",
     "  float duneShape = 0.74 + 0.44 * fbm(vec2(u * 4.2 + seed * 0.7, seed)) + 0.28 * exp(-pow((u - treeU) / 0.14, 2.0)) + 0.18 * exp(-pow((u - 0.08) / 0.15, 2.0));",
-    "  float hDune = hPx * duneShape;",
+    "  float hDune = u_course ? hPx : hPx * duneShape;",
     "  float crestGrain = (fbm(vec2(px.x * 0.045 + seed, seed * 3.1)) - 0.5) * 4.2",
     "                   + (noise(vec2(px.x * 0.22 + seed, 1.4)) - 0.5) * 1.5;",
     "  float surfH = max(0.0, hDune + crestGrain * min(1.0, hDune / 7.0));",
@@ -1029,6 +1032,14 @@
     "  float neonRefl = exp(-pow(dSign / 360.0, 2.0)) * (rimSSS * 0.9 + frostMask * 0.25) * u_neonPwr;",
     "  col += vec3(1.0, 0.48, 0.28) * neonRefl * 0.16;",
 
+    "  if(u_course){",
+    "    float seam = 72.0 + 14.0 * sin(px.x * 0.007) + 24.0 * (sastrugi - 0.4);",
+    "    float depth = smoothstep(seam, max(seam + 1.0, 0.53 * u_res.y), depthInSnow);",
+    "    vec3 ice = mix(vec3(0.62, 0.86, 0.98), vec3(0.20, 0.57, 0.79), depth);",
+    "    ice += (sastrugi - 0.4) * 0.19 + 0.08 * sin(px.x * 0.003 + packT);",
+    "    col = mix(col, ice, 0.89 * smoothstep(seam - 5.0, seam + 6.0, depthInSnow));",
+    "    col = mix(col, vec3(0.88, 0.93, 0.99), 0.36 * (1.0 - smoothstep(0.0, seam, depthInSnow)));",
+    "  }",
     "  // Crisp winter-night diamond-dust micro-sparkles (cool moonlight + warm gold near the tree)",
     "  if(isFront){",
     "    vec2 spCell = floor(px * 0.72);",
@@ -1500,6 +1511,7 @@
           neonPwr: driftGl.getUniformLocation(driftProg, "u_neonPwr"),
           wind: driftGl.getUniformLocation(driftProg, "u_wind"),
           storm: driftGl.getUniformLocation(driftProg, "u_storm"),
+          course: driftGl.getUniformLocation(driftProg, "u_course"),
           freeze: driftGl.getUniformLocation(driftProg, "u_freeze"),
           time: driftGl.getUniformLocation(driftProg, "u_time")
         };
@@ -1719,7 +1731,7 @@
   if (season === "christmas") {
     var lastMove = null, lastTouch = null;
     function checkSweep(previous, point, time) {
-      if (!previous || !billProg || !enabled || prefersReduced || shovelMode) return;
+      if (!previous || !billProg || !enabled || prefersReduced || shovelMode || (ski && ski.active)) return;
       var dt = time - previous.time;
       var distance = Math.hypot(point.clientX - previous.x, point.clientY - previous.y);
       if (dt < 180 && distance * 16 / Math.max(16, dt) > 2.4) {
@@ -1773,7 +1785,7 @@
 
     // Click the bottom-right fir tree to shake off snow, or click empty space for a subtle spindrift gust
     window.addEventListener("click", function (e) {
-      if (!enabled || prefersReduced || shovelMode) return;
+      if (!enabled || prefersReduced || shovelMode || (ski && ski.active)) return;
       if (e.target && e.target.closest && e.target.closest("a, button, input, select, textarea, #xmas-shovel-dock, #xmas-snow-audio")) return;
       var tH = W < 560 ? 165 : (W < 768 ? 245 : 365);
       var tCX = W < 560 ? (W - 52) : (W < 768 ? (W - 84) : (W - 150));
@@ -1811,6 +1823,7 @@
   if (season === "christmas" && shovelBtn) {
     shovelBtn.addEventListener("click", function (e) {
       e.stopPropagation();
+      if (ski && ski.active) ski.exit();
       setShovelMode(!shovelMode);
     });
     window.addEventListener("keydown", function (e) {
@@ -1865,6 +1878,8 @@
           });
         }
         shovelClearAnim = 1;
+        seedSki = false;
+        if (ski) ski.sync(0);
         frostOpacity = Math.max(0, frostOpacity * 0.25);
         playSnowCrunch();
         setShovelMode(false);
@@ -2015,11 +2030,12 @@
       for (var d = 0; d < 18; d++) {
         depositSnow(Math.random() * W, 0.25);
       }
-      if (deepIcePreview && H > 0) {
+      if ((deepIcePreview || (seedSki && enabled && !prefersReduced)) && H > 0) {
+        if (seedSki && enabled && !prefersReduced) freezeProgress = .68;
         var seedH = H * 0.52;
         for (var bi = 0; bi < BINS; bi++) {
           frontBank[bi] = seedH * (0.94 + Math.sin(bi * 0.08) * 0.04);
-          midBank[bi] = seedH * 1.04;
+          midBank[bi] = seedH * (seedSki && !prefersReduced ? .97 + .03 * Math.cos(bi * .035) : 1.04);
         }
         boughSnowLevel = 0.92;
       }
@@ -2058,6 +2074,589 @@
   }
 
   var frame = 0;
+  // Ski Adventure shares the storm's render loop and height texture. Keep the
+  // accumulating banks separate so switching tools never destroys real snow.
+  function createSkiAdventure() {
+    const c = pCtx, gold = "#F6C52B", snow = "#F8FAFC", ink = "#192637";
+    const bestKey = "portfolio-xmas-ski-best";
+    const words = {
+      en: ["Glacier frozen · Play Ski Adventure", "Space / Tap to jump · Hold to backflip · ← → Carve · Esc to exit", "Tap to jump · Hold to backflip", "Run Summary", "Score", "Coins", "Distance", "Backflips", "Best", "Play Again", "Exit"],
+      fr: ["Glacier gelé · Jouer à Aventure à ski", "Espace / Toucher pour sauter · Maintenir pour un salto arrière · ← → Virer · Échap pour quitter", "Toucher pour sauter · Maintenir pour un salto arrière", "Bilan de la descente", "Score", "Pièces", "Distance", "Saltos arrière", "Record", "Rejouer", "Quitter"],
+      es: ["Glaciar helado · Jugar a Aventura de esquí", "Espacio / Toca para saltar · Mantén para girar hacia atrás · ← → Virar · Esc para salir", "Toca para saltar · Mantén para girar hacia atrás", "Resumen de la partida", "Puntos", "Monedas", "Distancia", "Mortales atrás", "Récord", "Volver a jugar", "Salir"],
+      zh: ["冰川已冻结 · 开始滑雪大冒险", "空格 / 轻触跳跃 · 长按后空翻 · ← → 转向 · Esc 退出", "轻触跳跃 · 长按后空翻", "本局成绩", "得分", "金币", "距离", "后空翻", "最佳", "再玩一次", "退出"]
+    };
+    const css = document.createElement("style");
+    css.textContent = `
+      #xmas-ski-dock {top:154px;border-color:rgba(125,211,252,.75);box-shadow:inset 0 0 0 3px #0c0c0b,0 8px 26px #0009,0 0 20px #7dd3fc55}
+      #xmas-ski-dock:disabled {opacity:0;pointer-events:none;transform:scale(.6)}
+      #xmas-ski-dock:is(:hover,:focus-visible,[aria-pressed=true]) {border-color:#f6c52b;box-shadow:inset 0 0 0 3px #0c0c0b,0 8px 26px #0009,0 0 20px #f6c52b66}
+      #xmas-ski-dock svg {width:68%;filter:drop-shadow(0 2px 3px #0009)}
+      #xmas-ski-tip {border-color:#7dd3fc88;white-space:normal;width:max-content;max-width:calc(100vw - 110px)}
+      #xmas-ski-dock:is(:hover,:focus-visible) #xmas-ski-tip {opacity:1;transform:translateY(-50%)}
+      #seasonal-snowdrift-gl.ski-course {background:linear-gradient(#0e121a00 10%,#0e121a66 22%,#0b1222ed 40%,#142844 60%)}
+      #seasonal-particles-2d.skiing {pointer-events:auto;touch-action:none;user-select:none}
+      #xmas-ski-hud,#xmas-ski-summary {position:fixed;z-index:55;left:50%;transform:translateX(-50%);background:rgba(15,16,20,.86);border:1px solid rgba(246,197,43,.45);color:#f2efe9;font:700 13px/1.2 var(--mono);font-variant-numeric:tabular-nums;backdrop-filter:blur(14px);box-shadow:0 4px 20px #0003}
+      #xmas-ski-hud {top:66px;border-radius:32px;padding:3px 6px 3px 14px}
+      #xmas-ski-hud:not([hidden]) {display:flex;align-items:center;gap:10px}
+      #xmas-ski-hud span {display:flex;align-items:center;gap:4px;white-space:nowrap}
+      #xmas-ski-hud span:first-child {color:#f6c52b}
+      #xmas-ski-hud span:nth-child(2) {color:#bae6fd}
+      #xmas-ski-hud .record {color:#cbd5e1}
+      #xmas-ski-hud b {background:#561422;border:1px solid #ea6a38;border-radius:16px;padding:1px 6px;color:#fde68a}
+      #xmas-ski-hud small {position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:70vw;padding:5px 10px;border-radius:14px;background:#101114dc;color:#e2e8f0;text-align:center;pointer-events:none;transition:opacity .5s}
+      #xmas-ski-hud button,#xmas-ski-summary button {background:#ffffff1a;border:0;color:inherit;font:inherit;cursor:pointer;border-radius:24px;padding:0}
+      #xmas-ski-hud button {width:30px;height:30px;display:grid;place-items:center}
+      #xmas-ski-hud button:hover,#xmas-ski-summary button:hover {background:#ffffff36}
+      #xmas-ski-summary {top:50%;transform:translate(-50%,-50%);width:min(320px,92vw);max-height:76vh;overflow:auto;border-radius:22px;padding:22px;text-align:center}
+      #xmas-ski-summary h2 {margin:0 0 14px;font:700 25px/1.1 Georgia,serif;color:#fff3c4}
+      #xmas-ski-summary div {display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff20}
+      #xmas-ski-summary button {padding:11px 14px;margin:18px 3px 0}
+      #xmas-ski-summary button:first-of-type {background:#f6c52b;color:#101114}
+      @media(max-width:768px) {
+        #xmas-ski-dock {top:132px}
+        #xmas-ski-hud {top:64px;left:12px;transform:none;max-width:calc(100vw - 84px);padding:3px 5px 3px 9px;font-size:11px}
+        #xmas-ski-hud:not([hidden]) {gap:5px;flex-wrap:wrap;justify-content:center;border-radius:17px}
+        #xmas-ski-hud .record {display:none}
+        #xmas-ski-hud small {left:0;transform:none;max-width:calc(100vw - 84px)}
+        #xmas-ski-hud b {padding:1px 3px}
+        #xmas-ski-hud span {gap:2px}
+      }
+    `;
+    document.head.appendChild(css);
+    function mount(tag, id, markup) {
+      const node = document.createElement(tag);
+      node.id = "xmas-ski-" + id;
+      node.innerHTML = markup;
+      document.body.appendChild(node);
+      return node;
+    }
+    const dock = mount("button", "dock", `
+      <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="#7dd3fc" stroke-width="2.6" d="M4 39Q36 41 43 32M6 35Q34 37 40 29"/>
+        <path stroke="#e2e8f0" stroke-width="4" d="M18 25l9 3-3 7m-6-10-5 9"/>
+        <path stroke="#ea6a38" stroke-width="6" d="M18 24l7-9"/>
+        <path stroke="#ea6a38" stroke-width="3" d="M23 18l4 5 8-2"/>
+        <path stroke="#df1536" stroke-width="4" d="M25 15C16 9 13 21 5 16"/>
+        <circle cx="29" cy="10" r="6" fill="#f2efe9"/><path stroke="#f6c52b" stroke-width="3.5" d="M30 10h5"/>
+      </svg><span id="xmas-ski-tip"></span>`);
+    dock.disabled = true;
+    const icon = shape => `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${shape}</svg>`;
+    const hud = mount("div", "hud", `
+      <span>${icon('<circle cx="8" cy="8" r="7" stroke="#fff3c4" stroke-width="1.6"/><circle cx="6" cy="5" r="2" fill="#fff3c4"/>')}<strong></strong></span>
+      <span>${icon('<path d="M0 14L6 3l3 5 2-3 5 9z"/>')}<strong></strong></span>
+      <span>${icon('<path d="M8 0l2 5.4 6 .5-4.5 3.8 1.4 6L8 12.4 3 15.7l1.5-6L0 6l6-.6z"/>')}<strong></strong></span>
+      <b hidden></b><span class="record"></span>
+      <button>${icon('<path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 2v5h5M2 7a6 6 0 1 1 1 5"/>')}</button>
+      <button>${icon('<path fill="none" stroke="currentColor" stroke-width="2" d="M3 3l10 10M13 3L3 13"/>')}</button><small></small>`);
+    const summary = mount("section", "summary", "<h2></h2>" +
+      "<div><span></span><strong></strong></div>".repeat(5) + "<button></button><button></button>");
+    hud.hidden = summary.hidden = true;
+    const metrics = hud.querySelectorAll("strong"), badge = hud.querySelector("b");
+    const hint = hud.querySelector("small"), record = hud.querySelector(".record");
+    const keys = new Set();
+    let run = null, best = 0, autoPlay = enabled && skiPreview === "play";
+    try { best = Number(localStorage.getItem(bestKey)) || 0; } catch (_) {}
+
+    function label(node, text) {
+      node.setAttribute("aria-label", text);
+    }
+    function translate() {
+      const t = words[document.documentElement.lang.slice(0, 2)] || words.en;
+      dock.lastElementChild.textContent = run ? t[10] : t[0];
+      label(dock, dock.lastElementChild.textContent);
+      dock.setAttribute("aria-pressed", String(!!run));
+      hint.textContent = W <= 768 ? t[2] : t[1];
+      metrics.forEach((node, i) => node.parentNode.title = t[[5, 6, 4][i]]);
+      record.textContent = t[8].toUpperCase() + " " + best;
+      summary.firstElementChild.textContent = t[3];
+      summary.querySelectorAll("span").forEach((node, i) => node.textContent = t[i + 4]);
+      hud.querySelectorAll("button").forEach((node, i) => {
+        node.title = t[i + 9];
+        label(node, node.title);
+        summary.querySelectorAll("button")[i].textContent = node.title;
+      });
+    }
+    translate();
+    new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    window.addEventListener("resize", translate);
+
+    function saveBest() {
+      if (!run || run.score <= best) return;
+      best = run.score;
+      try { localStorage.setItem(bestKey, String(best)); } catch (_) {}
+    }
+    function exit() {
+      saveBest();
+      keys.clear();
+      run = null;
+      hud.hidden = summary.hidden = true;
+      driftGlCanvas.classList.remove("ski-course");
+      partCanvas.classList.remove("skiing");
+      if (document.activeElement === dock || hud.contains(document.activeElement) || summary.contains(document.activeElement)) document.activeElement.blur();
+      translate();
+    }
+    function finish() {
+      saveBest();
+      keys.clear();
+      run.over = true;
+      partCanvas.classList.remove("skiing");
+      hud.hidden = true;
+      summary.hidden = false;
+      translate();
+      const values = [run.score, run.coins, distance(), run.flips, best];
+      summary.querySelectorAll("strong").forEach((node, i) => node.textContent = values[i]);
+      summary.querySelector("button").focus({ preventScroll: true });
+    }
+    function start() {
+      if (dock.disabled || !enabled || shovelClearAnim) return;
+      if (run) exit();
+      setShovelMode(false);
+      run = {
+        last: performance.now(), age: 0, x: 0, lane: .34, speed: 285,
+        y: surface(0), vy: 0, angle: 0, spin: 0, air: false, grace: 0, buffer: 0,
+        score: 0, coins: 0, flips: 0, combo: 1, boost: 0, stumble: 0, danger: 0,
+        wave: 0, caught: false, items: [], next: 0, particles: [], scarf: [], over: false
+      };
+      driftGlCanvas.classList.add("ski-course");
+      partCanvas.classList.add("skiing");
+      hud.hidden = false;
+      translate();
+      updateHud();
+    }
+    dock.onclick = () => run ? exit() : start();
+    for (const panel of [hud, summary]) {
+      const [restart, close] = panel.querySelectorAll("button");
+      restart.onclick = start;
+      close.onclick = exit;
+    }
+    const distance = () => Math.floor(run.x / 10) + "m";
+    function updateHud() {
+      [run.coins, distance(), run.score].forEach((value, i) => {
+        if (metrics[i].textContent !== String(value)) metrics[i].textContent = value;
+      });
+      badge.hidden = run.combo < 2;
+      if (badge.textContent !== "×" + run.combo) badge.textContent = "×" + run.combo;
+      hint.style.opacity = run.age < 5 ? "1" : "0";
+    }
+
+    const jumps = ["Space", "ArrowUp", "KeyW", "pointer"];
+    function press(code) {
+      keys.add(code);
+      if (!jumps.includes(code)) return;
+      if (run.stumble > 0) run.stumble = Math.max(0, run.stumble - .35);
+      else run.buffer = .14;
+    }
+    window.addEventListener("keydown", e => {
+      if (!run || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Escape") {
+        if (document.activeElement?.matches("button")) document.activeElement.blur();
+        exit();
+        return;
+      }
+      if (run.over) {
+        if (e.code === "Space" || e.key === "Enter") {
+          const button = e.target.closest("button");
+          if (button && !summary.contains(button)) return;
+          e.preventDefault();
+          if (!e.repeat) {
+            if (button === summary.lastElementChild) exit();
+            else start();
+          }
+        }
+        return;
+      }
+      if (!jumps.includes(e.code) && !["ArrowLeft", "KeyA", "ArrowRight", "KeyD"].includes(e.code)) return;
+      e.preventDefault();
+      if (!e.repeat) press(e.code);
+    });
+    window.addEventListener("keyup", e => keys.delete(e.code));
+    window.addEventListener("blur", () => keys.clear());
+    partCanvas.addEventListener("pointerdown", e => {
+      if (!run || run.over || !e.isPrimary || e.button !== 0) return;
+      partCanvas.setPointerCapture(e.pointerId);
+      press("pointer");
+    });
+    partCanvas.addEventListener("lostpointercapture", () => keys.delete("pointer"));
+
+    function tone(from, to, length) {
+      if (snowAudioPlaying !== true || !snowAudioCtx || snowAudioCtx.state !== "running") return;
+      const ctx = snowAudioCtx, now = ctx.currentTime;
+      const oscillator = ctx.createOscillator(), gain = ctx.createGain();
+      oscillator.frequency.setValueAtTime(from, now);
+      oscillator.frequency.exponentialRampToValueAtTime(to, now + length);
+      gain.gain.setValueAtTime(.035, now);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + length);
+      oscillator.connect(gain).connect(ctx.destination);
+      oscillator.start();
+      oscillator.stop(now + length);
+    }
+
+    // World units keep airtime and reaction windows independent of viewport width.
+    const tau = 2 * Math.PI, period = 1010, lip = 260;
+    const scaleX = () => Math.min(1, Math.max(.595, W / 760));
+    const scaleY = () => Math.min(W <= 768 ? .8 : 1, H / 540);
+    const screenX = x => W * run.lane + (x - run.x) * scaleX();
+    const screenY = y => H * .51 + y * scaleY();
+    const height = x => screenY(surface(run.x + (x - W * run.lane) / scaleX()));
+    function surface(x) {
+      const d = x - lip - period * Math.round((x - lip) / period);
+      const hill = 21 * Math.sin(x / 119 - 1.5) + 12 * Math.cos(x / 83) + 8 * Math.sin(x / 257);
+      const ramp = d < -156 || d > 26 ? 0 : d < 0 ? (1 + d / 156) ** 1.45 : 1 - d / 26;
+      return hill - 54 * ramp;
+    }
+    function slope(x) {
+      return Math.atan((surface(x) - surface(x - 5)) * scaleY() / (5 * scaleX()));
+    }
+    function populate(r) {
+      while (r.next < r.x + W / scaleX() + 200) {
+        const base = r.next, ramp = base + lip;
+        const rock = ramp + [340, 406, 335, 365, 450][base / period % 5];
+        function ribbon(x, count) {
+          for (let i = 0; i < count; i++, x += 38) {
+            r.items.push({ x, y: surface(x) - 23, kind: "coin" });
+          }
+        }
+        ribbon(base + 32, 5);
+        r.items.push({ x: ramp, kind: "ramp" });
+        for (let i = 1; i <= 6; i++) {
+          const t = i * .128;
+          r.items.push({ x: ramp + t * 296, y: surface(ramp) - 20 - 330 * t + 500 * t * t, kind: "coin" });
+        }
+        r.items.push({ x: rock, y: surface(rock), kind: "rock" });
+        ribbon(rock + 105, 6);
+        r.next += period;
+      }
+      while (r.items.length && screenX(r.items[0].x) < -90) r.items.shift();
+    }
+    function spray(count, glitter = false) {
+      const r = run;
+      for (let i = 0; i < count; i++) {
+        r.particles.push({
+          x: r.x - (glitter ? 0 : 14), y: r.y - (glitter ? 18 : 2),
+          vx: Math.random() * 160 - (glitter ? -65 : 115), vy: -Math.random() * (count > 1 ? 188 : 86),
+          size: 1.5 + Math.random() * 3, life: .25 + Math.random() * .32, glitter
+        });
+      }
+    }
+    function bonus(points) {
+      const r = run;
+      r.score += points;
+      r.particles.push({ x: r.x, y: r.y - 46, vx: r.speed * .56, vy: -59, life: .59, text: "+" + points });
+      spray(9, true);
+      tone(points === 50 ? 660 : 988, 1568, .13);
+    }
+    function jump(r, passive) {
+      r.air = true;
+      r.angle = 0;
+      r.grace = passive ? .12 : 0;
+      r.buffer = r.spin = 0;
+      r.vy = passive ? -330 : -460;
+      spray(12);
+      tone(220, 700, .18);
+    }
+    function stumble(r) {
+      r.caught = r.danger > .44;
+      r.danger = r.caught ? 1.5 : .86;
+      r.stumble = .95;
+      r.speed = 88;
+      r.combo = 1;
+      r.boost = r.buffer = 0;
+      spray(27);
+      tone(164, 36, .26);
+    }
+    function advance(r, dt) {
+      r.age += dt;
+      const trim = Number(keys.has("ArrowRight") || keys.has("KeyD")) -
+        Number(keys.has("ArrowLeft") || keys.has("KeyA"));
+      r.lane = Math.min(.42, Math.max(.18, r.lane + trim * dt * .18));
+      r.boost = Math.max(0, r.boost - dt);
+      r.stumble = Math.max(0, r.stumble - dt);
+      const target = (r.stumble || r.caught) ? 94 : (r.boost ? 382 : 285) + trim * 32;
+      r.speed += (target - r.speed) * dt * 3;
+      const oldX = r.x;
+      r.x += r.speed * dt;
+      const ground = surface(r.x);
+      const atLip = Math.floor((r.x - lip) / period) !== Math.floor((oldX - lip) / period);
+      if (!r.air) {
+        r.angle = slope(r.x);
+        r.y = ground;
+        if (atLip && !r.stumble) {
+          r.y = surface(lip + period * Math.round((r.x - lip) / period));
+          jump(r, !r.buffer);
+        } else if (Math.random() < dt * 65) spray(1);
+      }
+      if (r.buffer > 0 && (!r.air || r.grace > 0) && !r.stumble && !r.caught) jump(r, false);
+      r.grace = Math.max(0, r.grace - dt);
+      r.buffer = Math.max(0, r.buffer - dt);
+      if (r.air) {
+        r.vy += 1000 * dt;
+        r.y += r.vy * dt;
+        // One rotation per hold, with a generous upright landing window.
+        if (jumps.some(key => keys.has(key))) {
+          r.spin = Math.min(tau, r.spin + (10.3 - trim * 1.25) * dt);
+          r.angle = -r.spin;
+        } else {
+          r.angle += (Math.round(r.angle / tau) * tau - r.angle) * dt * 10;
+          if (r.spin > 0) r.spin = Math.abs(r.angle);
+        }
+        if (r.y >= ground && r.vy > 0) {
+          r.air = false;
+          r.y = ground;
+          r.vy = 0;
+          spray(22);
+          if (Math.cos(r.angle - slope(r.x)) < .35) stumble(r);
+          else if (r.spin >= tau - .001) {
+            r.flips++;
+            r.combo = Math.min(5, r.combo + 1);
+            r.boost = 1.35;
+            r.danger = Math.max(0, r.danger - .22);
+            bonus(50);
+          }
+          r.angle = slope(r.x);
+        }
+      }
+
+      if (!r.stumble && !r.caught) {
+        r.danger = Math.max(0, r.danger - .036 * dt);
+        for (const item of r.items) {
+          if (item.used || Math.abs(item.x - r.x) > 20) continue;
+          if (item.kind === "coin" && Math.hypot(item.x - r.x, item.y - r.y + 17) < 21) {
+            item.used = true;
+            r.coins++;
+            r.speed += 5;
+            r.danger = Math.max(0, r.danger - .009);
+            bonus(10 * r.combo);
+          } else if (item.kind === "rock" && r.y > item.y - 37) {
+            item.used = true;
+            stumble(r);
+            break;
+          }
+        }
+      }
+      r.wave += (r.danger - r.wave) * dt * 4;
+      if (r.caught && r.wave >= 1.28) finish();
+
+      for (let i = r.particles.length - 1; i >= 0; i--) {
+        const p = r.particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (!p.text) p.vy += dt * 420;
+        if ((p.life -= dt) <= 0) r.particles.splice(i, 1);
+      }
+      // Damped scarf links follow the preceding segment in the skier's frame.
+      for (let i = 0; i < 9; i++) {
+        const link = r.scarf[i] || (r.scarf[i] = { y: 0, v: 0 });
+        const wind = Math.sin(r.age * 14 - i * .64) * 2 + r.vy * (r.air ? -.012 : 0);
+        const targetY = (i ? r.scarf[i - 1].y : 0) * .84 + wind;
+        link.v += ((targetY - link.y) * 930 - 42 * link.v) * dt;
+        link.y += link.v * dt;
+      }
+    }
+
+    function sync(peak) {
+      const ready = enabled && !prefersReduced && !shovelClearAnim && H > 0 &&
+        (dock.disabled ? peak >= H * .50 && freezeProgress >= .15 : peak >= H * .44);
+      const wasReady = !dock.disabled;
+      if (ready !== wasReady) {
+        dock.disabled = !ready;
+        if (!ready) exit();
+        else translate();
+      }
+      if (ready && autoPlay) { autoPlay = false; start(); }
+      if (!run || run.over) return;
+      const now = performance.now();
+      let elapsed = Math.min(.08, (now - run.last) / 1000);
+      run.last = now;
+      populate(run);
+      while (elapsed > 0 && !run.over) {
+        const step = Math.min(elapsed, 1 / 120);
+        advance(run, step);
+        elapsed -= step;
+      }
+      if (!run.over) updateHud();
+    }
+
+    function line(points, color, width) {
+      c.beginPath();
+      for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+      c.strokeStyle = color;
+      c.lineWidth = width;
+      c.stroke();
+    }
+    function disk(x, y, radius, color) {
+      c.fillStyle = color;
+      c.beginPath();
+      c.arc(x, y, radius, 0, tau);
+      c.fill();
+    }
+    function star(x, y, size, color) {
+      c.fillStyle = color;
+      c.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const radius = i % 2 ? size * .34 : size;
+        c.lineTo(x + radius * Math.cos(i * tau / 8), y + radius * Math.sin(i * tau / 8));
+      }
+      c.fill();
+    }
+    function skier(r) {
+      const x = screenX(r.x), y = screenY(r.y);
+      const tuck = r.air && r.spin > .2 && r.spin < tau - .2;
+      c.save();
+      c.translate(x, screenY(surface(r.x)));
+      c.scale(1, .16);
+      disk(0, 0, 19, "#1138584d");
+      c.restore();
+      c.save();
+      const size = W <= 768 ? .8 : 1;
+      c.translate(x, y - 15 * size);
+      const pitch = r.air && !r.spin ? Math.atan2(r.vy, r.speed) * .45 : r.angle;
+      c.rotate(pitch - r.stumble * tau);
+      c.scale(size, size);
+      c.translate(0, 15);
+      if (r.boost) {
+        c.shadowColor = gold;
+        c.shadowBlur = 9;
+      }
+      for (const offset of [-3, 0]) {
+        const ski = [-21 + offset, offset, 17 + offset, offset, 21 + offset, offset - 1, 24 + offset, offset - 4];
+        line(ski, ink, 4);
+        line(ski, r.boost ? gold : offset ? "#38bdf8" : snow, 2.3);
+      }
+      const knee = tuck ? -10 : -6;
+      for (const side of [-1, 1]) {
+        const leg = [-4, -11, 4 + side * 3, knee, side * 6, -2];
+        line(leg, ink, 6);
+        line(leg, side < 0 ? "#a8cce0" : "#e2e8f0", 3.4);
+      }
+      line([-4, -13, 1, -21], ink, 12);
+      line([-4, -13, 1, -21], "#c8102e", 10);
+      line([1, -20, 6, -15, 11, -16], ink, 6);
+      line([1, -20, 6, -15, 11, -16], "#ea6a38", 4);
+      disk(11, -16, 2.7, ink);
+      disk(5, -28, 7.6, ink);
+      disk(5, -28, 6.3, "#f2efe9");
+      line([3, -28, 11, -29], ink, 6);
+      line([5, -28, 11, -29], gold, 3.5);
+      disk(9, -30, 1, "#fff3c4");
+      let sx = 1, sy = -22;
+      r.scarf.forEach((link, i) => {
+        const nx = sx - (r.boost ? 6 : 4.6), ny = -22 + link.y;
+        line([sx, sy, nx, ny], i === 8 || r.boost ? gold : "#e11235", 4.8 - i * .14);
+        sx = nx;
+        sy = ny;
+      });
+      c.restore();
+    }
+    function drawItem(item) {
+      if (item.used) return;
+      const x = screenX(item.x);
+      if (x < -30 || x > W + 170) return;
+      if (item.kind === "ramp") {
+        const edge = [];
+        for (let i = -132; i <= 0; i += 4) edge.push(screenX(item.x + i), screenY(surface(item.x + i)));
+        line(edge, "#1089c1", 6);
+        line(edge, "#79e4ff", 4);
+        line(edge.slice(-22), snow, 2);
+        return;
+      }
+      c.save();
+      c.translate(x, screenY(item.y));
+      const size = W <= 768 ? .8 : 1;
+      c.scale(size, size);
+      if (item.kind === "rock") {
+        for (const [dx, dy] of [[-6, -44], [10, -30]]) {
+          c.beginPath();
+          c.moveTo(dx - 15, 3);
+          c.lineTo(dx, dy);
+          c.lineTo(dx + 14, 2);
+          c.closePath();
+          c.fillStyle = "#1497da";
+          c.fill();
+          c.strokeStyle = snow;
+          c.lineWidth = 2;
+          c.stroke();
+          c.beginPath();
+          c.moveTo(dx, dy + 3);
+          c.lineTo(dx + 12, 1);
+          c.lineTo(dx - 3, -2);
+          c.fillStyle = "#7ddaff";
+          c.fill();
+          line([dx - 10, -3, dx - 1, dy + 8], "#c8f6ff", 1.5);
+        }
+      } else {
+        c.scale(.34 + .66 * Math.abs(Math.cos(run.age * 4 - item.x * .009)), 1);
+        const glow = c.createRadialGradient(-4, -5, 1, 0, 0, 11);
+        glow.addColorStop(0, "#fffbe1");
+        glow.addColorStop(.48, gold);
+        glow.addColorStop(1, "#c26a05");
+        disk(0, 1, 12, "#754519");
+        disk(0, 0, 11, "#fff3c4");
+        disk(0, 0, 9, glow);
+        star(0, 0, 5.5, "#fff3c4");
+      }
+      c.restore();
+    }
+    function avalanche(r) {
+      const edge = W * r.lane * (.13 + r.wave * .86);
+      const size = Math.min(1, W / 740);
+      c.save();
+      c.translate(edge, height(edge));
+      c.scale(size, size);
+      const columns = Math.max(3, Math.ceil(edge / (size * 64)));
+      for (let i = 0; i < columns * 4; i++) {
+        const a = r.age * 3 + i * 4;
+        const x = -53 - Math.floor(i / 4) * 64 + Math.cos(a) * 18;
+        const y = -106 + (i % 4) * 54 + Math.sin(a) * 17;
+        const puff = c.createRadialGradient(x, y - 14, 7, x, y, 88);
+        puff.addColorStop(0, "#ffffffef");
+        puff.addColorStop(.74, "#c5d9ebcf");
+        puff.addColorStop(1, "#c5d9eb00");
+        disk(x, y, 88, puff);
+      }
+      for (let i = 0; i < 55; i++) {
+        const a = r.age * 4 + i * 7;
+        disk(Math.cos(a) * 46, Math.sin(a) * 38 - i * 3, 1 + i % 4, "#f8fafca0");
+      }
+      c.restore();
+    }
+    function paint() {
+      const r = run;
+      if (!r) return;
+      c.save();
+      c.lineCap = c.lineJoin = "round";
+      if (!driftProg) {
+        c.beginPath();
+        c.moveTo(0, H);
+        for (let x = 0; x <= W + 2; x += 2) c.lineTo(x, height(x));
+        c.lineTo(W, H);
+        c.fillStyle = "#bfdef5";
+        c.fill();
+      }
+      r.items.forEach(drawItem);
+      for (const p of r.particles) {
+        const x = screenX(p.x), y = screenY(p.y);
+        c.globalAlpha = Math.min(1, p.life * 4);
+        if (p.text) {
+          c.font = "bold 16px monospace";
+          c.lineWidth = 3;
+          c.strokeStyle = ink;
+          c.strokeText(p.text, x, y);
+          c.fillStyle = "#ffec90";
+          c.fillText(p.text, x, y);
+        } else if (p.glitter) star(x, y, p.size * 1.6, gold);
+        else if (p.size < 3) star(x, y, p.size * 2, "#77dcff");
+        else disk(x, y, p.size, "#ffffffcc");
+      }
+      c.globalAlpha = 1;
+      skier(r);
+      avalanche(r);
+      c.restore();
+    }
+    return { sync, exit, height, paint, get active() { return !!run; } };
+  }
+
+  const ski = season === "christmas" && !prefersReduced ? createSkiAdventure() : null;
+
   function tick() {
     if (!enabled) { rafId = null; return; }
     frame++;
@@ -2167,6 +2766,8 @@
         freezeProgress = Math.max(0.0, freezeProgress - 0.008);
       }
 
+      if (ski) ski.sync(peakSurfPx);
+      var skiing = ski && ski.active;
       var signRect = cardEl ? cardEl.getBoundingClientRect() : null;
       var neonPwr = (outerSegs[0] + outerSegs[1] + outerSegs[2] + outerSegs[3] + outerSegs[4]) * 0.2;
       var treeH = W < 560 ? 165 : (W < 768 ? 245 : 365);
@@ -2174,8 +2775,9 @@
 
       if (driftGl && driftProg && heightTex) {
         for (var b = 0; b < BINS; b++) {
-          var f16 = Math.min(65535, Math.max(0, Math.round(frontBank[b] * 16)));
-          var m16 = Math.min(65535, Math.max(0, Math.round(midBank[b] * 16)));
+          var ridge = skiing ? H - ski.height(b * W / (BINS - 1)) : 0;
+          var f16 = Math.min(65535, Math.max(0, Math.round((skiing ? ridge : frontBank[b]) * 16)));
+          var m16 = Math.min(65535, Math.max(0, Math.round((skiing ? ridge - 14 : midBank[b]) * 16)));
           heightTexBytes[b * 4]     = (f16 >> 8) & 255;
           heightTexBytes[b * 4 + 1] = (m16 >> 8) & 255;
           heightTexBytes[b * 4 + 2] = f16 & 255;
@@ -2192,7 +2794,8 @@
         driftGl.uniform1f(driftLocs.neonPwr, neonPwr);
         driftGl.uniform1f(driftLocs.wind, macroWindX + treeShakeOffset);
         driftGl.uniform1f(driftLocs.storm, boughSnowLevel);
-        driftGl.uniform1f(driftLocs.freeze, freezeProgress);
+        driftGl.uniform1i(driftLocs.course, skiing || (seedSki && ski && peakSurfPx >= H * .44) ? 1 : 0);
+        driftGl.uniform1f(driftLocs.freeze, skiing ? 1 : freezeProgress);
         driftGl.uniform1f(driftLocs.time, tSec);
         driftGl.clearColor(0, 0, 0, 0);
         driftGl.clear(driftGl.COLOR_BUFFER_BIT);
@@ -2239,7 +2842,7 @@
         var appSize = f.physSize * invZ;
 
         var binIdx = Math.max(0, Math.min(BINS - 1, Math.floor((sx / Math.max(1, W)) * BINS)));
-        var groundY = H - frontBank[binIdx] * 0.92;
+        var groundY = skiing ? ski.height(sx) : H - frontBank[binIdx] * 0.92;
 
         if (sy >= groundY) {
           if (sx >= 0 && sx <= W) {
@@ -2342,6 +2945,7 @@
         }
         pCtx.restore();
       }
+      if (skiing) ski.paint();
     } else if (season === "newyear") {
       pCtx.clearRect(0, 0, W, H);
       if (frame === 20 || frame % 160 === 0) spawnFirework();
@@ -2401,6 +3005,7 @@
     if (shovelBtn) shovelBtn.classList.toggle("off", !enabled);
     if (snowAudioBtn) snowAudioBtn.classList.toggle("off", !enabled);
     if (!enabled && (snowAudioPlaying || snowAudioLoading)) stopSnowAudio();
+    if (!enabled && ski) ski.sync(0);
     if (!enabled && shovelMode) setShovelMode(false);
     if (persistKey) {
       try { localStorage.setItem(storageKey, enabled ? "on" : "off"); } catch (_) {}
