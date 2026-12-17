@@ -1933,8 +1933,9 @@
     pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     if (driftGlCanvas && driftGl) {
-      driftGlCanvas.width = Math.floor(W * dpr);
-      driftGlCanvas.height = Math.floor(H * dpr);
+      const driftDpr = Math.min(dpr, 1.5);
+      driftGlCanvas.width = Math.floor(W * driftDpr);
+      driftGlCanvas.height = Math.floor(H * driftDpr);
       driftGl.viewport(0, 0, driftGlCanvas.width, driftGlCanvas.height);
     }
     if (hatGlCanvas && hatGl) {
@@ -2080,10 +2081,10 @@
     const c = pCtx, gold = "#F6C52B", snow = "#F8FAFC", ink = "#192637";
     const bestKey = "portfolio-xmas-ski-best";
     const words = {
-      en: ["Glacier frozen · Play Ski Adventure", "Space / Tap to jump · Hold to backflip · ← → Carve · Esc to exit", "Tap to jump · Hold to backflip", "Run Summary", "Score", "Coins", "Distance", "Backflips", "Best", "Play Again", "Exit"],
-      fr: ["Glacier gelé · Jouer à Aventure à ski", "Espace / Toucher pour sauter · Maintenir pour un salto arrière · ← → Virer · Échap pour quitter", "Toucher pour sauter · Maintenir pour un salto arrière", "Bilan de la descente", "Score", "Pièces", "Distance", "Saltos arrière", "Record", "Rejouer", "Quitter"],
-      es: ["Glaciar helado · Jugar a Aventura de esquí", "Espacio / Toca para saltar · Mantén para girar hacia atrás · ← → Virar · Esc para salir", "Toca para saltar · Mantén para girar hacia atrás", "Resumen de la partida", "Puntos", "Monedas", "Distancia", "Mortales atrás", "Récord", "Volver a jugar", "Salir"],
-      zh: ["冰川已冻结 · 开始滑雪大冒险", "空格 / 轻触跳跃 · 长按后空翻 · ← → 转向 · Esc 退出", "轻触跳跃 · 长按后空翻", "本局成绩", "得分", "金币", "距离", "后空翻", "最佳", "再玩一次", "退出"]
+      en: ["Glacier frozen · Play Ski Adventure", "Space / Tap to jump · Hold to backflip · ← → Carve · Esc to exit", "Tap to jump · Hold to backflip", "Caught by Boss Bunny!", "Score", "Coins", "Distance", "Backflips", "Best", "Play Again", "Exit"],
+      fr: ["Glacier gelé · Jouer à Aventure à ski", "Espace / Toucher pour sauter · Maintenir pour un salto arrière · ← → Virer · Échap pour quitter", "Toucher pour sauter · Maintenir pour un salto arrière", "Rattrapé par le Lapin Boss !", "Score", "Pièces", "Distance", "Saltos arrière", "Record", "Rejouer", "Quitter"],
+      es: ["Glaciar helado · Jugar a Aventura de esquí", "Espacio / Toca para saltar · Mantén para girar hacia atrás · ← → Virar · Esc para salir", "Toca para saltar · Mantén para girar hacia atrás", "¡Te alcanzó el Conejo Boss!", "Puntos", "Monedas", "Distancia", "Mortales atrás", "Récord", "Volver a jugar", "Salir"],
+      zh: ["冰川已冻结 · 开始滑雪大冒险", "空格 / 轻触跳跃 · 长按后空翻 · ← → 转向 · Esc 退出", "轻触跳跃 · 长按后空翻", "被兔兔 Boss 追上啦！", "得分", "金币", "距离", "后空翻", "最佳", "再玩一次", "退出"]
     };
     const css = document.createElement("style");
     css.textContent = `
@@ -2092,7 +2093,7 @@
       #xmas-ski-dock:is(:hover,:focus-visible,[aria-pressed=true]) {border-color:#f6c52b;box-shadow:inset 0 0 0 3px #0c0c0b,0 8px 26px #0009,0 0 20px #f6c52b66}
       #xmas-ski-dock svg {width:68%;filter:drop-shadow(0 2px 3px #0009)}
       #xmas-ski-tip {border-color:#7dd3fc88;white-space:normal;width:max-content;max-width:calc(100vw - 110px)}
-      #xmas-ski-dock:is(:hover,:focus-visible) #xmas-ski-tip {opacity:1;transform:translateY(-50%)}
+      #xmas-ski-dock:is(:hover,:focus-visible,.unlocked) #xmas-ski-tip {opacity:1;transform:translateY(-50%)}
       #seasonal-snowdrift-gl.ski-course {background:linear-gradient(#0e121a00 10%,#0e121a66 22%,#0b1222ed 40%,#142844 60%)}
       #seasonal-particles-2d.skiing {pointer-events:auto;touch-action:none;user-select:none}
       #xmas-ski-hud,#xmas-ski-summary {position:fixed;z-index:55;left:50%;transform:translateX(-50%);background:rgba(15,16,20,.86);border:1px solid rgba(246,197,43,.45);color:#f2efe9;font:700 13px/1.2 var(--mono);font-variant-numeric:tabular-nums;backdrop-filter:blur(14px);box-shadow:0 4px 20px #0003}
@@ -2108,9 +2109,18 @@
       #xmas-ski-hud button {width:30px;height:30px;display:grid;place-items:center}
       #xmas-ski-hud button:hover,#xmas-ski-summary button:hover {background:#ffffff36}
       #xmas-ski-summary {top:50%;transform:translate(-50%,-50%);width:min(320px,92vw);max-height:76vh;overflow:auto;border-radius:22px;padding:22px;text-align:center}
+      @media(min-height:620px) {
+        #xmas-ski-summary {top:auto;bottom:3vh;transform:translateX(-50%);padding:16px 22px}
+      }
       #xmas-ski-summary h2 {margin:0 0 14px;font:700 25px/1.1 Georgia,serif;color:#fff3c4}
       #xmas-ski-summary div {display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff20}
       #xmas-ski-summary button {padding:11px 14px;margin:18px 3px 0}
+      @media(min-height:620px) and (max-height:760px) {
+        #xmas-ski-summary {padding:12px 18px}
+        #xmas-ski-summary div {padding-block:4px}
+        #xmas-ski-summary h2 {font-size:21px;margin-bottom:6px}
+        #xmas-ski-summary button {margin-top:10px}
+      }
       #xmas-ski-summary button:first-of-type {background:#f6c52b;color:#101114}
       @media(max-width:768px) {
         #xmas-ski-dock {top:132px}
@@ -2132,12 +2142,16 @@
     }
     const dock = mount("button", "dock", `
       <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path stroke="#7dd3fc" stroke-width="2.6" d="M4 39Q36 41 43 32M6 35Q34 37 40 29"/>
-        <path stroke="#e2e8f0" stroke-width="4" d="M18 25l9 3-3 7m-6-10-5 9"/>
-        <path stroke="#ea6a38" stroke-width="6" d="M18 24l7-9"/>
-        <path stroke="#ea6a38" stroke-width="3" d="M23 18l4 5 8-2"/>
-        <path stroke="#df1536" stroke-width="4" d="M25 15C16 9 13 21 5 16"/>
-        <circle cx="29" cy="10" r="6" fill="#f2efe9"/><path stroke="#f6c52b" stroke-width="3.5" d="M30 10h5"/>
+        <path stroke="#38BDF8" stroke-width="5" d="M4 38Q6 42 12 41L37 38Q42 37 44 33"/>
+        <path stroke="#F8FAFC" stroke-width="2.6" d="M4 37Q6 41 12 40L37 37Q42 36 44 32"/>
+        <path stroke="#accde8" stroke-width="7" d="M14 37l-2-7 9-5 11 4-3 6"/>
+        <path stroke="#12151C" stroke-width="5" d="M14 37l-2-7 9-5 11 4-3 6"/>
+        <path stroke="#e11235" stroke-width="3" d="M22 14Q12 7 5 14"/>
+        <path stroke="#EAB308" stroke-width="6" d="M22 15l-8 6-7-1"/>
+        <path stroke="#FACC15" stroke-width="13" d="M20 23l4-8-5-1"/>
+        <path stroke="#FACC15" stroke-width="5" d="M26 17l6 5 8-3"/>
+        <circle cx="28" cy="9" r="7" fill="#12151C" stroke="#accde8"/>
+        <path stroke="#38BDF8" stroke-width="4" d="M28 9l7-1"/>
       </svg><span id="xmas-ski-tip"></span>`);
     dock.disabled = true;
     const icon = shape => `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${shape}</svg>`;
@@ -2210,12 +2224,13 @@
     function start() {
       if (dock.disabled || !enabled || shovelClearAnim) return;
       if (run) exit();
+      dock.classList.remove("unlocked");
       setShovelMode(false);
       run = {
         last: performance.now(), age: 0, x: 0, lane: .34, speed: 285,
         y: surface(0), vy: 0, angle: 0, spin: 0, air: false, grace: 0, buffer: 0,
         score: 0, coins: 0, flips: 0, combo: 1, boost: 0, stumble: 0, danger: 0,
-        wave: 0, caught: false, items: [], next: 0, particles: [], scarf: [], over: false
+        stride: 0, pounce: 0, wave: 0, caught: false, items: [], next: 0, particles: [], scarf: [], over: false
       };
       driftGlCanvas.classList.add("ski-course");
       partCanvas.classList.add("skiing");
@@ -2307,10 +2322,11 @@
     function slope(x) {
       return Math.atan((surface(x) - surface(x - 5)) * scaleY() / (5 * scaleX()));
     }
+    const rockOffsets = [340, 406, 335, 365, 450];
     function populate(r) {
       while (r.next < r.x + W / scaleX() + 200) {
         const base = r.next, ramp = base + lip;
-        const rock = ramp + [340, 406, 335, 365, 450][base / period % 5];
+        const rock = ramp + rockOffsets[base / period % rockOffsets.length];
         function ribbon(x, count) {
           for (let i = 0; i < count; i++, x += 38) {
             r.items.push({ x, y: surface(x) - 23, kind: "coin" });
@@ -2328,11 +2344,11 @@
       }
       while (r.items.length && screenX(r.items[0].x) < -90) r.items.shift();
     }
-    function spray(count, glitter = false) {
+    function spray(count, glitter = false, x = run.x, y = run.y) {
       const r = run;
       for (let i = 0; i < count; i++) {
         r.particles.push({
-          x: r.x - (glitter ? 0 : 14), y: r.y - (glitter ? 18 : 2),
+          x: x - (glitter ? 0 : 14), y: y - (glitter ? 18 : 2),
           vx: Math.random() * 160 - (glitter ? -65 : 115), vy: -Math.random() * (count > 1 ? 188 : 86),
           size: 1.5 + Math.random() * 3, life: .25 + Math.random() * .32, glitter
         });
@@ -2434,7 +2450,15 @@
         }
       }
       r.wave += (r.danger - r.wave) * dt * 4;
-      if (r.caught && r.wave >= 1.28) finish();
+      if (!r.caught) r.stride += dt * (1.38 + .48 * r.wave);
+      if (r.caught) {
+        r.pounce += dt;
+        if (r.pounce >= .55 && r.pounce - dt < .55) {
+          spray(48);
+          spray(18, true);
+        }
+        if (r.pounce >= .78) finish();
+      }
 
       for (let i = r.particles.length - 1; i >= 0; i--) {
         const p = r.particles[i];
@@ -2453,6 +2477,7 @@
       }
     }
 
+    let tipTimer;
     function sync(peak) {
       const ready = enabled && !prefersReduced && !shovelClearAnim && H > 0 &&
         (dock.disabled ? peak >= H * .50 && freezeProgress >= .15 : peak >= H * .44);
@@ -2460,7 +2485,14 @@
       if (ready !== wasReady) {
         dock.disabled = !ready;
         if (!ready) exit();
-        else translate();
+        else {
+          translate();
+          if (!params.has("ski")) {
+            dock.classList.add("unlocked");
+            clearTimeout(tipTimer);
+            tipTimer = setTimeout(() => dock.classList.remove("unlocked"), 3500);
+          }
+        }
       }
       if (ready && autoPlay) { autoPlay = false; start(); }
       if (!run || run.over) return;
@@ -2510,41 +2542,53 @@
       const size = W <= 768 ? .8 : 1;
       c.translate(x, y - 15 * size);
       const pitch = r.air && !r.spin ? Math.atan2(r.vy, r.speed) * .45 : r.angle;
-      c.rotate(pitch - r.stumble * tau);
+      c.rotate(pitch - (r.caught ? Math.min(1, r.pounce / .68) * (tau + 1.24) : r.stumble * tau));
       c.scale(size, size);
       c.translate(0, 15);
       if (r.boost) {
         c.shadowColor = gold;
         c.shadowBlur = 9;
       }
-      for (const offset of [-3, 0]) {
-        const ski = [-21 + offset, offset, 17 + offset, offset, 21 + offset, offset - 1, 24 + offset, offset - 4];
-        line(ski, ink, 4);
-        line(ski, r.boost ? gold : offset ? "#38bdf8" : snow, 2.3);
-      }
-      const knee = tuck ? -10 : -6;
+      const grab = tuck ? Math.sin(r.spin / 2) : 0;
+      const deck = [-23, -4, -20, -1, -15, 0, 15, 0, 20, -1, 23, -4];
+      line(deck, "#183957", 5);
+      line(deck, "#38BDF8", 3.6);
+      c.translate(0, -1);
+      line(deck, snow, 2);
+      c.shadowBlur = 0;
+      const hip = -15 + grab * 4;
       for (const side of [-1, 1]) {
-        const leg = [-4, -11, 4 + side * 3, knee, side * 6, -2];
-        line(leg, ink, 6);
-        line(leg, side < 0 ? "#a8cce0" : "#e2e8f0", 3.4);
+        const leg = [-2, hip, side * (10 + grab * 3) + 2, -10 - grab * 3, side * 9, -3];
+        line(leg, "#99b7ce", 7.4);
+        line(leg, "#12151C", 5.8);
+        line([side * 9 - 2, -3, side * 9 + 3, -3], ink, 4);
       }
-      line([-4, -13, 1, -21], ink, 12);
-      line([-4, -13, 1, -21], "#c8102e", 10);
-      line([1, -20, 6, -15, 11, -16], ink, 6);
-      line([1, -20, 6, -15, 11, -16], "#ea6a38", 4);
-      disk(11, -16, 2.7, ink);
-      disk(5, -28, 7.6, ink);
-      disk(5, -28, 6.3, "#f2efe9");
-      line([3, -28, 11, -29], ink, 6);
-      line([5, -28, 11, -29], gold, 3.5);
-      disk(9, -30, 1, "#fff3c4");
-      let sx = 1, sy = -22;
+      c.translate(grab * 3, hip);
+      let sx = 0, sy = -11;
       r.scarf.forEach((link, i) => {
-        const nx = sx - (r.boost ? 6 : 4.6), ny = -22 + link.y;
-        line([sx, sy, nx, ny], i === 8 || r.boost ? gold : "#e11235", 4.8 - i * .14);
+        const nx = sx - (r.boost ? 5 : 3.6), ny = -11 + link.y;
+        line([sx, sy, nx, ny], i === 8 || r.boost ? gold : "#e11235", 3.6 - i * .14);
         sx = nx;
         sy = ny;
       });
+      const yellow = "#FACC15";
+      line([-1, -8, -10, -4, -16, -6], "#EAB308", 5);
+      disk(-17, -6, 2.5, ink);
+      line([-2, -2, 1, -10], "#9f5e05", 15);
+      line([-2, -3, 1, -10], yellow, 14);
+      line([-7, -13, 1, -11], "#EAB308", 8);
+      line([-6, -15, 0, -13], "#ffeb80", 2);
+      line([2, -9, 1, 1], "#a57409", 1);
+      const glove = [16 - grab * 3, -7 + grab * 17];
+      const arm = [4, -9, 10, -4 + grab * 3, ...glove];
+      line(arm, "#b4760d", 6.5);
+      line(arm, yellow, 5);
+      disk(...glove, 3, ink);
+      disk(4, -18, 7.6, "#b8d5ec");
+      disk(4, -18, 6.8, "#171e29");
+      line([1, -18, 11, -19], "#07101e", 6);
+      line([4, -18, 11, -19], "#38BDF8", 4);
+      line([6, -19, 9, -19.5], "#e3fcff", 1.4);
       c.restore();
     }
     function drawItem(item) {
@@ -2596,28 +2640,176 @@
       }
       c.restore();
     }
-    function avalanche(r) {
-      const edge = W * r.lane * (.13 + r.wave * .86);
-      const size = Math.min(1, W / 740);
-      c.save();
-      c.translate(edge, height(edge));
-      c.scale(size, size);
-      const columns = Math.max(3, Math.ceil(edge / (size * 64)));
-      for (let i = 0; i < columns * 4; i++) {
-        const a = r.age * 3 + i * 4;
-        const x = -53 - Math.floor(i / 4) * 64 + Math.cos(a) * 18;
-        const y = -106 + (i % 4) * 54 + Math.sin(a) * 17;
-        const puff = c.createRadialGradient(x, y - 14, 7, x, y, 88);
-        puff.addColorStop(0, "#ffffffef");
-        puff.addColorStop(.74, "#c5d9ebcf");
-        puff.addColorStop(1, "#c5d9eb00");
-        disk(x, y, 88, puff);
+    // Each atlas rectangle is followed by its position in the neutral
+    // running pose. Pivots below are in those same (unscaled) coordinates.
+    const rabbits = new Image();
+    rabbits.src = "assets/snow-rabbits.webp";
+    const rigs = [{
+      body: [0, 0, 355, 231, 109, 120, 646, 420],
+      head: [400, 0, 208, 205, 527, 66, 379, 373],
+      ear: [614, 0, 174, 97, 318, 147, 317, 176],
+      far: [807, 0, 126, 107, 777, 109, 229, 195],
+      back: [400, 224, 85, 107, 25, 359, 155, 195],
+      hind: [539, 224, 130, 118, 102, 400, 237, 214],
+      paw: [675, 224, 175, 114, 535, 412, 319, 208],
+      arm: [855, 224, 162, 97, 693, 355, 294, 176],
+    }, {
+      body: [0, 420, 342, 188, 136, 199, 621, 341],
+      head: [360, 420, 181, 162, 629, 135, 329, 295],
+      ear: [550, 420, 104, 118, 607, 18, 189, 214],
+      far: [670, 420, 105, 103, 770, 11, 190, 187],
+      back: [345, 605, 96, 111, 31, 391, 175, 202],
+      hind: [499, 605, 136, 117, 132, 427, 247, 212],
+      paw: [651, 605, 175, 120, 599, 403, 318, 219],
+      arm: [840, 605, 161, 96, 703, 378, 293, 174],
+    }];
+
+    function rabbit(guide, phase, time, size, pitch) {
+      if (!rabbits.naturalWidth) return;
+      const rig = rigs[Number(guide)];
+      const cycle = phase * tau;
+      const reach = (1 - Math.cos(cycle)) / 2;
+      const kick = Math.sin(cycle);
+      const fold = 1 - reach;
+      const scale = size / (guide ? 625 : 550);
+      function joint(x, y, angle, sx = 1, sy = 1) {
+        c.translate(x, y);
+        c.rotate(angle);
+        c.scale(sx, sy);
+        c.translate(-x, -y);
       }
-      for (let i = 0; i < 55; i++) {
-        const a = r.age * 4 + i * 7;
-        disk(Math.cos(a) * 46, Math.sin(a) * 38 - i * 3, 1 + i % 4, "#f8fafca0");
+      function draw(rect, ...pivot) {
+        c.save();
+        if (pivot.length) joint(...pivot);
+        c.drawImage(rabbits, ...rect);
+        c.restore();
+      }
+      c.save();
+      c.scale(scale, scale);
+      c.rotate(pitch);
+      c.translate(-500, (guide ? -620 : -600) - 24 * fold);
+      // Hind feet swing underneath the belly before pushing off together.
+      const hips = 39 + 115 * fold;
+      c.save();
+      c.translate(hips, 0);
+      draw(rig.back, 143, 410, -1.36 * fold + .23 * kick, 1, 1 - .12 * fold);
+      draw(rig.hind, 258, 456, -1.46 * fold + .39 * kick, 1, 1 - .18 * fold);
+      c.restore();
+      c.save();
+      c.translate(-35 - 45 * fold, -18);
+      draw(rig.arm, 775, 438, .92 * fold + .23 * kick, 1 - .25 * fold, 1);
+      c.restore();
+      draw(rig.body, 590, 485, .045 * kick, 1 - .24 * fold, 1 + .09 * fold - .06 * kick);
+      c.save();
+      c.translate(-32 * fold, -18 * reach);
+      draw(rig.paw, 689, 481, 1.25 * fold + .32 * kick, 1 - .16 * fold, 1);
+      c.restore();
+
+      // Counter-rotate the head, with delayed ear motion and a faster twitch.
+      c.translate(-48 * fold, 12 + 14 * Math.sin(cycle + .8));
+      joint(704, 340, -.40 * pitch - .085 * kick);
+      const flap = Math.sin(cycle - .9);
+      const twitch = Math.sin(21 * time) * Math.pow(Math.cos(time * 2), 8);
+      if (guide) {
+        draw(rig.far, 811, 172, -.035 + .21 * flap + .12 * twitch);
+        draw(rig.ear, 741, 183, -.17 + .21 * kick - .09 * twitch);
+      } else {
+        draw(rig.far, 823, 160, .22 * flap + .08 * fold);
+      }
+      draw(rig.head);
+      if (!guide) draw(rig.ear, 588, 200, -.32 * flap - .14 * fold + .04 * twitch);
+
+      const blink = Math.max(0, 1 - Math.abs((time + (guide ? 1 : 0)) % 3.1 - 2) * 14);
+      if (blink) {
+        c.translate(guide ? 782 : 677, guide ? 282 : 247);
+        c.rotate(guide ? -.32 : -.51);
+        c.globalAlpha = Math.min(1, blink * 2);
+        c.scale(1, blink);
+        const lid = c.createRadialGradient(0, 0, 13, 0, 0, 45);
+        lid.addColorStop(0, guide ? "#c4beb9" : "#b3a896");
+        lid.addColorStop(1, "#ebe4d400");
+        disk(0, 0, 45, lid);
+        line([-12, 0, -3, 5, 10, 6], "#443831", 4);
       }
       c.restore();
+    }
+
+    function bound(guide, x, size, phase, lift) {
+      const ground = height(x);
+      const span = size * .44;
+      const front = height(x + span), rear = height(x - span);
+      const angle = Math.max(-.32, Math.min(.32, Math.atan2(front - rear, 2 * span)));
+      const flight = Math.min(1, lift / size);
+      c.save();
+      c.translate(x, ground);
+      c.rotate(angle);
+      c.scale(size * (.84 - flight * .32), size * .09);
+      const shadow = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+      shadow.addColorStop(0, "#15345c70");
+      shadow.addColorStop(1, "#15345c00");
+      c.globalAlpha = 1 - flight * .75;
+      disk(0, 0, 1, shadow);
+      c.restore();
+      c.save();
+      // Keep a large body from dropping down the vertical face of a ramp.
+      const support = guide ? ground : Math.min(ground, (front + rear) / 2);
+      c.translate(x, support - lift);
+      const arc = Math.sin(phase * tau);
+      rabbit(guide, phase, run.age, size, angle * (1 - flight) - .16 * arc);
+      c.restore();
+    }
+
+    // Use world-space takeoffs so the guide keeps clearing crystals even
+    // when the rider boosts, brakes or carves across the screen.
+    function guideHop(x) {
+      const lap = Math.floor((x - lip) / period);
+      const start = lap * period + lip;
+      const d = x - start;
+      const rock = rockOffsets[(lap + rockOffsets.length) % rockOffsets.length];
+      const end = rock + 98;
+      let a = 0, b = rock - 98, apex = 86;
+      if (d >= end) {
+        const stride = (period - end) / 3;
+        a = end + Math.floor((d - end) / stride) * stride;
+        b = a + stride;
+        apex = 28;
+      } else if (d >= b) {
+        a = b;
+        b = end;
+        apex = 83;
+      }
+      const phase = (d - a) / (b - a);
+      const chord = (1 - phase) * surface(start + a) + phase * surface(start + b);
+      const y = chord - 4 * apex * phase * (1 - phase);
+      return { phase, lift: Math.max(0, surface(x) - y) * scaleY() };
+    }
+
+    function chase(r) {
+      const size = Math.min(180, W * .157, H * .27);
+      const rider = W * r.lane;
+      const near = Math.max(W * .07, Math.min(W * .27, rider - size * .52 - 15));
+      const far = Math.max(W * .06, Math.min(W * .136, rider - size * .68 - 20));
+      const pressure = Math.min(1, r.wave / .78);
+      const pounce = Math.min(1, r.pounce / .55);
+      const x = (far + (near - far) * pressure) * (1 - pounce) + (rider - size * .23) * pounce;
+      const stride = r.stride % 1;
+      const phase = r.caught ? pounce + stride * Math.max(0, 1 - pounce * 3) : stride;
+      const lift = size * (stride * (1 - stride) * (1 - pounce) + 2 * pounce * (1 - pounce));
+      bound(false, x, size, phase, lift);
+      const ahead = W * .65;
+      const gx = r.x + (ahead - rider) / scaleX();
+      const hop = guideHop(gx);
+      bound(true, ahead, Math.min(68, W * .124), hop.phase, hop.lift);
+      if (!r.over) {
+        if (phase < r.lastBoss && !r.caught) pawSpray(x, 16);
+        if (hop.phase < r.lastGuide - .5) pawSpray(ahead, 7);
+        r.lastBoss = phase;
+        r.lastGuide = hop.phase;
+      }
+    }
+    function pawSpray(x, count) {
+      const world = run.x + (x - W * run.lane) / scaleX();
+      spray(count, false, world, surface(world));
     }
     function paint() {
       const r = run;
@@ -2633,6 +2825,7 @@
         c.fill();
       }
       r.items.forEach(drawItem);
+      chase(r);
       for (const p of r.particles) {
         const x = screenX(p.x), y = screenY(p.y);
         c.globalAlpha = Math.min(1, p.life * 4);
@@ -2649,16 +2842,34 @@
       }
       c.globalAlpha = 1;
       skier(r);
-      avalanche(r);
       c.restore();
     }
-    return { sync, exit, height, paint, get active() { return !!run; } };
+    return { sync, exit, height, paint, get active() { return !!run; }, get playing() { return run && !run.over; } };
   }
 
   const ski = season === "christmas" && !prefersReduced ? createSkiAdventure() : null;
 
-  function tick() {
-    if (!enabled) { rafId = null; return; }
+  let billboardVisible = true;
+  if (stageEl && typeof IntersectionObserver !== "undefined") {
+    new IntersectionObserver(entries => {
+      billboardVisible = entries[entries.length - 1].isIntersecting;
+      if (billboardVisible && enabled && prefersReduced) tick();
+    }).observe(stageEl);
+  }
+  let nextStormFrame = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && enabled && !rafId) tick();
+  });
+  function tick(now = performance.now()) {
+    if (!enabled || document.hidden) { rafId = null; return; }
+    if (season === "christmas" && !prefersReduced && !ski?.playing) {
+      // Carry fractional time across vsyncs (including 90/144 Hz displays).
+      if (now + .5 < nextStormFrame) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+      nextStormFrame = (now - nextStormFrame > 16.67 ? now : nextStormFrame) + 1000 / 60;
+    } else nextStormFrame = 0;
     frame++;
     var tSec = (performance.now() - startTime) * 0.001;
 
@@ -2704,7 +2915,7 @@
       scrollWindY *= 0.86;
 
       // A. Render WebGL Physical HDR Neon & Snell-Refractive Ice on Billboard
-      if (billGl && billProg && fxW > 0) {
+      if (billboardVisible && billGl && billProg && fxW > 0) {
         updateBottomIce(tSec);
         billGl.useProgram(billProg);
         billGl.uniform4fv(billLocs.snap, botSnap);
@@ -2723,7 +2934,7 @@
       }
 
       // B. Render Procedural WebGL Velvet & Shearling Santa Hat (coupled live to billboard neon & wind!)
-      if (hatGl && hatProg) {
+      if (billboardVisible && hatGl && hatProg) {
         hatGl.useProgram(hatProg);
         hatGl.uniform1f(hatLocs.time, tSec);
         hatGl.uniform1f(hatLocs.wind, macroWindX);
