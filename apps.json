@@ -1157,6 +1157,44 @@
   ],
   "ossTools": [
     {
+      "name": "AgentOrg",
+      "tier": "open_source",
+      "kind": "agent_tool",
+      "domain": "ai_agents",
+      "platforms": [
+        "Web",
+        "Node.js"
+      ],
+      "distribution": [
+        "web"
+      ],
+      "lang": "JavaScript",
+      "url": "https://github.com/LeiZiKang/AgentOrg",
+      "websiteUrl": "https://leizikang.github.io/AgentOrg/",
+      "displayUrl": "github.com/LeiZiKang/AgentOrg ↗",
+      "profileSummary": "Gemini manages product decisions, Codex owns engineering. Try the [review exercise](https://leizikang.github.io/AgentOrg/#exercise) · [EN](https://levi-blog.pages.dev/blog/why-gemini-manages-codex-builds-en/) · [中文](https://levi-blog.pages.dev/blog/why-gemini-manages-codex-builds/) · [FR](https://levi-blog.pages.dev/blog/why-gemini-manages-codex-builds-fr/) · [ES](https://levi-blog.pages.dev/blog/why-gemini-manages-codex-builds-es/)",
+      "desc": {
+        "en": "A practical guide to splitting work between Gemini and Codex. Gemini defines what users should see. Codex decides how to build it.",
+        "zh": "我用 Gemini 讨论产品、拆分任务，让 Codex 独立选择技术方案。AgentOrg 把这套分工整理成可复用的协作指南。",
+        "fr": "Un guide pratique pour répartir le travail. Gemini précise ce que doit voir la personne qui utilise le produit. Codex choisit comment le réaliser.",
+        "es": "Una guía práctica para repartir el trabajo. Gemini define qué debe ver el usuario y Codex decide cómo implementarlo."
+      },
+      "points": [
+        {
+          "en": "Review a caffeine chart from an Apple Watch project and decide when to hide the peak label.",
+          "zh": "用 Apple Watch 的咖啡因曲线练习验收，判断什么时候应该隐藏峰值标签。",
+          "fr": "Examinez une courbe de caféine sur Apple Watch et décidez quand masquer le pic.",
+          "es": "Revisa una curva de cafeína del Apple Watch y decide cuándo ocultar la etiqueta del pico."
+        },
+        {
+          "en": "Three role guides, reusable briefs and a local checker for overlapping files and stale reviews.",
+          "zh": "三份角色指南和交接模板，配套本地脚本检查文件冲突和过期验收记录。",
+          "fr": "Trois fiches de rôle, des modèles et un outil local pour repérer les fichiers en conflit et les validations obsolètes.",
+          "es": "Tres guías de roles, plantillas y una herramienta local para detectar conflictos de archivos y revisiones desactualizadas."
+        }
+      ]
+    },
+    {
       "name": "job-partner-kit",
       "tier": "open_source",
       "kind": "agent_tool",
