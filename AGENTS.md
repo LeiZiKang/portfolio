@@ -9,7 +9,7 @@ Zero-build static personal portfolio hosted on GitHub Pages (`https://leizikang.
 - `profiles/identity.json` — Shared public identity (name, role, availability, contact, social handles, links, experience, writing, stack) driving all platforms.
 - `profiles/taxonomy.json` — Canonical 3-axis orthogonal project taxonomy (`tier` × `kind` × `distribution`, plus `domain`), enforced across `apps.json` by `scripts/check.mjs`.
 - `profiles/<platform>/` — Per-platform profile folders (`github/`, `portfolio/`, `wallet/`, `blog/`, `x/`, `linkedin/`), each owning its own `config.json`, `render.mjs`, and platform-specific `assets/`.
-- `scripts/profiles.mjs` — Unified Multi-Profile Hub CLI (`status`, `diff`, `preview`, `sync --target=... [--push]`).
+- `scripts/profiles.mjs` — Unified Multi-Profile Hub CLI (`status`, `diff`, `preview`, `sync --target=... [--push] [--bridge]`).
 - `scripts/apps-data.js` — Auto-generated from `apps.json` via `node scripts/profiles.mjs sync --target=portfolio` (or `node scripts/sync-profile.mjs`). Do not hand-edit.
 - `scripts/app.js` — Theme toggle, `EN / FR / 中` switcher, interactive app preview stage, and pluggable top banner loader.
 - `themes/registry.json` — Owner & 24/7 Agent-controlled theme registry pairing a freestyle top billboard block (`banners/<slug>.html`) with subtle, layout-preserving site tokens and optional seasonal effects. Visitors always see `activeTheme` (no visitor theme picker, no browser-date auto-switching); switch via `node scripts/sync-theme.mjs --theme=<id>` (dev preview via `?theme=<id>`).
@@ -45,6 +45,9 @@ node scripts/profiles.mjs preview --target=x,linkedin,blog
 
 # 4. Sync local targets (Portfolio + local GitHub preview + Wallet + Blog export + X/LinkedIn copy packs)
 node scripts/profiles.mjs sync --target=all
+node scripts/profiles.mjs sync --target=linkedin
+# Optional local handoff after rendering. May notify a connected workspace.
+node scripts/profiles.mjs sync --target=linkedin --bridge
 
 # 5. Push GitHub Profile (README + Bento SVG cards + dashed dividers) atomically
 node scripts/profiles.mjs sync --target=github --push

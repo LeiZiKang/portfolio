@@ -1,37 +1,72 @@
 {
-  "$comment": "LinkedIn (/in/levi-lei-mobile) manual opt-in profile copy configuration.",
   "schemaVersion": 1,
   "handle": "levi-lei-mobile",
   "url": "https://www.linkedin.com/in/levi-lei-mobile/",
   "maxHeadlineChars": 220,
   "maxAboutChars": 2600,
-  "headline": "iOS & macOS Engineer (Swift · SwiftUI · UIKit · Metal) | Full-Stack TypeScript (React · Next.js · Node.js) | {appCount} Shipped Apple Apps & Open-Source Author",
+  "headline": "iOS & macOS Engineer (Swift 6 · SwiftUI · UIKit · Metal) | Full-Stack TypeScript (Next.js · Node.js) | {pitchableAppCount} Shipped Apple Apps ({appStoreCount} on App Store) & Open-Source Author",
+  "excludedOssNames": ["fuck-anthropic-guard"],
+  "approvedProjects": [
+    "Linger", "Readout", "SugarWatt", "Moontide", "MeetingRecorder", "WorkIgnore",
+    "Voltyn", "Glasswitch", "Codex Session Viewer", "MindNotes – Quick Capture",
+    "UTC Time Looker", "BuildBeacon", "iphone-mirror-use", "CaffeineKinetics",
+    "DeskStandKit", "job-partner-kit", "agent-memory", "codex-delegate", "clawd-usage-weather"
+  ],
+  "coverBanner": "profiles/linkedin/assets/cover-banner.png",
+  "outputFile": "tmp/profiles/linkedin.md",
+  "stateOutputFile": "tmp/profiles/linkedin-state.json",
+  "primaryLanguage": "English",
+  "spokenLanguages": [
+    { "name": "English", "proficiency": "Full professional proficiency" },
+    { "name": "Chinese", "proficiency": "Native or bilingual proficiency" }
+  ],
+  "customLink": {
+    "title": "Portfolio & {pitchableAppCount} Shipped Apps",
+    "url": "https://leizikang.github.io/portfolio/"
+  },
+  "pinnedSkills": ["Swift", "SwiftUI", "UIKit", "TypeScript", "Next.js"],
+  "openToWork": {
+    "titles": ["iOS Engineer", "macOS Engineer", "Mobile Application Developer", "Full Stack Engineer", "Software Engineer"],
+    "workplaces": ["Remote", "Hybrid", "On-site"],
+    "locations": ["Shanghai, China", "Hong Kong SAR", "Singapore"]
+  },
+  "presentExperience": {
+    "title": "Independent iOS, macOS & Full-Stack Engineer",
+    "company": "LeviCraft Studio",
+    "period": "2026.06 – Present",
+    "bullets": [
+      "Built Readout for iPhone and Apple Watch and published two Swift packages, CaffeineKinetics for caffeine modeling and DeskStandKit for SwiftUI desk displays.",
+      "Used Metal to animate lyrics in Linger and built WorkIgnore to dim displays while builds keep running.",
+      "Built MeetingRecorder to capture system audio and microphone input on separate tracks locally on macOS.",
+      "Shipped SugarWatt for charger controls, Moontide for cycle logging, Voltyn for power monitoring and Glasswitch for browser switching.",
+      "Open-sourced BuildBeacon for Xcode Cloud monitoring, iphone-mirror-use for device automation and job-partner-kit for workflow automation."
+    ]
+  },
   "featured": [
     {
-      "title": "Portfolio & Live 26-Week Build Log",
+      "title": "Portfolio & Live 52-Week Build Log",
       "url": "https://leizikang.github.io/portfolio/",
-      "note": "Interactive showcase of shipped macOS/iOS/watchOS apps, open-source projects, and engineering write-ups."
+      "note": "Explore shipped Apple apps, open-source projects and a year of daily engineering work."
     },
     {
-      "title": "BuildBeacon — Open-Source Xcode Cloud Monitor for macOS",
-      "url": "https://leizikang.github.io/BuildBeacon/",
-      "note": "Native macOS menu bar & Wallboard monitor for Xcode Cloud across Apple projects with agent-native CLI wakeup."
+      "title": "Readout",
+      "url": "https://readout.levicraft.app/",
+      "note": "Compare heart rate variability and resting heart rate with a personal baseline and track caffeine on iPhone and Apple Watch."
     },
     {
-      "title": "iphone-mirror-use — Background iPhone Mirroring & Mac Automation for AI Agents",
-      "url": "https://leizikang.github.io/iphone-mirror-use/",
-      "note": "Non-intrusive background automation via 19 MCP tools, CLI, guarded managed clipboard, and Metal HUD."
-    },
-    {
-      "title": "Linger — Floating Desktop Lyrics with Swift 6, Metal & XDR HDR",
+      "title": "Linger",
       "url": "https://linger.levicraft.app/",
-      "note": "Direct-distributed macOS app with album-art Metal shaders, Sparkle silent updates, and Cloudflare Workers + Stripe licensing."
+      "note": "See how album artwork drives Metal effects behind synchronized lyrics on macOS."
+    },
+    {
+      "title": "BuildBeacon",
+      "url": "https://leizikang.github.io/BuildBeacon/",
+      "note": "Monitor Xcode Cloud builds across projects from an open-source Mac app."
     },
     {
       "title": "Engineering Blog",
       "url": "https://levi-blog.pages.dev/",
-      "note": "Production postmortems and architecture notes across iOS, macOS, Metal, Node.js, and AI agent engineering."
+      "note": "Read production postmortems and implementation notes on iOS, macOS and TypeScript."
     }
-  ],
-  "outputFile": "tmp/profiles/linkedin.md"
+  ]
 }

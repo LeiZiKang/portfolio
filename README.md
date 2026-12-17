@@ -63,6 +63,9 @@ node scripts/sync-og.mjs
 node scripts/profiles.mjs status
 node scripts/profiles.mjs taxonomy
 node scripts/profiles.mjs sync --target=all
+node scripts/profiles.mjs sync --target=linkedin
+# Optional local handoff. May notify a workspace. Never edits LinkedIn.
+node scripts/profiles.mjs sync --target=linkedin --bridge
 node scripts/profiles.mjs sync --target=github --push
 
 # Full integrity, JS syntax, 100% EN/FR/ZH i18n, theme & privacy firewall check

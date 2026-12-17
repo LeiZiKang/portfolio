@@ -15,11 +15,12 @@
  *   node scripts/profiles.mjs status [--offline]
  *   node scripts/profiles.mjs diff [--target=github]
  *   node scripts/profiles.mjs preview [--target=x,linkedin,blog,github]
- *   node scripts/profiles.mjs sync [--target=all|portfolio|github|wallet|blog|x|linkedin|social] [--push] [--blog-dir=<path>]
+ *   node scripts/profiles.mjs sync [--target=all|portfolio|github|wallet|blog|x|linkedin|social] [--push] [--bridge] [--blog-dir=<path>]
  */
 
-import { spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { accessSync, constants, mkdirSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -39,10 +40,23 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
 const ALL_TARGETS = ["portfolio", "github", "wallet", "blog", "x", "linkedin"];
 
+function runLinkedInBridge() {
+  const bridge = resolve(homedir(), ".agents/bin/linkedin-bridge");
+  try {
+    accessSync(bridge, constants.X_OK);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    console.warn("[linkedin] bridge not installed, skipping handoff");
+    return;
+  }
+  execFileSync(bridge, ["sync", "--source-dir", rootDir], { stdio: "inherit" });
+}
+
 function parseArgs(argv) {
   const args = argv.slice(2);
   const cmd = args.find((a) => !a.startsWith("-")) || "status";
   const flags = {
+    bridge: args.includes("--bridge"),
     push: args.includes("--push"),
     offline: args.includes("--offline"),
     help: args.includes("--help") || args.includes("-h"),
@@ -81,10 +95,10 @@ Usage:
   node scripts/profiles.mjs taxonomy
   node scripts/profiles.mjs diff [--target=github]
   node scripts/profiles.mjs preview [--target=x,linkedin,blog,github]
-  node scripts/profiles.mjs sync [--target=all|portfolio|github|wallet|blog|x|linkedin|social] [--push] [--blog-dir=<path>]
+  node scripts/profiles.mjs sync [--target=all|portfolio|github|wallet|blog|x|linkedin|social] [--push] [--bridge] [--blog-dir=<path>]
 
 Each platform lives in its own folder under profiles/<platform>/ (config.json + render.mjs).
-Safe by default: "sync" writes local outputs only unless --push is passed for GitHub Profile.`);
+--push publishes GitHub Profile. --bridge runs the optional local LinkedIn handoff and may notify a workspace.`);
 }
 
 function runDiffStrings(labelA, textA, labelB, textB) {
@@ -266,7 +280,8 @@ if (cmd === "sync") {
       console.log(`[x] generated manual copy pack -> ${res.config.outputFile} (${res.length}/${res.max} chars)`);
     } else if (t === "linkedin") {
       const res = linkedinProfile.sync(ctx);
-      console.log(`[linkedin] generated manual copy pack -> ${res.config.outputFile} (headline ${res.headlineLength}/${res.maxHeadline}, about ${res.aboutLength}/${res.maxAbout})`);
+      console.log(`[linkedin] generated manual copy pack -> ${res.config.outputFile} + ${res.config.stateOutputFile} (headline ${res.headlineLength}/${res.maxHeadline}, about ${res.aboutLength}/${res.maxAbout})`);
+      if (flags.bridge) runLinkedInBridge();
     }
   }
   process.exit(0);

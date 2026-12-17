@@ -11,6 +11,9 @@ import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { loadSharedContext } from "../profiles/shared/utils.mjs";
+import { render as renderLinkedIn } from "../profiles/linkedin/render.mjs";
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
 
@@ -182,7 +185,7 @@ const identity = JSON.parse(profileRawPairs[0][1]);
 const taxonomy = JSON.parse(profileRawPairs[1][1]);
 const ghCfg = JSON.parse(profileRawPairs[2][1]);
 const xCfg = JSON.parse(profileRawPairs[6][1]);
-const liCfg = JSON.parse(profileRawPairs[7][1]);
+const linkedin = renderLinkedIn(loadSharedContext(root));
 
 const validProjectTiers = new Set(Object.keys(taxonomy.axes?.tier?.values || {}));
 const validKinds = new Set(Object.keys(taxonomy.axes?.kind?.values || {}));
@@ -212,8 +215,8 @@ for (const proj of ghCfg.openSource?.featured || []) {
 }
 const renderedXBio = String(xCfg.bio || "").replace(/\{appCount\}/g, String((catalog.apps || []).length));
 assert(renderedXBio.length <= xCfg.maxBioChars, `profiles/x/config.json: bio length ${renderedXBio.length} exceeds ${xCfg.maxBioChars}`);
-const renderedLiHeadline = String(liCfg.headline || "").replace(/\{appCount\}/g, String((catalog.apps || []).length));
-assert(renderedLiHeadline.length <= liCfg.maxHeadlineChars, `profiles/linkedin/config.json: headline length ${renderedLiHeadline.length} exceeds ${liCfg.maxHeadlineChars}`);
+assert(linkedin.ok, "LinkedIn headline or About exceeds its limit");
+assert(!/\{\w+\}/.test(linkedin.markdown), "LinkedIn copy contains unresolved placeholders");
 
 // 6b. Owner/Agent-controlled theme registry validation
 const themesRaw = readFileSync(resolve(root, "themes/registry.json"), "utf8");
@@ -242,6 +245,8 @@ const publicTargets = [
   ["apps.json", appsRaw],
   ["themes/registry.json", themesRaw],
   ...profileRawPairs,
+  ["LinkedIn copy", linkedin.markdown],
+  ["LinkedIn state", JSON.stringify(linkedin.state)],
 ];
 const genericPrivacyRules = [
   { label: "local /Users/ path", re: /\/Users\/[A-Za-z0-9._-]+/ },

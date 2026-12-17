@@ -63,6 +63,9 @@ node scripts/sync-og.mjs
 node scripts/profiles.mjs status
 node scripts/profiles.mjs taxonomy
 node scripts/profiles.mjs sync --target=all
+node scripts/profiles.mjs sync --target=linkedin
+# 可选的本地同步，可能通知已连接的工作区。不会修改 LinkedIn 线上资料。
+node scripts/profiles.mjs sync --target=linkedin --bridge
 node scripts/profiles.mjs sync --target=github --push
 
 # 全量完整性、JS 语法、100% EN/FR/ZH 三语、主题与隐私防火墙校验
