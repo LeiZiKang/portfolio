@@ -2640,98 +2640,18 @@
       }
       c.restore();
     }
-    // Each atlas rectangle is followed by its position in the neutral
-    // running pose. Pivots below are in those same (unscaled) coordinates.
+    // The six 480 × 288 cells align horizontally by mass, with paws on y = 282.
     const rabbits = new Image();
-    rabbits.src = "assets/snow-rabbits.webp";
-    const rigs = [{
-      body: [0, 0, 355, 231, 109, 120, 646, 420],
-      head: [400, 0, 208, 205, 527, 66, 379, 373],
-      ear: [614, 0, 174, 97, 318, 147, 317, 176],
-      far: [807, 0, 126, 107, 777, 109, 229, 195],
-      back: [400, 224, 85, 107, 25, 359, 155, 195],
-      hind: [539, 224, 130, 118, 102, 400, 237, 214],
-      paw: [675, 224, 175, 114, 535, 412, 319, 208],
-      arm: [855, 224, 162, 97, 693, 355, 294, 176],
-    }, {
-      body: [0, 420, 342, 188, 136, 199, 621, 341],
-      head: [360, 420, 181, 162, 629, 135, 329, 295],
-      ear: [550, 420, 104, 118, 607, 18, 189, 214],
-      far: [670, 420, 105, 103, 770, 11, 190, 187],
-      back: [345, 605, 96, 111, 31, 391, 175, 202],
-      hind: [499, 605, 136, 117, 132, 427, 247, 212],
-      paw: [651, 605, 175, 120, 599, 403, 318, 219],
-      arm: [840, 605, 161, 96, 703, 378, 293, 174],
-    }];
+    rabbits.src = "assets/snow-rabbits.webp?v=4.1";
 
-    function rabbit(guide, phase, time, size, pitch) {
+    function rabbit(guide, phase, size, pitch) {
       if (!rabbits.naturalWidth) return;
-      const rig = rigs[Number(guide)];
-      const cycle = phase * tau;
-      const reach = (1 - Math.cos(cycle)) / 2;
-      const kick = Math.sin(cycle);
-      const fold = 1 - reach;
-      const scale = size / (guide ? 625 : 550);
-      function joint(x, y, angle, sx = 1, sy = 1) {
-        c.translate(x, y);
-        c.rotate(angle);
-        c.scale(sx, sy);
-        c.translate(-x, -y);
-      }
-      function draw(rect, ...pivot) {
-        c.save();
-        if (pivot.length) joint(...pivot);
-        c.drawImage(rabbits, ...rect);
-        c.restore();
-      }
-      c.save();
-      c.scale(scale, scale);
+      const frame = phase < .22 ? 0 : phase < .72 ? 1 : 2;
+      // Leave room for the fully extended hind paws on narrow screens.
+      const scale = guide ? Math.min(size, W * .11) / 270 : Math.min(size, W * .13) / 216;
       c.rotate(pitch);
-      c.translate(-500, (guide ? -620 : -600) - 24 * fold);
-      // Hind feet swing underneath the belly before pushing off together.
-      const hips = 39 + 115 * fold;
-      c.save();
-      c.translate(hips, 0);
-      draw(rig.back, 143, 410, -1.36 * fold + .23 * kick, 1, 1 - .12 * fold);
-      draw(rig.hind, 258, 456, -1.46 * fold + .39 * kick, 1, 1 - .18 * fold);
-      c.restore();
-      c.save();
-      c.translate(-35 - 45 * fold, -18);
-      draw(rig.arm, 775, 438, .92 * fold + .23 * kick, 1 - .25 * fold, 1);
-      c.restore();
-      draw(rig.body, 590, 485, .045 * kick, 1 - .24 * fold, 1 + .09 * fold - .06 * kick);
-      c.save();
-      c.translate(-32 * fold, -18 * reach);
-      draw(rig.paw, 689, 481, 1.25 * fold + .32 * kick, 1 - .16 * fold, 1);
-      c.restore();
-
-      // Counter-rotate the head, with delayed ear motion and a faster twitch.
-      c.translate(-48 * fold, 12 + 14 * Math.sin(cycle + .8));
-      joint(704, 340, -.40 * pitch - .085 * kick);
-      const flap = Math.sin(cycle - .9);
-      const twitch = Math.sin(21 * time) * Math.pow(Math.cos(time * 2), 8);
-      if (guide) {
-        draw(rig.far, 811, 172, -.035 + .21 * flap + .12 * twitch);
-        draw(rig.ear, 741, 183, -.17 + .21 * kick - .09 * twitch);
-      } else {
-        draw(rig.far, 823, 160, .22 * flap + .08 * fold);
-      }
-      draw(rig.head);
-      if (!guide) draw(rig.ear, 588, 200, -.32 * flap - .14 * fold + .04 * twitch);
-
-      const blink = Math.max(0, 1 - Math.abs((time + (guide ? 1 : 0)) % 3.1 - 2) * 14);
-      if (blink) {
-        c.translate(guide ? 782 : 677, guide ? 282 : 247);
-        c.rotate(guide ? -.32 : -.51);
-        c.globalAlpha = Math.min(1, blink * 2);
-        c.scale(1, blink);
-        const lid = c.createRadialGradient(0, 0, 13, 0, 0, 45);
-        lid.addColorStop(0, guide ? "#c4beb9" : "#b3a896");
-        lid.addColorStop(1, "#ebe4d400");
-        disk(0, 0, 45, lid);
-        line([-12, 0, -3, 5, 10, 6], "#443831", 4);
-      }
-      c.restore();
+      c.scale(scale, scale);
+      c.drawImage(rabbits, frame * 480, guide ? 288 : 0, 480, 288, -240, -282, 480, 288);
     }
 
     function bound(guide, x, size, phase, lift) {
@@ -2754,8 +2674,7 @@
       // Keep a large body from dropping down the vertical face of a ramp.
       const support = guide ? ground : Math.min(ground, (front + rear) / 2);
       c.translate(x, support - lift);
-      const arc = Math.sin(phase * tau);
-      rabbit(guide, phase, run.age, size, angle * (1 - flight) - .16 * arc);
+      rabbit(guide, phase, size, angle * (1 - flight));
       c.restore();
     }
 
