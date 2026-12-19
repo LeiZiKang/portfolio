@@ -1,0 +1,240 @@
+# Levi Lei — iOS & macOS Engineer · Full-Stack TypeScript Developer
+
+> 3+ years shipping production iOS & full-stack TypeScript systems for Hong Kong banking, retail, and high-concurrency event platforms. Open to global remote & on-site roles (UTC+8). Indie builder crafting native Swift/SwiftUI/Metal apps across macOS, iOS, and watchOS alongside open-source AI agent developer tools.
+
+Last updated: 2026-12-20
+Summary index: https://leizikang.github.io/portfolio/llms.txt
+
+## Hiring & Availability
+
+- **Status**: Open to global remote & on-site roles · UTC+8
+- **Target Roles**: Senior / Mid-Senior iOS Engineer, macOS / Apple Platforms Engineer, Full-Stack TypeScript Engineer, AI Agent Tooling Engineer
+- **Timezone & Work Mode**: Global Remote & On-site · UTC+8
+- **Contact / Resume Request**: levileiwork@outlook.com
+- **Languages**: English, Mandarin Chinese (native); portfolio localized in EN / FR / ES / ZH
+
+## Career Experience
+
+- **Indie Developer — macOS, iOS & watchOS (2026.06 – now)**
+- **Mobile & Full-Stack Developer — ESD Services Limited (Hong Kong) (2024.12 – 2026.06)**: Delivered banking & retail iOS apps (UIKit / Swift / OC interop), a pnpm/Turborepo e-commerce backend + Clean-Architecture push microservice (49× spike recovery), a React/dnd-kit drag-and-drop CMS form builder, and Next.js enterprise platforms.
+- **Early iOS Roles, Shenzhen (2023.07 – 2024.10)**: Health app client UI, wearable-device iOS SDK delivery, and a social video feed app.
+
+## Core Technical Stack
+
+- **Primary**: Swift, SwiftUI, UIKit, TypeScript, React, Next.js, Node.js, PostgreSQL, Redis, Cloudflare, GitHub Actions
+- **Apple Platforms**: Swift 6, SwiftUI, UIKit, AppKit, Objective-C interop, Metal shaders, XDR HDR, WidgetKit, Live Activities, ScreenCaptureKit, Sparkle 2, Xcode Cloud
+- **Web & Cloud**: TypeScript, React, Next.js, Node.js, pnpm/Turborepo, Prisma, PostgreSQL, Redis, Cloudflare Workers/D1/Pages, Stripe, GitHub Actions
+- **AI Agent Workflows**: Claude Code, Codex, MCP servers, deterministic `#Preview` UI harnesses, multi-agent orchestration
+
+## Shipped Apple Apps (11 total · 8 on App Store)
+
+### Linger (macOS · 2026 · Direct notarized download)
+
+- **URL**: https://linger.levicraft.app/
+- **Release**: v2.0.1 · macOS 14+ · Apple Silicon & Intel · 14-day trial / $4.99 one-time
+- **Overview**: Floating desktop lyrics companion for Apple Music, Spotify, and macOS Now Playing. Extracts live palettes from album art to drive a low-GPU Metal aurora backdrop, syllable-synced XDR HDR glow, and click-through window ergonomics.
+- **Tech**: Swift 6, AppKit, Metal, XDR HDR, Sparkle, Ed25519, Cloudflare Workers, Stripe
+- **Engineering Note**: Built in Swift 6 with strict concurrency (~2.6% CPU / GPU during active playback): custom Metal fragment shaders render album-art aurora gradients while an EDR-capable layer drives syllable-level XDR HDR highlights and pause-dissolve transitions without stealing focus.
+- **Engineering Note**: Distributed directly outside the Mac App Store: Developer ID signing, Apple notarization, silent background Sparkle updates with an in-app What's New viewer, and a zero-fixed-cost Cloudflare Workers + D1 + Stripe license backend with 14-day self-service refunds.
+
+### Readout (iOS / watchOS · 2026 · App Store)
+
+- **URL**: https://readout.levicraft.app/
+- **Release**: v1.2.0 · iOS 26+ & watchOS 26+ · App Store · 14-day trial · 100% on-device
+- **Overview**: Glanceable autonomic & caffeine telemetry for iPhone and Apple Watch. Pairs your HRV and Resting Heart Rate against a transparent 7-day personal baseline (no opaque 0–100 scores) alongside live Bateman caffeine decay and bedtime <50 mg clearance—across a 2-slot Watch app, Lock Screen liquid tank, all-volume Dynamic Island, horizontal OLED Desk Mode, and 5 switchable personalities.
+- **Tech**: Swift 6.2, SwiftUI, HealthKit, Metal, ActivityKit, WatchKit, WidgetKit, StoreKit 2
+- **Engineering Note**: Powered by the open-source CaffeineKinetics two-rate Bateman absorption/elimination engine (~47 min peak + CYP1A2 clearance) with interactive 3D card flip, CoreHaptics curve scrubbing, and transparent 4-tier 7-day personal HRV/RHR baseline rules.
+- **Engineering Note**: 100% on-device, read-only HealthKit architecture with zero accounts, zero servers, and zero analytics SDKs (App Store Privacy Label: Data Not Collected)—featuring 5 personalities including Flying Lap's 5.4-second custom Metal wet-grid overtake launch.
+
+### SugarWatt (iOS / watchOS / macOS · 2026 · App Store)
+
+- **URL**: https://sugarwatt.levicraft.app/
+- **Release**: iOS & watchOS v1.3.1 (App Store) · macOS v2.0 (in review)
+- **Overview**: Cross-platform Apple ecosystem app for CANDYSIGN smart chargers—live circular load ring, per-port wattage telemetry, port controls, and draggable WidgetKit boards across iOS, watchOS, and macOS (succeeding archived open-source KangCharge).
+- **Tech**: SwiftUI, AppKit, WidgetKit, iOS, watchOS, MCP, XcodeGen
+- **Engineering Note**: Built on a shared Swift Core monorepo targeting iOS, watchOS, and macOS with live per-port wattage telemetry, 8-segment LED pressure meters, and hardware port control over official MCP.
+
+### Moontide (iOS / watchOS · 2026 · App Store)
+
+- **URL**: https://apps.apple.com/app/id6813858427
+- **Release**: v1.1 · iOS & watchOS · App Store · On-device Apple Health
+- **Overview**: Warm, privacy-first cycle logging companion for iPhone and Apple Watch. Plans gentle on-device check-ins near predicted dates so a single tap on the Dynamic Island, Lock Screen Live Activity, or Apple Watch logs straight to Apple Health.
+- **Tech**: SwiftUI, HealthKit, ActivityKit, WatchKit, WidgetKit, App Intents
+- **Engineering Note**: All cycle history lives on-device inside Apple Health, keeping iPhone and Apple Watch synced without user accounts or cloud health storage.
+- **Engineering Note**: Combines ActivityKit Live Activities, App Intents one-tap logging, and native watchOS glance/check-in screens with localized English and Chinese copy.
+
+### MeetingRecorder (macOS · 2026 · Direct notarized download)
+
+- **URL**: https://meetingrecorder.levicraft.app/
+- **Release**: v2.0.6 · macOS 14+ · Apple Silicon & Intel · 7-day trial / $19 one-time
+- **Overview**: 100% local dual-track macOS screen and meeting recorder with zero cloud bots. Separates system audio (Track 0) and your microphone (Track 1) into one MP4/M4A, pairs with a stealth Metal floating capsule, and installs a 1-click CLI + Agent Skill for Claude Code, Codex, and Gemini.
+- **Tech**: Swift, ScreenCaptureKit, AVAssetWriter, Metal, Whisper, Ed25519, Cloudflare Workers, Stripe
+- **Engineering Note**: Hardware-channel speaker separation via ScreenCaptureKit + AVCaptureSession: writes system audio and microphone onto independent sample-aligned AAC tracks (.mp4 / .m4a) with 10-second crash-safe movie fragmentation and a non-activating Metal stop capsule excluded from captured frames.
+- **Engineering Note**: Bundles a native Universal Swift CLI (meetingrecorder-cli) and cross-agent meeting-review Skill (offline Whisper dual-track transcription, 64 kbps mono AI audio export, keyframe extraction), backed by offline Ed25519 licenses on Cloudflare Workers + D1 + Stripe.
+
+### WorkIgnore (macOS · 2026 · Direct notarized download)
+
+- **URL**: https://workignore.levicraft.app/
+- **Release**: v1.0.0 · macOS 14+ · Apple Silicon · 14-day trial / $12 one-time
+- **Overview**: Turn off your displays without stopping your AI coding agents, builds, or downloads. Combines software #000000 blackout with 0% built-in Retina and external I2C DDC/CI hardware backlight dimming while holding scoped macOS power assertions—plus 4 native 60fps Metal Relax shaders, Timed Breaks, and Away Notes.
+- **Tech**: Swift 6, SwiftUI, AppKit, Metal, IOKit / DDC, Sparkle, Ed25519, Cloudflare Workers
+- **Engineering Note**: Hardware-level display blackout on Apple Silicon: drives built-in Retina brightness and external monitor I2C DDC/CI luminance down to 0% with crash-safe brightness recovery journals and scoped IOPMAssertion sleep prevention so overnight AI runs never stall.
+- **Engineering Note**: Includes 4 procedural 60fps Metal Relax shaders (Aurora, Breathe, Ocean, Campfire), Timed Breaks, and Away status screens with optional PBKDF2-SHA256 local unlock—distributed as a Developer ID notarized Universal/arm64 app with Sparkle updates and offline Ed25519 licenses (up to 3 Macs, 14-day trial & self-service refunds).
+
+### Voltyn (macOS · 2026 · App Store)
+
+- **URL**: https://voltyn.pages.dev/en/
+- **Release**: v2.1 · macOS 14+ · Apple Silicon MacBooks · Mac App Store
+- **Overview**: Menu bar power monitor showing live system wattage with a 60-second trend, power flow, battery health and charging metrics, local history, and a desktop widget.
+- **Tech**: SwiftUI, AppKit, IOKit, WidgetKit, SQLite
+- **Engineering Note**: Reads battery and power-source metrics through IOKit, persists history in SQLite, and shares snapshots with the WidgetKit extension via an App Group. No account, no telemetry. The IOKit reading layer is derived from MIT-licensed PowerTop and credited in the app.
+
+### Glasswitch (macOS · 2026 · App Store)
+
+- **URL**: https://glasswitch.pages.dev/
+- **Release**: v1.2 · macOS 26+ · Mac App Store
+- **Overview**: Switches the macOS default browser from the menu bar, Dock, or a global keyboard shortcut, with Liquid Glass styling for macOS 26.
+- **Tech**: SwiftUI, AppKit, Launch Services, App Sandbox
+- **Engineering Note**: Built inside the Mac App Store sandbox using Launch Services to enumerate installed browsers and update HTTP/HTTPS handlers, avoiding private APIs and System Settings navigation.
+
+### Codex Session Viewer (macOS · 2025 · App Store)
+
+- **URL**: https://github.com/LeiZiKang/CodexSessionViewer
+- **Release**: v1.0 · macOS 26+ · Mac App Store · MIT source
+- **Overview**: Native macOS viewer for local Codex CLI JSONL session logs—search, inspect tool calls and diffs, and browse sessions in a clean SwiftUI layout.
+- **Tech**: SwiftUI, JSONL streaming, Security-scoped bookmarks
+- **Engineering Note**: Reads local session files through sandboxed security-scoped bookmarks and streams large JSONL logs incrementally to keep memory flat. Open source (MIT).
+
+### MindNotes – Quick Capture (macOS · 2026 · App Store)
+
+- **URL**: https://apps.apple.com/app/id6819075811
+- **Release**: v1.0 · macOS 15+ · Mac App Store
+- **Overview**: Floating quick-capture note panel for macOS—summon from anywhere via a global shortcut, jot ideas in plain Markdown, and keep everything locally on disk.
+- **Tech**: SwiftUI, AppKit, NSPanel, Markdown
+- **Engineering Note**: Uses a non-activating floating NSPanel so you can capture thoughts without leaving the current Space or fullscreen app.
+
+### UTC Time Looker (macOS · 2026 · App Store)
+
+- **URL**: https://github.com/LeiZiKang/UTCTimeLooker
+- **Release**: v1.0 · macOS 15.5+ · Mac App Store · MIT source
+- **Overview**: Converts UTC dates, ISO 8601 strings, and Unix timestamps into local and target time zones as you type—built for reading UTC timestamps in backend production logs.
+- **Tech**: SwiftUI, Foundation, Unit tests
+- **Engineering Note**: SwiftUI interface over a Foundation-based parser with unit test coverage for parsing edge cases, DST transitions, and UTC offsets. Open source (MIT).
+
+
+## Open-Source & AI Agent Tools (10)
+
+### AgentOrg (JavaScript)
+
+- **Repository**: https://github.com/LeiZiKang/AgentOrg
+- **Website**: https://leizikang.github.io/AgentOrg/
+- **Overview**: A practical guide to splitting work between Gemini and Codex. Gemini defines what users should see. Codex decides how to build it.
+- Review a caffeine chart from an Apple Watch project and decide when to hide the peak label.
+- Three role guides, reusable briefs and a local checker for overlapping files and stale reviews.
+
+### job-partner-kit (Python)
+
+- **Repository**: https://github.com/LeiZiKang/job-partner-kit
+- **Website**: https://leizikang.github.io/job-partner-kit/
+- **Overview**: Open-source 5-layer blueprint and zero-dependency Python CLI skeleton for building your own automated job-search Agent Flow—decoupled persona rules, deterministic 0–100 scoring, 3-table SQLite SSOT, mutex-locked multi-channel drivers, and a zero-backend local console.
+- Deterministic 0–100 (S/A/B/C/D) scorer driven by persona/character.json + 3-table SQLite WAL SSOT
+- Pluggable Web-First, dual-email, MeetingRecorder Pro audio review, and iphone-mirror-use fallback drivers
+
+### CaffeineKinetics (Swift)
+
+- **Repository**: https://github.com/LeiZiKang/CaffeineKinetics
+- **Website**: https://leizikang.github.io/CaffeineKinetics/
+- **Overview**: Zero-dependency Swift 6.2 library (v1.1.0, MIT) for modeling oral caffeine absorption (~47 min peak), linear multi-dose superposition, CYP1A2 half-life clearance (3.5h / 5h / 7h), and < 50 mg sleep cutoffs—backed by peer-reviewed pharmacokinetic citations and a bilingual interactive curve lab.
+- Pure Foundation value types under Swift 6 strict concurrency: evaluate() full reports plus lightweight snapshot(doses:at:) for smooth watchOS Digital Crown and chart scrubbers
+- Peer-reviewed pharmacokinetic citations (Blanchard 1983, Nehlig 2018, Olechno 2021, EFSA 2015, Drake 2013, Gardiner 2023, Koenig 2013) + standalone GitHub Pages playground
+
+### DeskStandKit (Swift)
+
+- **Repository**: https://github.com/LeiZiKang/DeskStandKit
+- **Website**: https://leizikang.github.io/DeskStandKit/
+- **Overview**: Zero-dependency SwiftUI StandBy & OLED Desk Mode container (v1.1.2, MIT) for standard iPhone and foldable iPhone Duo—gravity + passive touch-cooldown auto-entry, dual-side landscape + hinge-on-top Tent & L-shape Tabletop postures, iOS 27 camera occlusion avoidance, OLED pixel-drift, and Night Red mode.
+- Pure SwiftUI + CoreMotion + UIHinge/DeviceHinge & reservedRegions(.occlusion / .division) with zero external dependencies and 17/17 Swift Testing assertions
+- Ships with a live interactive GitHub Pages posture & OLED tone playground and powers Readout's Desk Mode directly via Remote SPM
+
+### BuildBeacon (Swift)
+
+- **Repository**: https://github.com/LeiZiKang/BuildBeacon
+- **Website**: https://leizikang.github.io/BuildBeacon/
+- **Overview**: Native macOS 15+ 2-column Main Window & optional Menu Bar monitor (v0.6.4) for Xcode Cloud builds across every app in your Apple Developer team—with clickable Run History, Dock-only default, per-project app icons, ⌘F search, Sparkle 2 auto-updates, and agent wakeup. 100% local, MIT open source.
+- 2-column NavigationSplitView Main Window (Dock Only default), clickable project Run History with success rate & 14-run health timeline, real App Icons & ⌘F search
+- Sparkle 2 Ed25519-signed auto-updates via GitHub Pages appcast.xml, read-only Keychain ASC client + zero-config gh CLI (check-suites queuing) & zero-token buildbeacon wait agent wakeup
+
+### iphone-mirror-use (Swift)
+
+- **Repository**: https://github.com/LeiZiKang/iphone-mirror-use
+- **Website**: https://leizikang.github.io/iphone-mirror-use/
+- **Overview**: Fast, non-intrusive background macOS iPhone Mirroring and Mac/iOS-on-Mac automation for AI agents—zero focus stealing, zero cursor hijacking, and conflict-checked managed clipboard pasting.
+- Warm daemon merging Vision OCR + Accessibility into @ref snapshots, plus guarded private-slot clipboard paste
+- 19 MCP tools, CLI, unhideable Metal activity HUD + Touch ID Stop, and reusable Experience Packs
+
+### fuck-anthropic-guard (Swift)
+
+- **Repository**: https://github.com/LeiZiKang/fuck-anthropic-guard
+- **Website**: https://leizikang.github.io/fuck-anthropic-guard/
+- **Overview**: Native macOS Network System Extension, Menu Bar & Dock guard that pins recognized Claude Desktop and Claude Code sockets to a verified local Surge route—with BSM audit_token attribution and 6-second Mach XPC leases.
+- Kernel BSM audit_token attribution + NEFilterDataProvider loopback TCP pinning with immediate mid-stream revocation
+- Synchronized 6-state Menu Bar & Dock badges, Universal 2 notarized Homebrew Cask, and 925 offline unit assertions
+
+### agent-memory (Shell)
+
+- **Repository**: https://github.com/LeiZiKang/agent-memory
+- **Website**: https://leizikang.github.io/agent-memory/
+- **Overview**: Plain-file project memory shared by Claude Code and Codex across sessions.
+- About 25 lines of rules & session-start hook
+- Linter for bloat and stale state
+
+### codex-delegate (Shell)
+
+- **Repository**: https://github.com/LeiZiKang/codex-delegate
+- **Website**: https://leizikang.github.io/codex-delegate/
+- **Overview**: Claude Code skill: Claude writes the brief and reviews, the local Codex CLI builds.
+- Brief → build → review delegation loop
+- Reduces Claude quota consumption on heavy edits
+
+### clawd-usage-weather (TypeScript)
+
+- **Repository**: https://github.com/LeiZiKang/clawd-usage-weather
+- **Website**: https://leizikang.github.io/clawd-usage-weather/
+- **Overview**: A hopping Clawd and a usage forecast rendered above the Claude Code prompt.
+- Lightweight status-line extension
+- Usage forecast derived from local session data
+
+
+## Selected Engineering Writing
+
+### macOS & AI agent workflows
+
+- [Why I put Gemini in charge and won't let it tell Codex how to code](https://levi-blog.pages.dev/blog/why-gemini-manages-codex-builds-en/): A caffeine chart, two independent reviews and the boundary between product and engineering
+- [Why I Built a Local Dual-Track Mac Recorder for Reviewing Technical Interviews with AI Agents](https://levi-blog.pages.dev/blog/local-interview-recorder-ai-review-en/): ScreenCaptureKit + AVAssetWriter dual-track .mp4/.m4a, stealth Metal capsule, and 1-click CLI + Agent Skill
+- [Treat Xcode Previews as UI unit tests when building Apple apps with AI agents](https://levi-blog.pages.dev/blog/xcode-preview-driven-ai-ui-en/): turning #Preview into deterministic UI harnesses for coding agents
+- [Building Linger in Swift 6, Metal, and XDR HDR](https://levi-blog.pages.dev/blog/linger-macos-metal-hdr-lyrics-en/): album-art shaders, EDR highlights, and ~2.6% playback overhead
+- [Turning my Mac into an Agent-Friendly Device: a 4-tier top-down permission pyramid](https://x.com/LeviLeiDev/article/2127661256270065925): per-repo status.json SSOT + downward-only aggregation
+
+### Backend & infrastructure
+
+- [A 49× traffic spike, 16.6% DB CPU, and an exhausted connection pool](https://levi-blog.pages.dev/blog/49x-traffic-spike-connection-pool-en/): why an uncached maintenance check saturated Prisma's pool and the same-day cache + 503 fix
+- [Moving push notifications to FCM topics](https://levi-blog.pages.dev/blog/fcm-topic-push-en/): Node.js push for a membership app; keeping subscriptions consistent across providers
+- [When a service can't reach Redis](https://levi-blog.pages.dev/blog/azure-redis-nat-en/): Azure VNet integration quietly changed the outbound IP
+- [Load-testing an API with JMeter](https://levi-blog.pages.dev/blog/jmeter-load-test-en/): one plan, three profiles, and tracing errors back to root causes
+
+### iOS
+
+- [Three levels of modularizing an old UIKit project](https://levi-blog.pages.dev/blog/uikit-modularization-en/): components, view models, packages · demo repo (https://github.com/LeiZiKang/uikit-modularization-demo)
+- [CocoaPods → SPM, and then back again](https://levi-blog.pages.dev/blog/cocoapods-spm-rollback-en/): planning a migration vs. planning how to land it
+- [An API mock kit on URLProtocol](https://levi-blog.pages.dev/blog/api-mock-kit-en/): shipping screens before the backend exists
+- [A global double-tap guard with method swizzling](https://levi-blog.pages.dev/blog/swizzling-duplicate-taps/): Objective-C runtime safety and edge-case trade-offs
+
+## Verified Profiles & Discovery Endpoints
+
+- [Portfolio](https://leizikang.github.io/portfolio/)
+- [GitHub (@LeiZiKang)](https://github.com/LeiZiKang)
+- [LinkedIn (levi-lei-mobile)](https://www.linkedin.com/in/levi-lei-mobile/)
+- [Engineering Blog](https://levi-blog.pages.dev/) · [Blog llms.txt](https://levi-blog.pages.dev/llms.txt)
+- [X (@LeviLeiDev)](https://x.com/LeviLeiDev)
+- [Apple Wallet Business Card](https://levi-card.pages.dev/)
+- [Sitemap](https://leizikang.github.io/portfolio/sitemap.xml)

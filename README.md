@@ -27,7 +27,7 @@
 - **52-Week Daily Build Heatmap (`02 · Daily Activity`)** — Standard 52-week GitHub-style grid (`53 × 7`, `activity.json`) with hover tooltips, pinned day inspector, and winter cracked-ice cubes on heavy push days.
 - **Scannable Editorial Cards (`03`–`05`)** — Structured cards for commercial iOS / full-stack delivery, earlier iOS roles, engineering write-ups, and open-source / AI developer tools with dedicated app & vector squircle icons (`assets/icons/oss/`).
 - **Owner-Controlled Theme System (`themes/registry.json`)** — Separates the freestyle top billboard (`banners/<slug>.html`) from the stable editorial page (subtle light/dark tokens + optional WebGL seasonal atmosphere in `scripts/seasonal.js`). Visitors always see the published `activeTheme`; switch atomically via CLI (`scripts/sync-theme.mjs`).
-- **Unified Multi-Profile Hub (`profiles/`)** — Shared `profiles/identity.json` and 3-axis project taxonomy (`profiles/taxonomy.json`) syncing `portfolio`, `github` (Bento SVG cards + README), `wallet` (`.pkpass` business card deck), `blog` JSON payload, and `x`.
+- **Unified Multi-Profile Hub (`profiles/`)** — Shared `profiles/identity.json` and 3-axis project taxonomy (`profiles/taxonomy.json`) syncing `portfolio`, `github` (Bento SVG cards + README), `wallet` (`.pkpass` business card deck), `blog` JSON payload, `x`, and `linkedin`.
 
 ## Architecture
 
@@ -42,7 +42,7 @@
 ├── profiles/
 │   ├── identity.json           # Shared public bio, links, contact & stack
 │   ├── taxonomy.json           # 3-axis project taxonomy (tier × kind × distribution + domain)
-│   └── {github,portfolio,wallet,blog,x}/
+│   └── {github,portfolio,wallet,blog,x,linkedin}/
 └── scripts/                    # Zero-dependency Node.js sync & verification scripts
 ```
 

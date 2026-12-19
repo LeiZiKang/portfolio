@@ -27,7 +27,7 @@
 - **52 周每日构建热力图（`02 · 每日动态`）**：标准 52 周 GitHub 比例热力图（`53 × 7`，数据源 `activity.json`），支持悬浮摘要、点击固定详情，以及冬夜圣诞模式下的「高活跃推送日物理裂冰」效果。
 - **清晰可读的编辑卡片体系（`03`–`05`）**：商业项目交付、早期 iOS 经历、工程实践文章与开源 / AI 开发者工具全部卡片化，开源项目全员配齐真实 App 图标或定制矢量 Squircle 图标（`assets/icons/oss/`）。
 - **站长 / Agent 独占主题系统（`themes/registry.json`）**：将「自由大变的顶部广告牌块（`banners/<slug>.html`）」与「结构稳定的正文页（克制明暗 Token + 可选 WebGL 氛围特效 `scripts/seasonal.js`）」解耦；访客始终看到当前发布的 `activeTheme`，通过 CLI 一键切换。
-- **多平台 Profile 统一中台（`profiles/`）**：基于共享的 `profiles/identity.json` 与三轴项目分类规范（`profiles/taxonomy.json`），联动同步 `portfolio`、`github`（Bento SVG 卡片与 README）、`wallet`（Apple 钱包 `.pkpass` 名片组）、`blog` 数据导出与 `x`。
+- **多平台 Profile 统一中台（`profiles/`）**：基于共享的 `profiles/identity.json` 与三轴项目分类规范（`profiles/taxonomy.json`），联动同步 `portfolio`、`github`（Bento SVG 卡片与 README）、`wallet`（Apple 钱包 `.pkpass` 名片组）、`blog` 数据导出、`x` 与 `linkedin`。
 
 ## 目录结构
 
@@ -42,7 +42,7 @@
 ├── profiles/
 │   ├── identity.json           # 跨平台共享公开资料、链接与技术栈
 │   ├── taxonomy.json           # 三轴项目类型规范（tier × kind × distribution + domain）
-│   └── {github,portfolio,wallet,blog,x}/
+│   └── {github,portfolio,wallet,blog,x,linkedin}/
 └── scripts/                    # 零依赖 Node.js 同步与校验脚本
 ```
 

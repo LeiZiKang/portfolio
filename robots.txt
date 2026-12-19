@@ -1,0 +1,48 @@
+# Search & Generative AI (SEO / ASO / GEO) crawler policy for Levi Lei's Portfolio
+User-agent: *
+Allow: /
+
+# Explicitly welcome search engines, AI search, citation, and recruiting/coding agent crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+Sitemap: https://leizikang.github.io/portfolio/sitemap.xml
+# LLM & Agent Discovery Indexes:
+# https://leizikang.github.io/portfolio/llms.txt
+# https://leizikang.github.io/portfolio/llms-full.txt

@@ -1,0 +1,88 @@
+# Levi Lei — iOS & macOS Engineer · Full-Stack TypeScript Developer
+
+> 3+ years shipping production iOS & full-stack TypeScript systems for Hong Kong banking, retail, and high-concurrency event platforms. Open to global remote & on-site roles (UTC+8). Indie builder crafting native Swift/SwiftUI/Metal apps across macOS, iOS, and watchOS alongside open-source AI agent developer tools.
+
+Last updated: 2026-12-20
+Full candidate & architecture dossier (single-file Markdown): https://leizikang.github.io/portfolio/llms-full.txt
+
+## Hiring & Availability
+
+- **Status**: Open to global remote & on-site roles · UTC+8
+- **Target Roles**: Senior / Mid-Senior iOS Engineer, macOS / Apple Platforms Engineer, Full-Stack TypeScript Engineer, AI Agent Tooling Engineer
+- **Timezone & Work Mode**: Global Remote & On-site · UTC+8
+- **Contact / Resume Request**: levileiwork@outlook.com
+- **Languages**: English, Mandarin Chinese (native); portfolio localized in EN / FR / ES / ZH
+
+## Career Experience
+
+- **Indie Developer — macOS, iOS & watchOS (2026.06 – now)**
+- **Mobile & Full-Stack Developer — ESD Services Limited (Hong Kong) (2024.12 – 2026.06)**: Delivered banking & retail iOS apps (UIKit / Swift / OC interop), a pnpm/Turborepo e-commerce backend + Clean-Architecture push microservice (49× spike recovery), a React/dnd-kit drag-and-drop CMS form builder, and Next.js enterprise platforms.
+- **Early iOS Roles, Shenzhen (2023.07 – 2024.10)**: Health app client UI, wearable-device iOS SDK delivery, and a social video feed app.
+
+## Core Technical Stack
+
+- **Primary**: Swift, SwiftUI, UIKit, TypeScript, React, Next.js, Node.js, PostgreSQL, Redis, Cloudflare, GitHub Actions
+- **Apple Platforms**: Swift 6, SwiftUI, UIKit, AppKit, Objective-C interop, Metal shaders, XDR HDR, WidgetKit, Live Activities, ScreenCaptureKit, Sparkle 2, Xcode Cloud
+- **Web & Cloud**: TypeScript, React, Next.js, Node.js, pnpm/Turborepo, Prisma, PostgreSQL, Redis, Cloudflare Workers/D1/Pages, Stripe, GitHub Actions
+- **AI Agent Workflows**: Claude Code, Codex, MCP servers, deterministic `#Preview` UI harnesses, multi-agent orchestration
+
+## Shipped Apple Apps (11 total · 8 on App Store)
+
+- [Linger](https://linger.levicraft.app/) (macOS · Direct notarized download): floating desktop lyrics with Metal aurora & XDR HDR
+- [Readout](https://readout.levicraft.app/) (iOS / watchOS · App Store): on-device HRV, resting HR & Bateman caffeine telemetry across iPhone, Dynamic Island & Apple Watch
+- [SugarWatt](https://sugarwatt.levicraft.app/) (iOS / watchOS / macOS · App Store): smart charger telemetry & port control across Apple devices
+- [Moontide](https://apps.apple.com/app/id6813858427) (iOS / watchOS · App Store): warm, privacy-first cycle companion with Live Activities & Apple Watch check-ins
+- [MeetingRecorder](https://meetingrecorder.levicraft.app/) (macOS · Direct notarized download): dual-track macOS screen & meeting recorder built for Claude, Codex & Gemini review
+- [WorkIgnore](https://workignore.levicraft.app/) (macOS · Direct notarized download): true #000000 display blackout & 0% hardware DDC/CI dimming that keeps your Mac awake while AI coding agents run
+- [Voltyn](https://voltyn.pages.dev/en/) (macOS · App Store): Apple Silicon power & battery monitor
+- [Glasswitch](https://glasswitch.pages.dev/) (macOS · App Store): default browser switcher
+- [Codex Session Viewer](https://github.com/LeiZiKang/CodexSessionViewer) (macOS · App Store): native GUI for local Codex / Claude Code logs
+- [MindNotes – Quick Capture](https://apps.apple.com/app/id6819075811) (macOS · App Store): floating Markdown quick-capture
+- [UTC Time Looker](https://github.com/LeiZiKang/UTCTimeLooker) (macOS · App Store): instant UTC timestamp converter
+
+## Open-Source & AI Agent Tools (10)
+
+- [AgentOrg](https://leizikang.github.io/AgentOrg/) (JavaScript): A practical guide to splitting work between Gemini and Codex. Gemini defines what users should see. Codex decides how to build it.
+- [job-partner-kit](https://leizikang.github.io/job-partner-kit/) (Python): Open-source 5-layer blueprint and zero-dependency Python CLI skeleton for building your own automated job-search Agent Flow—decoupled persona rules, deterministic 0–100 scoring, 3-table SQLite SSOT, mutex-locked multi-channel drivers, and a zero-backend local console.
+- [CaffeineKinetics](https://leizikang.github.io/CaffeineKinetics/) (Swift): Zero-dependency Swift 6.2 library (v1.1.0, MIT) for modeling oral caffeine absorption (~47 min peak), linear multi-dose superposition, CYP1A2 half-life clearance (3.5h / 5h / 7h), and < 50 mg sleep cutoffs—backed by peer-reviewed pharmacokinetic citations and a bilingual interactive curve lab.
+- [DeskStandKit](https://leizikang.github.io/DeskStandKit/) (Swift): Zero-dependency SwiftUI StandBy & OLED Desk Mode container (v1.1.2, MIT) for standard iPhone and foldable iPhone Duo—gravity + passive touch-cooldown auto-entry, dual-side landscape + hinge-on-top Tent & L-shape Tabletop postures, iOS 27 camera occlusion avoidance, OLED pixel-drift, and Night Red mode.
+- [BuildBeacon](https://leizikang.github.io/BuildBeacon/) (Swift): Native macOS 15+ 2-column Main Window & optional Menu Bar monitor (v0.6.4) for Xcode Cloud builds across every app in your Apple Developer team—with clickable Run History, Dock-only default, per-project app icons, ⌘F search, Sparkle 2 auto-updates, and agent wakeup. 100% local, MIT open source.
+- [iphone-mirror-use](https://leizikang.github.io/iphone-mirror-use/) (Swift): Fast, non-intrusive background macOS iPhone Mirroring and Mac/iOS-on-Mac automation for AI agents—zero focus stealing, zero cursor hijacking, and conflict-checked managed clipboard pasting.
+- [fuck-anthropic-guard](https://leizikang.github.io/fuck-anthropic-guard/) (Swift): Native macOS Network System Extension, Menu Bar & Dock guard that pins recognized Claude Desktop and Claude Code sockets to a verified local Surge route—with BSM audit_token attribution and 6-second Mach XPC leases.
+- [agent-memory](https://leizikang.github.io/agent-memory/) (Shell): Plain-file project memory shared by Claude Code and Codex across sessions.
+- [codex-delegate](https://leizikang.github.io/codex-delegate/) (Shell): Claude Code skill: Claude writes the brief and reviews, the local Codex CLI builds.
+- [clawd-usage-weather](https://leizikang.github.io/clawd-usage-weather/) (TypeScript): A hopping Clawd and a usage forecast rendered above the Claude Code prompt.
+
+## Selected Engineering Writing
+
+### macOS & AI agent workflows
+
+- [Why I put Gemini in charge and won't let it tell Codex how to code](https://levi-blog.pages.dev/blog/why-gemini-manages-codex-builds-en/): A caffeine chart, two independent reviews and the boundary between product and engineering
+- [Why I Built a Local Dual-Track Mac Recorder for Reviewing Technical Interviews with AI Agents](https://levi-blog.pages.dev/blog/local-interview-recorder-ai-review-en/): ScreenCaptureKit + AVAssetWriter dual-track .mp4/.m4a, stealth Metal capsule, and 1-click CLI + Agent Skill
+- [Treat Xcode Previews as UI unit tests when building Apple apps with AI agents](https://levi-blog.pages.dev/blog/xcode-preview-driven-ai-ui-en/): turning #Preview into deterministic UI harnesses for coding agents
+- [Building Linger in Swift 6, Metal, and XDR HDR](https://levi-blog.pages.dev/blog/linger-macos-metal-hdr-lyrics-en/): album-art shaders, EDR highlights, and ~2.6% playback overhead
+- [Turning my Mac into an Agent-Friendly Device: a 4-tier top-down permission pyramid](https://x.com/LeviLeiDev/article/2127661256270065925): per-repo status.json SSOT + downward-only aggregation
+
+### Backend & infrastructure
+
+- [A 49× traffic spike, 16.6% DB CPU, and an exhausted connection pool](https://levi-blog.pages.dev/blog/49x-traffic-spike-connection-pool-en/): why an uncached maintenance check saturated Prisma's pool and the same-day cache + 503 fix
+- [Moving push notifications to FCM topics](https://levi-blog.pages.dev/blog/fcm-topic-push-en/): Node.js push for a membership app; keeping subscriptions consistent across providers
+- [When a service can't reach Redis](https://levi-blog.pages.dev/blog/azure-redis-nat-en/): Azure VNet integration quietly changed the outbound IP
+- [Load-testing an API with JMeter](https://levi-blog.pages.dev/blog/jmeter-load-test-en/): one plan, three profiles, and tracing errors back to root causes
+
+### iOS
+
+- [Three levels of modularizing an old UIKit project](https://levi-blog.pages.dev/blog/uikit-modularization-en/): components, view models, packages · demo repo (https://github.com/LeiZiKang/uikit-modularization-demo)
+- [CocoaPods → SPM, and then back again](https://levi-blog.pages.dev/blog/cocoapods-spm-rollback-en/): planning a migration vs. planning how to land it
+- [An API mock kit on URLProtocol](https://levi-blog.pages.dev/blog/api-mock-kit-en/): shipping screens before the backend exists
+- [A global double-tap guard with method swizzling](https://levi-blog.pages.dev/blog/swizzling-duplicate-taps/): Objective-C runtime safety and edge-case trade-offs
+
+## Verified Profiles & Discovery Endpoints
+
+- [Portfolio](https://leizikang.github.io/portfolio/)
+- [GitHub (@LeiZiKang)](https://github.com/LeiZiKang)
+- [LinkedIn (levi-lei-mobile)](https://www.linkedin.com/in/levi-lei-mobile/)
+- [Engineering Blog](https://levi-blog.pages.dev/) · [Blog llms.txt](https://levi-blog.pages.dev/llms.txt)
+- [X (@LeviLeiDev)](https://x.com/LeviLeiDev)
+- [Apple Wallet Business Card](https://levi-card.pages.dev/)
+- [Sitemap](https://leizikang.github.io/portfolio/sitemap.xml)

@@ -1,10 +1,10 @@
 {
   "$comment": "Shared human + AI 52-week daily build heatmap. Autonomously curated & privacy-filtered (Option C: public / tech_redacted / stealth) by Antigravity (Gemini). Synced inline into index.html via `node scripts/sync-activity.mjs`.",
   "schemaVersion": 2,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-17",
   "windowWeeks": 52,
   "windowStart": "2025-12-14",
-  "windowEnd": "2026-12-18",
+  "windowEnd": "2026-12-17",
   "curator": "Antigravity · Gemini 4",
   "statusNote": {
     "en": "52-week daily build log · Curated & privacy-filtered by Antigravity (Gemini)",
