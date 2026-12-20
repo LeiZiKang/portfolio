@@ -41,10 +41,10 @@ Summary index: https://leizikang.github.io/portfolio/llms.txt
 
 - **URL**: https://readout.levicraft.app/
 - **Release**: v1.2.0 · iOS 26+ & watchOS 26+ · App Store · 14-day trial · 100% on-device
-- **Overview**: Glanceable autonomic & caffeine telemetry for iPhone and Apple Watch. Pairs your HRV and Resting Heart Rate against a transparent 7-day personal baseline (no opaque 0–100 scores) alongside live Bateman caffeine decay and bedtime <50 mg clearance—across a 2-slot Watch app, Lock Screen liquid tank, all-volume Dynamic Island, horizontal OLED Desk Mode, and 5 switchable personalities.
+- **Overview**: Glanceable autonomic & caffeine telemetry for iPhone and Apple Watch. Pairs your HRV and Resting Heart Rate against a transparent 7-day personal baseline (no opaque 0–100 scores) alongside sleep–wake rhythm, Coffee Predict (with Siri & on-device AI), live Bateman decay, and bedtime <50 mg clearance—across a 2-slot Watch app with status light, Lock Screen liquid tank, all-volume Dynamic Island, horizontal OLED Desk Mode, and 8 switchable personalities.
 - **Tech**: Swift 6.2, SwiftUI, HealthKit, Metal, ActivityKit, WatchKit, WidgetKit, StoreKit 2
 - **Engineering Note**: Powered by the open-source CaffeineKinetics two-rate Bateman absorption/elimination engine (~47 min peak + CYP1A2 clearance) with interactive 3D card flip, CoreHaptics curve scrubbing, and transparent 4-tier 7-day personal HRV/RHR baseline rules.
-- **Engineering Note**: 100% on-device, read-only HealthKit architecture with zero accounts, zero servers, and zero analytics SDKs (App Store Privacy Label: Data Not Collected)—featuring 5 personalities including Flying Lap's 5.4-second custom Metal wet-grid overtake launch.
+- **Engineering Note**: 100% on-device analysis with read-only HealthKit by default, zero accounts, zero servers, and zero analytics SDKs (App Store Privacy Label: Data Not Collected; optional private iCloud backup)—featuring 8 personalities with 120Hz Metal optical glass rims, including Flying Lap's 5.4-second custom Metal wet-grid overtake launch.
 
 ### SugarWatt (iOS / watchOS / macOS · 2026 · App Store)
 
@@ -153,7 +153,7 @@ Summary index: https://leizikang.github.io/portfolio/llms.txt
 - **Repository**: https://github.com/LeiZiKang/DeskStandKit
 - **Website**: https://leizikang.github.io/DeskStandKit/
 - **Overview**: Zero-dependency SwiftUI StandBy & OLED Desk Mode container (v1.1.2, MIT) for standard iPhone and foldable iPhone Duo—gravity + passive touch-cooldown auto-entry, dual-side landscape + hinge-on-top Tent & L-shape Tabletop postures, iOS 27 camera occlusion avoidance, OLED pixel-drift, and Night Red mode.
-- Pure SwiftUI + CoreMotion + UIHinge/DeviceHinge & reservedRegions(.occlusion / .division) with zero external dependencies and 17/17 Swift Testing assertions
+- Pure SwiftUI + CoreMotion + UIHinge/DeviceHinge & reservedRegions(.occlusion / .division) with zero external dependencies and 26/26 Swift Testing assertions
 - Ships with a live interactive GitHub Pages posture & OLED tone playground and powers Readout's Desk Mode directly via Remote SPM
 
 ### BuildBeacon (Swift)

@@ -146,10 +146,10 @@ var APPS_DATA = [
       "zh": "iOS · watchOS"
     },
     "tag": {
-      "en": "HRV, Resting HR & Bateman caffeine telemetry · 5 themes + Metal",
-      "fr": "Télémétrie VFC, FC au repos & caféine Bateman · 5 thèmes + Metal",
-      "es": "Telemetría VFC, FC en reposo y cafeína Bateman · 5 temas + Metal",
-      "zh": "HRV、静息心率与 Bateman 咖啡因遥测 · 5 套性格 + Metal"
+      "en": "HRV, Resting HR & Bateman caffeine telemetry · 8 themes + Metal",
+      "fr": "Télémétrie VFC, FC au repos & caféine Bateman · 8 thèmes + Metal",
+      "es": "Telemetría VFC, FC en reposo y cafeína Bateman · 8 temas + Metal",
+      "zh": "HRV、静息心率与 Bateman 咖啡因遥测 · 8 套性格 + Metal"
     },
     "year": "2026",
     "meta": {
@@ -167,10 +167,10 @@ var APPS_DATA = [
       "zh": "Readout 读数 iPhone 界面：仪表主题基线状态票、飞驰圈碳纤遥测与 Metal 湿地发车仪式"
     },
     "desc": {
-      "en": "Glanceable autonomic & caffeine telemetry for iPhone and Apple Watch. Pairs your HRV and Resting Heart Rate against a transparent 7-day personal baseline (no opaque 0–100 scores) alongside live Bateman caffeine decay and bedtime <50 mg clearance—across a 2-slot Watch app, Lock Screen liquid tank, all-volume Dynamic Island, horizontal OLED Desk Mode, and 5 switchable personalities.",
-      "fr": "Télémétrie VFC et caféine d'un coup d'œil pour iPhone et Apple Watch. Compare votre VFC et fréquence cardiaque au repos à votre référence personnelle transparente sur 7 jours (sans score opaque sur 100) avec courbe pharmacocinétique de Bateman et seuil sommeil < 50 mg — sur Watch à 2 emplacements, écran verrouillé, Dynamic Island, mode bureau OLED et 5 thèmes.",
-      "es": "Telemetría autonómica y de cafeína de un vistazo para iPhone y Apple Watch. Compara tu VFC y frecuencia cardíaca en reposo frente a tu línea base personal transparente de 7 días (sin puntuaciones opacas de 0 a 100) junto con la curva Bateman de cafeína activa y el corte nocturno < 50 mg, en Watch de 2 ranuras, pantalla bloqueada, Dynamic Island, modo escritorio OLED y 5 personalidades.",
-      "zh": "面向 iPhone 与 Apple Watch 的一眼式生理与咖啡因读数伴侣。拒绝黑盒 0–100 评分，用透明的个人 7 日基线对照恢复 HRV 与静息心率，配合 Bateman 双速率咖啡因代谢曲线与睡前 <50 mg 回落时刻——覆盖双槽手表端、锁屏液位水箱、全体积灵动岛、横屏 OLED 工位模式及 5 套一键快切性格主题。"
+      "en": "Glanceable autonomic & caffeine telemetry for iPhone and Apple Watch. Pairs your HRV and Resting Heart Rate against a transparent 7-day personal baseline (no opaque 0–100 scores) alongside sleep–wake rhythm, Coffee Predict (with Siri & on-device AI), live Bateman decay, and bedtime <50 mg clearance—across a 2-slot Watch app with status light, Lock Screen liquid tank, all-volume Dynamic Island, horizontal OLED Desk Mode, and 8 switchable personalities.",
+      "fr": "Télémétrie VFC et caféine d'un coup d'œil pour iPhone et Apple Watch. Compare votre VFC et fréquence cardiaque au repos à votre référence personnelle transparente sur 7 jours (sans score opaque sur 100) avec rythme veille-sommeil, Coffee Predict (Siri & IA locale), courbe de Bateman et seuil sommeil < 50 mg — sur Watch à 2 emplacements avec voyant d'état, écran verrouillé, Dynamic Island, mode bureau OLED et 8 thèmes.",
+      "es": "Telemetría autonómica y de cafeína de un vistazo para iPhone y Apple Watch. Compara tu VFC y frecuencia cardíaca en reposo frente a tu línea base personal transparente de 7 días (sin puntuaciones opacas de 0 a 100) junto con ritmo sueño-vigilia, Coffee Predict (Siri e IA local), curva Bateman y corte nocturno < 50 mg, en Watch de 2 ranuras con luz de estado, pantalla bloqueada, Dynamic Island, modo escritorio OLED y 8 personalidades.",
+      "zh": "面向 iPhone 与 Apple Watch 的一眼式生理与咖啡因读数伴侣。拒绝黑盒 0–100 评分，用透明的个人 7 日基线对照恢复 HRV 与静息心率，配合昼夜睡眠节律、咖啡试算（含 Siri / 端侧 AI）与 Bateman 睡前 <50 mg 回落时刻——覆盖带状态灯的双槽手表端、锁屏液位水箱、全体积灵动岛、横屏 OLED 工位模式及 8 套一键快切性格主题。"
     },
     "tech": [
       "Swift 6.2",
@@ -185,19 +185,19 @@ var APPS_DATA = [
     "notes": {
       "en": [
         "Powered by the open-source CaffeineKinetics two-rate Bateman absorption/elimination engine (~47 min peak + CYP1A2 clearance) with interactive 3D card flip, CoreHaptics curve scrubbing, and transparent 4-tier 7-day personal HRV/RHR baseline rules.",
-        "100% on-device, read-only HealthKit architecture with zero accounts, zero servers, and zero analytics SDKs (App Store Privacy Label: Data Not Collected)—featuring 5 personalities including Flying Lap's 5.4-second custom Metal wet-grid overtake launch."
+        "100% on-device analysis with read-only HealthKit by default, zero accounts, zero servers, and zero analytics SDKs (App Store Privacy Label: Data Not Collected; optional private iCloud backup)—featuring 8 personalities with 120Hz Metal optical glass rims, including Flying Lap's 5.4-second custom Metal wet-grid overtake launch."
       ],
       "fr": [
         "Propulsé par le moteur open source CaffeineKinetics à double cinétique de Bateman (pic ~47 min + élimination CYP1A2) avec retournement 3D interactif, balayage haptique CoreHaptics et règles transparentes sur 7 jours pour VFC/FCR.",
-        "Architecture HealthKit 100 % locale en lecture seule, sans compte, sans serveur ni SDK analytique (étiquette confidentialité : Données non collectées), avec 5 thèmes dont le départ sous la pluie Metal de 5,4 s de Flying Lap."
+        "Analyse 100 % locale avec HealthKit en lecture seule par défaut, sans compte, sans serveur ni SDK analytique (étiquette confidentialité : Données non collectées ; sauvegarde iCloud privée en option), avec 8 thèmes aux bords en verre optique Metal 120 Hz dont le départ sous la pluie Metal de 5,4 s de Flying Lap."
       ],
       "es": [
         "Impulsado por el motor open source CaffeineKinetics de absorción y eliminación Bateman de dos tasas (pico ~47 min + aclaramiento CYP1A2) con giro 3D interactivo, recorrido háptico CoreHaptics y reglas transparentes de 7 días para VFC/FCR.",
-        "Arquitectura HealthKit 100 % local y de solo lectura, sin cuentas, sin servidores ni SDK de analítica (etiqueta de privacidad: Datos no recopilados), con 5 personalidades incluido el lanzamiento Metal bajo lluvia de 5,4 s en Flying Lap."
+        "Análisis 100 % local con HealthKit de solo lectura por defecto, sin cuentas, sin servidores ni SDK de analítica (etiqueta de privacidad: Datos no recopilados; copia opcional en iCloud privado), con 8 personalidades con bordes ópticos Metal a 120 Hz incluido el lanzamiento bajo lluvia de 5,4 s en Flying Lap."
       ],
       "zh": [
         "底层搭载自研开源的 CaffeineKinetics 双速率 Bateman 药代动力学引擎（约 47 分钟吸收达峰 + CYP1A2 消除半衰期），支持自然物理 3D 翻卡、CoreHaptics 曲线横滑刻度震感与透明四档 7 日个人 HRV/静息心率基线判定。",
-        "坚持 100% 纯本机只读 HealthKit 架构：零账号、零服务器、零统计 SDK（App Store 隐私标签：未收集数据），内置从克制仪表、牛马打工人到搭载 5.4 秒自定义 Metal 暴雨超车发车仪式的飞驰圈等 5 套性格主题。"
+        "坚持 100% 端侧计算与默认只读 HealthKit 架构：零账号、零服务器、零统计 SDK（App Store 隐私标签：未收集数据，可选私人 iCloud 同步），内置搭载 120Hz Metal 光学玻璃边缘与飞驰圈 5.4 秒暴雨超车发车仪式的 8 套性格主题。"
       ]
     },
     "links": [
