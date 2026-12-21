@@ -2007,15 +2007,15 @@ dl.skills { margin: 0; border-top: 1px solid var(--line); }
 /* ---------- 06. Contact & Colophon ---------- */
 .contact-grid {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 .contact-grid li {
-  position: relative; padding: 22px 18px 22px 0;
+  position: relative; padding: 22px 14px 22px 0;
   transition: background-color 0.16s ease;
 }
-.contact-grid li + li { padding-left: 20px; border-left: 1px solid var(--line); }
+.contact-grid li + li { padding-left: 16px; border-left: 1px solid var(--line); }
 .contact-grid li:hover { background: var(--bg-hover); }
 .contact-k { display: block; font: 500 11.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
 .contact-grid a {

@@ -84,5 +84,6 @@ Full candidate & architecture dossier (single-file Markdown): https://leizikang.
 - [LinkedIn (levi-lei-mobile)](https://www.linkedin.com/in/levi-lei-mobile/)
 - [Engineering Blog](https://levi-blog.pages.dev/) · [Blog llms.txt](https://levi-blog.pages.dev/llms.txt)
 - [X (@LeviLeiDev)](https://x.com/LeviLeiDev)
+- [Hacker News (levilei)](https://news.ycombinator.com/user?id=levilei)
 - [Apple Wallet Business Card](https://levi-card.pages.dev/)
 - [Sitemap](https://leizikang.github.io/portfolio/sitemap.xml)
