@@ -2,7 +2,7 @@
 
 > 3+ years shipping production iOS & full-stack TypeScript systems for Hong Kong banking, retail, and high-concurrency event platforms. Open to global remote & on-site roles (UTC+8). Indie builder crafting native Swift/SwiftUI/Metal apps across macOS, iOS, and watchOS alongside open-source AI agent developer tools.
 
-Last updated: 2026-12-20
+Last updated: 2026-12-24
 Full candidate & architecture dossier (single-file Markdown): https://leizikang.github.io/portfolio/llms-full.txt
 
 ## Hiring & Availability

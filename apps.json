@@ -1,6 +1,6 @@
 {
   "$comment": "Derived public catalog of shipped all-platform apps (macOS, iOS, watchOS) and open-source tools. Regenerated automatically from the studio master catalog.",
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-24",
   "hubUrl": "https://leizikang.github.io/portfolio/#apps",
   "apps": [
     {
@@ -704,13 +704,13 @@
       },
       "year": "2026",
       "meta": {
-        "en": "v2.1 · macOS 14+ · Apple Silicon MacBooks · Mac App Store",
-        "zh": "v2.1 · macOS 14+ · Apple Silicon MacBook · Mac App Store",
-        "fr": "v2.1 · macOS 14+ · MacBook Apple Silicon · Mac App Store",
-        "es": "v2.1 · macOS 14+ · MacBook Apple Silicon · Mac App Store"
+        "en": "v2.2.0 · macOS 14+ · Apple Silicon MacBooks · Mac App Store",
+        "zh": "v2.2.0 · macOS 14+ · Apple Silicon MacBook · Mac App Store",
+        "fr": "v2.2.0 · macOS 14+ · MacBook Apple Silicon · Mac App Store",
+        "es": "v2.2.0 · macOS 14+ · MacBook Apple Silicon · Mac App Store"
       },
       "profileSummary": "Apple Silicon power & battery monitor",
-      "profileSub": "macOS · v2.1 · [Mac App Store](https://apps.apple.com/app/id6804302267) · WidgetKit + IOKit",
+      "profileSub": "macOS · v2.2.0 · [Mac App Store](https://apps.apple.com/app/id6804302267) · WidgetKit + IOKit",
       "primaryUrl": "https://voltyn.pages.dev/en/",
       "icon": "assets/icons/voltyn.png",
       "img": "assets/voltyn.jpg",

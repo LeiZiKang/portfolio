@@ -2,7 +2,7 @@
 
 > 3+ years shipping production iOS & full-stack TypeScript systems for Hong Kong banking, retail, and high-concurrency event platforms. Open to global remote & on-site roles (UTC+8). Indie builder crafting native Swift/SwiftUI/Metal apps across macOS, iOS, and watchOS alongside open-source AI agent developer tools.
 
-Last updated: 2026-12-20
+Last updated: 2026-12-24
 Summary index: https://leizikang.github.io/portfolio/llms.txt
 
 ## Hiring & Availability
@@ -84,7 +84,7 @@ Summary index: https://leizikang.github.io/portfolio/llms.txt
 ### Voltyn (macOS · 2026 · App Store)
 
 - **URL**: https://voltyn.pages.dev/en/
-- **Release**: v2.1 · macOS 14+ · Apple Silicon MacBooks · Mac App Store
+- **Release**: v2.2.0 · macOS 14+ · Apple Silicon MacBooks · Mac App Store
 - **Overview**: Menu bar power monitor showing live system wattage with a 60-second trend, power flow, battery health and charging metrics, local history, and a desktop widget.
 - **Tech**: SwiftUI, AppKit, IOKit, WidgetKit, SQLite
 - **Engineering Note**: Reads battery and power-source metrics through IOKit, persists history in SQLite, and shares snapshots with the WidgetKit extension via an App Group. No account, no telemetry. The IOKit reading layer is derived from MIT-licensed PowerTop and credited in the app.

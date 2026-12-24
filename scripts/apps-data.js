@@ -681,10 +681,10 @@ var APPS_DATA = [
     },
     "year": "2026",
     "meta": {
-      "en": "v2.1 · macOS 14+ · Apple Silicon MacBooks · Mac App Store",
-      "zh": "v2.1 · macOS 14+ · Apple Silicon MacBook · Mac App Store",
-      "fr": "v2.1 · macOS 14+ · MacBook Apple Silicon · Mac App Store",
-      "es": "v2.1 · macOS 14+ · MacBook Apple Silicon · Mac App Store"
+      "en": "v2.2.0 · macOS 14+ · Apple Silicon MacBooks · Mac App Store",
+      "zh": "v2.2.0 · macOS 14+ · Apple Silicon MacBook · Mac App Store",
+      "fr": "v2.2.0 · macOS 14+ · MacBook Apple Silicon · Mac App Store",
+      "es": "v2.2.0 · macOS 14+ · MacBook Apple Silicon · Mac App Store"
     },
     "icon": "assets/icons/voltyn.png",
     "img": "assets/voltyn.jpg",
