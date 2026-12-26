@@ -1333,32 +1333,31 @@
         "macOS"
       ],
       "distribution": [
-        "homebrew",
         "github_releases"
       ],
       "lang": "Swift",
       "url": "https://github.com/LeiZiKang/BuildBeacon",
       "websiteUrl": "https://leizikang.github.io/BuildBeacon/",
       "displayUrl": "github.com/LeiZiKang/BuildBeacon ↗",
-      "profileSummary": "native macOS 2-column Main Window & Dock-only monitor for Xcode Cloud (v0.6.4) with clickable Run History, project app icons, ⌘F search, Sparkle 2 auto-updates & agent wakeup · [Website](https://leizikang.github.io/BuildBeacon/)",
+      "profileSummary": "notarized native macOS monitor for Xcode Cloud & GitHub Actions (v0.6.5) with live animated Dock icon, failure diagnostics CLI (`buildbeacon errors` / `wait`), compute budget chart, project filtering & Sparkle 2 updates · [Website](https://leizikang.github.io/BuildBeacon/)",
       "desc": {
-        "en": "Native macOS 15+ 2-column Main Window & optional Menu Bar monitor (v0.6.4) for Xcode Cloud builds across every app in your Apple Developer team—with clickable Run History, Dock-only default, per-project app icons, ⌘F search, Sparkle 2 auto-updates, and agent wakeup. 100% local, MIT open source.",
-        "fr": "Moniteur macOS 15+ à deux colonnes (v0.6.4) pour Xcode Cloud avec historique complet des runs, mode Dock uniquement par défaut, icônes par projet, recherche ⌘F et mises à jour Sparkle 2, sous licence MIT.",
-        "zh": "原生 macOS 15+ 双栏主窗口与可选菜单栏监控仪（v0.4.1），覆盖团队全部 Xcode Cloud 构建：支持点击卡片钻取完整 Run History、默认仅 Dock 模式、项目专属 App 图标、⌘F 搜索、Sparkle 2 自动更新与 AI Agent 唤醒，100% 本机运行、MIT 开源。",
-        "es": "Ventana principal nativa de 2 columnas para macOS 15+ y monitor opcional en la barra de menús (v0.6.4) para compilaciones de Xcode Cloud en todas las apps de tu equipo Apple Developer: historial clicable, modo Dock por defecto, iconos reales, búsqueda ⌘F, autoactualizaciones Sparkle 2 y aviso a agentes. 100 % local, MIT."
+        "en": "Apple-notarized native SwiftUI macOS 15+ monitor (v0.6.5) for Xcode Cloud and opt-in GitHub Actions across every project in your team—featuring a live animated Dock icon, single-column Editorial wallboard, multi-project filtering, interactive Build Detail & failure diagnostics, calibrated monthly compute budget chart, Sparkle 2 updates, and zero-token coding-agent wakeup CLI. 100% local under MITNC-1.1.",
+        "fr": "Moniteur macOS 15+ natif SwiftUI notarié par Apple (v0.6.5) pour Xcode Cloud et GitHub Actions : icône Dock animée en direct, tableau Editorial mono-colonne, filtrage multi-projets, diagnostic d'échecs, budget mensuel de calcul calibré, mises à jour Sparkle 2 et CLI de réveil d'agents IA sans tokens, 100 % local sous licence MITNC-1.1.",
+        "zh": "经 Apple 公证的原生 SwiftUI macOS 15+ 构建监视器（v0.6.5），统一追踪团队全部 Xcode Cloud 与自选 GitHub Actions：支持实时动态 Dock 图标、单栏 Editorial 看板、多项目筛选与可拖拽菜单栏弹窗、构建步骤详情与失败原因诊断、月度算力预算校准图表、Sparkle 2 自动更新及零 Token AI Agent 唤醒 CLI，100% 本机运行（MITNC-1.1）。",
+        "es": "Monitor nativo en SwiftUI para macOS 15+ notarizado por Apple (v0.6.5) para Xcode Cloud y GitHub Actions: icono animado en el Dock, panel Editorial de una columna, filtro multiproyecto, diagnóstico de fallos, gráfico calibrado de presupuesto mensual de cómputo, autoactualizaciones Sparkle 2 y CLI de aviso a agentes sin tokens. 100 % local bajo MITNC-1.1."
       },
       "points": [
         {
-          "en": "2-column NavigationSplitView Main Window (Dock Only default), clickable project Run History with success rate & 14-run health timeline, real App Icons & ⌘F search",
-          "fr": "Fenêtre NavigationSplitView (Dock uniquement par défaut), historique des runs avec taux de succès et frise 14 runs, icônes réelles et recherche ⌘F",
-          "zh": "原生双栏 NavigationSplitView 主窗口（默认仅 Dock 不占菜单栏）、点击项目钻取完整 Run History（成功率/耗时/14 条健康条）、项目真实图标与 ⌘F 秒搜",
-          "es": "Ventana principal NavigationSplitView de 2 columnas (Dock por defecto), historial clicable con tasa de éxito y línea de salud de 14 ejecuciones, iconos reales y búsqueda ⌘F"
+          "en": "Single-column Editorial wallboard (Dock Only default + resizable Menu Bar popover & ⇧⌘P Pin), live animated Dock ring, multi-project filter, clickable Build Detail (jobs/steps) & calibrated Xcode Cloud monthly compute chart",
+          "fr": "Tableau Editorial mono-colonne (Dock par défaut + popover redimensionnable et ⇧⌘P), anneau Dock animé, filtre multi-projets, vue détaillée des jobs/étapes et graphique mensuel calibré du budget Xcode Cloud",
+          "zh": "单栏 Editorial 主窗口（默认仅 Dock + 可上下拉伸菜单栏弹窗与 ⇧⌘P 置顶）、动态 Dock 进度环、多项目组合筛选、点击钻取实时 Job/Step 详情与校准版 Xcode Cloud 月度算力图表",
+          "es": "Panel Editorial de una columna (modo Dock por defecto + popover redimensionable y fijación ⇧⌘P), anillo animado en el Dock, filtro multiproyecto, vista detallada de jobs/pasos y gráfico mensual calibrado de cómputo en Xcode Cloud"
         },
         {
-          "en": "Sparkle 2 Ed25519-signed auto-updates via GitHub Pages appcast.xml, read-only Keychain ASC client + zero-config gh CLI (check-suites queuing) & zero-token buildbeacon wait agent wakeup",
-          "fr": "Mises à jour Sparkle 2 signées Ed25519 via GitHub Pages appcast.xml, client ASC Trousseau + repli gh CLI et réveil d'agents buildbeacon wait",
-          "zh": "内置 Sparkle 2 + Ed25519 签名 appcast.xml 自动更新、本机 Keychain 只读 ASC / 免配置 gh CLI（含排队识别）与零 Token buildbeacon wait 唤醒",
-          "es": "Autoactualizaciones Sparkle 2 firmadas con Ed25519 vía GitHub Pages appcast.xml, cliente ASC de solo lectura en Keychain + gh CLI sin configuración y buildbeacon wait sin tokens para agentes"
+          "en": "Developer ID–notarized Universal build + Ed25519-verified Sparkle 2 updates, Keychain-only ASC client + opt-in GitHub Actions (`gh` CLI, including 0-step runner annotations) & `buildbeacon errors` / `wait` agent CLI",
+          "fr": "Binaire Universal notarié Developer ID + mises à jour Sparkle 2 vérifiées Ed25519, client ASC Trousseau + GitHub Actions via `gh` CLI (annotations runner incluses) et CLI `buildbeacon errors` / `wait`",
+          "zh": "Developer ID 公证通用包 + Ed25519 公钥强校验 Sparkle 2 自动更新、Keychain 只读 ASC + 自选 GitHub Actions（含 0-step Runner 注解诊断）与 `buildbeacon errors` / `wait` 零 Token Agent CLI",
+          "es": "Binario Universal notarizado con Developer ID + Sparkle 2 verificado con Ed25519, cliente ASC en Keychain + GitHub Actions vía `gh` CLI (incluidas anotaciones de runner) y CLI `buildbeacon errors` / `wait`"
         }
       ]
     },

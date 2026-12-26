@@ -161,9 +161,9 @@ Summary index: https://leizikang.github.io/portfolio/llms.txt
 
 - **Repository**: https://github.com/LeiZiKang/BuildBeacon
 - **Website**: https://leizikang.github.io/BuildBeacon/
-- **Overview**: Native macOS 15+ 2-column Main Window & optional Menu Bar monitor (v0.6.4) for Xcode Cloud builds across every app in your Apple Developer team—with clickable Run History, Dock-only default, per-project app icons, ⌘F search, Sparkle 2 auto-updates, and agent wakeup. 100% local, MIT open source.
-- 2-column NavigationSplitView Main Window (Dock Only default), clickable project Run History with success rate & 14-run health timeline, real App Icons & ⌘F search
-- Sparkle 2 Ed25519-signed auto-updates via GitHub Pages appcast.xml, read-only Keychain ASC client + zero-config gh CLI (check-suites queuing) & zero-token buildbeacon wait agent wakeup
+- **Overview**: Apple-notarized native SwiftUI macOS 15+ monitor (v0.6.5) for Xcode Cloud and opt-in GitHub Actions across every project in your team—featuring a live animated Dock icon, single-column Editorial wallboard, multi-project filtering, interactive Build Detail & failure diagnostics, calibrated monthly compute budget chart, Sparkle 2 updates, and zero-token coding-agent wakeup CLI. 100% local under MITNC-1.1.
+- Single-column Editorial wallboard (Dock Only default + resizable Menu Bar popover & ⇧⌘P Pin), live animated Dock ring, multi-project filter, clickable Build Detail (jobs/steps) & calibrated Xcode Cloud monthly compute chart
+- Developer ID–notarized Universal build + Ed25519-verified Sparkle 2 updates, Keychain-only ASC client + opt-in GitHub Actions (`gh` CLI, including 0-step runner annotations) & `buildbeacon errors` / `wait` agent CLI
 
 ### iphone-mirror-use (Swift)
 
