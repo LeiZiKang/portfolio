@@ -265,10 +265,10 @@ var APPS_DATA = [
     },
     "year": "2026",
     "meta": {
-      "en": "iOS & watchOS v1.3.1 (App Store) · macOS v2.0 (in review)",
-      "zh": "iOS & watchOS v1.3.1（App Store 已上架）· macOS v2.0（审核中）",
-      "fr": "iOS & watchOS v1.3.1 (App Store) · macOS v2.0 (en revue)",
-      "es": "iOS y watchOS v1.3.1 (App Store) · macOS v2.0 (en revisión)"
+      "en": "iOS & watchOS v1.3.2 (App Store) · macOS v2.0 (in review)",
+      "zh": "iOS & watchOS v1.3.2（App Store 已上架）· macOS v2.0（审核中）",
+      "fr": "iOS & watchOS v1.3.2 (App Store) · macOS v2.0 (en revue)",
+      "es": "iOS y watchOS v1.3.2 (App Store) · macOS v2.0 (en revisión)"
     },
     "icon": "assets/icons/sugarwatt.png",
     "img": "assets/sugarwatt.jpg",

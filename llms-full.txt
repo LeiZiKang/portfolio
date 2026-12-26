@@ -49,7 +49,7 @@ Summary index: https://leizikang.github.io/portfolio/llms.txt
 ### SugarWatt (iOS / watchOS / macOS · 2026 · App Store)
 
 - **URL**: https://sugarwatt.levicraft.app/
-- **Release**: iOS & watchOS v1.3.1 (App Store) · macOS v2.0 (in review)
+- **Release**: iOS & watchOS v1.3.2 (App Store) · macOS v2.0 (in review)
 - **Overview**: Cross-platform Apple ecosystem app for CANDYSIGN smart chargers—live circular load ring, per-port wattage telemetry, port controls, and draggable WidgetKit boards across iOS, watchOS, and macOS (succeeding archived open-source KangCharge).
 - **Tech**: SwiftUI, AppKit, WidgetKit, iOS, watchOS, MCP, XcodeGen
 - **Engineering Note**: Built on a shared Swift Core monorepo targeting iOS, watchOS, and macOS with live per-port wattage telemetry, 8-segment LED pressure meters, and hardware port control over official MCP.
