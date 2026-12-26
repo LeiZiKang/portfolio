@@ -1,6 +1,6 @@
 {
   "$comment": "Derived public catalog of shipped all-platform apps (macOS, iOS, watchOS) and open-source tools. Regenerated automatically from the studio master catalog.",
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-27",
   "hubUrl": "https://leizikang.github.io/portfolio/#apps",
   "apps": [
     {
@@ -697,34 +697,35 @@
         "es": "macOS · Barra de menús"
       },
       "tag": {
-        "en": "Power & battery telemetry · IOKit · WidgetKit",
-        "zh": "菜单栏功耗监测 · IOKit · 桌面小组件",
-        "fr": "Télémétrie énergie & batterie · IOKit · WidgetKit",
-        "es": "Telemetría de energía y batería · IOKit · WidgetKit"
+        "en": "Menu bar power, charger diagnostics & sleep drain · IOKit · WidgetKit",
+        "zh": "菜单栏实时功耗、充电器诊断与睡眠掉电 · IOKit · 桌面小组件",
+        "fr": "Consommation, diagnostic chargeur & veille · IOKit · WidgetKit",
+        "es": "Consumo en barra de menús, cargador y reposo · IOKit · WidgetKit"
       },
       "year": "2026",
       "meta": {
-        "en": "v2.2.0 · macOS 14+ · Apple Silicon MacBooks · Mac App Store",
-        "zh": "v2.2.0 · macOS 14+ · Apple Silicon MacBook · Mac App Store",
-        "fr": "v2.2.0 · macOS 14+ · MacBook Apple Silicon · Mac App Store",
-        "es": "v2.2.0 · macOS 14+ · MacBook Apple Silicon · Mac App Store"
+        "en": "v2.2.0 · macOS 14+ · Apple Silicon MacBooks · Mac App Store · $3.99 one-time",
+        "zh": "v2.2.0 · macOS 14+ · Apple 芯片 MacBook · Mac App Store · $3.99 买断",
+        "fr": "v2.2.0 · macOS 14+ · MacBook Apple Silicon · Mac App Store · 3,99 $ à vie",
+        "es": "v2.2.0 · macOS 14+ · MacBook Apple Silicon · Mac App Store · $3.99 pago único"
       },
-      "profileSummary": "Apple Silicon power & battery monitor",
-      "profileSub": "macOS · v2.2.0 · [Mac App Store](https://apps.apple.com/app/id6804302267) · WidgetKit + IOKit",
+      "profileSummary": "Apple Silicon power monitor with charger diagnostics & sleep-drain ledger",
+      "profileSub": "macOS · v2.2.0 · [Mac App Store](https://apps.apple.com/app/id6804302267) · IOKit + WidgetKit · $3.99",
       "primaryUrl": "https://voltyn.pages.dev/en/",
+      "websiteUrl": "https://voltyn.pages.dev/en/",
       "icon": "assets/icons/voltyn.png",
       "img": "assets/voltyn.jpg",
       "alt": {
-        "en": "Voltyn screenshot from the Mac App Store",
-        "zh": "Voltyn 的 Mac App Store 截图",
-        "fr": "Capture d'écran Voltyn sur le Mac App Store",
-        "es": "Captura de pantalla de Voltyn en la Mac App Store"
+        "en": "Voltyn 2.2.0 menu bar power monitor showing live wattage, power flow, battery health, and top CPU apps",
+        "zh": "Voltyn 2.2.0 菜单栏实时功耗、供电流向、电池健康与高 CPU 占用应用界面",
+        "fr": "Voltyn 2.2.0 dans la barre des menus : watts en direct, flux d'énergie, santé batterie et apps CPU",
+        "es": "Voltyn 2.2.0 en la barra de menús: vatios en vivo, flujo de energía, salud de batería y apps con más CPU"
       },
       "desc": {
-        "en": "Menu bar power monitor showing live system wattage with a 60-second trend, power flow, battery health and charging metrics, local history, and a desktop widget.",
-        "zh": "菜单栏实时功耗监控工具：60 秒功耗趋势图、供电流向、电池健康与充放电详情、本地历史记录及桌面小组件。",
-        "fr": "Moniteur d'énergie dans la barre des menus affichant la consommation en watts avec tendance sur 60 secondes, flux d'alimentation, santé batterie, historique local et widget bureau.",
-        "es": "Monitor de energía en la barra de menús que muestra los vatios del sistema en vivo con tendencia de 60 segundos, flujo de energía, salud y métricas de carga de batería, historial local y un widget de escritorio."
+        "en": "Menu bar power monitor for Apple Silicon MacBooks showing live system wattage, 60-second to 7-day trends, sleep & unplugged session ledger, charger & cable diagnostics card (with PNG export), top CPU apps, Dock or menu bar display modes, and a desktop widget—100% local with zero telemetry.",
+        "zh": "面向 Apple Silicon MacBook 的菜单栏实时功耗监控工具：提供实时整机功率与 60 秒至 7 天趋势、睡眠与离电会话账本、充电器诊断卡（支持 PNG 导出）、高 CPU 占用应用、程序坞/菜单栏显示模式切换及桌面小组件，100% 本地运行且零遥测。",
+        "fr": "Moniteur d'énergie pour MacBook Apple Silicon : watts en direct et courbes de 60 s à 7 jours, journal des sessions de veille et sur batterie, carte de diagnostic chargeur (export PNG), apps les plus actives en CPU, modes Dock ou barre des menus et widget bureau — 100 % local, sans télémétrie.",
+        "es": "Monitor de energía para MacBook Apple Silicon con vatios en vivo y tendencias de 60 s a 7 días, registro de sesiones en reposo y con batería, tarjeta de diagnóstico de cargador (exportación PNG), apps con más CPU, modos Dock o barra de menús y widget de escritorio — 100 % local y sin telemetría."
       },
       "tech": [
         "SwiftUI",
@@ -735,16 +736,20 @@
       ],
       "notes": {
         "en": [
-          "Reads battery and power-source metrics through IOKit, persists history in SQLite, and shares snapshots with the WidgetKit extension via an App Group. No account, no telemetry. The IOKit reading layer is derived from MIT-licensed PowerTop and credited in the app."
+          "Reads battery and power-source telemetry through IOKit (adapter rating, actual input, system draw, and battery flow separately), persists 7-day history and sleep/unplugged sessions locally in SQLite, and shares hourly snapshot widgets via an App Group. The IOKit layer derives from MIT-licensed PowerTop (credited in-app).",
+          "Includes v2.2.0 Charger Diagnostics cards (copyable text or PNG export), colored menu bar status icons, top-CPU app ranking inside the App Sandbox, Dock/menu-bar display modes, and on-device JSON diagnostics preview & export—with no account, no subscription, and no automatic telemetry."
         ],
         "zh": [
-          "通过 IOKit 读取电池与电源状态，SQLite 本地存储历史，借助 App Group 向 WidgetKit 扩展共享快照。无账号、零遥测。IOKit 采集层衍生自 MIT 协议的 PowerTop，已在 App 内致谢。"
+          "通过 IOKit 分开采集适配器标称能力、实际输入、整机功耗与电池流向，使用 SQLite 本地保存 7 天历史与睡眠/离电会话账本，并借助 App Group 向 WidgetKit 共享一小时快照小组件；IOKit 采集层衍生自 MIT 协议的 PowerTop（App 内已致谢）。",
+          "涵盖 2.2.0 充电器排查卡（文本复制与 PNG 导出）、彩色菜单栏状态图标、App Sandbox 内按 CPU 排序的高占用应用、程序坞/菜单栏显示模式切换及本地 JSON 诊断预览与导出——无账号、无订阅、无自动遥测上传。"
         ],
         "fr": [
-          "Lit les métriques batterie et alimentation via IOKit, stocke l'historique dans SQLite et partage les instantanés avec l'extension WidgetKit via un App Group. Sans compte, sans télémétrie. La couche IOKit dérive de PowerTop (licence MIT), crédité dans l'app."
+          "Lit séparément la capacité annoncée de l'adaptateur, l'entrée réelle, la consommation système et le flux batterie via IOKit, stocke 7 jours d'historique et de sessions veille/batterie dans SQLite, et partage des instantanés horaires avec WidgetKit via un App Group (couche IOKit dérivée de PowerTop sous licence MIT).",
+          "Inclut les cartes de diagnostic chargeur v2.2.0 (texte ou export PNG), les icônes colorées de barre des menus, le classement des apps par CPU dans le sandbox, les modes Dock/barre des menus et l'export JSON local — sans compte, sans abonnement et sans télémétrie automatique."
         ],
         "es": [
-          "Lee métricas de batería y fuente de energía mediante IOKit, guarda el historial en SQLite y comparte instantáneas con la extensión WidgetKit vía App Group. Sin cuentas ni telemetría. La capa de lectura IOKit deriva de PowerTop (licencia MIT), acreditado en la app."
+          "Lee por separado la capacidad nominal del adaptador, la entrada real, el consumo del sistema y el flujo de batería mediante IOKit, guarda 7 días de historial y sesiones de reposo/batería en SQLite y comparte instantáneas por hora con WidgetKit vía App Group (capa IOKit derivada de PowerTop con licencia MIT).",
+          "Incluye tarjetas de diagnóstico de cargador v2.2.0 (copia en texto o exportación PNG), iconos de estado a color en la barra de menús, clasificación de apps por CPU dentro del sandbox, modos Dock/barra de menús y exportación JSON local — sin cuentas, suscripciones ni telemetría automática."
         ]
       },
       "links": [
@@ -766,6 +771,15 @@
             "es": "Sitio web ↗"
           },
           "href": "https://voltyn.pages.dev/en/"
+        },
+        {
+          "label": {
+            "en": "Support & Guides ↗",
+            "zh": "支持与指南 ↗",
+            "fr": "Support & guides ↗",
+            "es": "Soporte y guías ↗"
+          },
+          "href": "https://voltyn.pages.dev/support/en/"
         }
       ]
     },

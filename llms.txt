@@ -2,7 +2,7 @@
 
 > 3+ years shipping production iOS & full-stack TypeScript systems for Hong Kong banking, retail, and high-concurrency event platforms. Open to global remote & on-site roles (UTC+8). Indie builder crafting native Swift/SwiftUI/Metal apps across macOS, iOS, and watchOS alongside open-source AI agent developer tools.
 
-Last updated: 2026-12-24
+Last updated: 2026-12-27
 Full candidate & architecture dossier (single-file Markdown): https://leizikang.github.io/portfolio/llms-full.txt
 
 ## Hiring & Availability
@@ -34,7 +34,7 @@ Full candidate & architecture dossier (single-file Markdown): https://leizikang.
 - [Moontide](https://apps.apple.com/app/id6813858427) (iOS / watchOS · App Store): warm, privacy-first cycle companion with Live Activities & Apple Watch check-ins
 - [MeetingRecorder](https://meetingrecorder.levicraft.app/) (macOS · Direct notarized download): dual-track macOS screen & meeting recorder built for Claude, Codex & Gemini review
 - [WorkIgnore](https://workignore.levicraft.app/) (macOS · Direct notarized download): true #000000 display blackout & 0% hardware DDC/CI dimming that keeps your Mac awake while AI coding agents run
-- [Voltyn](https://voltyn.pages.dev/en/) (macOS · App Store): Apple Silicon power & battery monitor
+- [Voltyn](https://voltyn.pages.dev/en/) (macOS · App Store): Apple Silicon power monitor with charger diagnostics & sleep-drain ledger
 - [Glasswitch](https://glasswitch.pages.dev/) (macOS · App Store): default browser switcher
 - [Codex Session Viewer](https://github.com/LeiZiKang/CodexSessionViewer) (macOS · App Store): native GUI for local Codex / Claude Code logs
 - [MindNotes – Quick Capture](https://apps.apple.com/app/id6819075811) (macOS · App Store): floating Markdown quick-capture

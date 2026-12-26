@@ -2,7 +2,7 @@
 
 > 3+ years shipping production iOS & full-stack TypeScript systems for Hong Kong banking, retail, and high-concurrency event platforms. Open to global remote & on-site roles (UTC+8). Indie builder crafting native Swift/SwiftUI/Metal apps across macOS, iOS, and watchOS alongside open-source AI agent developer tools.
 
-Last updated: 2026-12-24
+Last updated: 2026-12-27
 Summary index: https://leizikang.github.io/portfolio/llms.txt
 
 ## Hiring & Availability
@@ -84,10 +84,11 @@ Summary index: https://leizikang.github.io/portfolio/llms.txt
 ### Voltyn (macOS · 2026 · App Store)
 
 - **URL**: https://voltyn.pages.dev/en/
-- **Release**: v2.2.0 · macOS 14+ · Apple Silicon MacBooks · Mac App Store
-- **Overview**: Menu bar power monitor showing live system wattage with a 60-second trend, power flow, battery health and charging metrics, local history, and a desktop widget.
+- **Release**: v2.2.0 · macOS 14+ · Apple Silicon MacBooks · Mac App Store · $3.99 one-time
+- **Overview**: Menu bar power monitor for Apple Silicon MacBooks showing live system wattage, 60-second to 7-day trends, sleep & unplugged session ledger, charger & cable diagnostics card (with PNG export), top CPU apps, Dock or menu bar display modes, and a desktop widget—100% local with zero telemetry.
 - **Tech**: SwiftUI, AppKit, IOKit, WidgetKit, SQLite
-- **Engineering Note**: Reads battery and power-source metrics through IOKit, persists history in SQLite, and shares snapshots with the WidgetKit extension via an App Group. No account, no telemetry. The IOKit reading layer is derived from MIT-licensed PowerTop and credited in the app.
+- **Engineering Note**: Reads battery and power-source telemetry through IOKit (adapter rating, actual input, system draw, and battery flow separately), persists 7-day history and sleep/unplugged sessions locally in SQLite, and shares hourly snapshot widgets via an App Group. The IOKit layer derives from MIT-licensed PowerTop (credited in-app).
+- **Engineering Note**: Includes v2.2.0 Charger Diagnostics cards (copyable text or PNG export), colored menu bar status icons, top-CPU app ranking inside the App Sandbox, Dock/menu-bar display modes, and on-device JSON diagnostics preview & export—with no account, no subscription, and no automatic telemetry.
 
 ### Glasswitch (macOS · 2026 · App Store)
 
