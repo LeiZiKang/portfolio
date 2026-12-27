@@ -1,10 +1,10 @@
 {
   "$comment": "Shared human + AI 52-week daily build heatmap. Autonomously curated & privacy-filtered (Option C: public / tech_redacted / stealth) by Antigravity (Gemini). Synced inline into index.html via `node scripts/sync-activity.mjs`.",
   "schemaVersion": 2,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-27",
   "windowWeeks": 52,
-  "windowStart": "2025-12-14",
-  "windowEnd": "2026-12-17",
+  "windowStart": "2025-12-28",
+  "windowEnd": "2026-12-27",
   "curator": "Antigravity · Gemini 4",
   "statusNote": {
     "en": "52-week daily build log · Curated & privacy-filtered by Antigravity (Gemini)",
@@ -14,20 +14,46 @@
   },
   "days": [
     {
+      "date": "2026-12-27",
+      "level": 4,
+      "tier": "public",
+      "tag": {
+        "en": "Portfolio · BuildBeacon · Voltyn · Stealth R&D",
+        "fr": "Portfolio · BuildBeacon · Voltyn · R&D confidentielle",
+        "es": "Portafolio · BuildBeacon · Voltyn · I+D confidencial",
+        "zh": "作品集 · BuildBeacon · Voltyn · 私密研发"
+      },
+      "summary": {
+        "en": "Synced the Portfolio and Blog sites, refined BuildBeacon tests and Voltyn privacy and support docs, alongside a stealth R&D sprint.",
+        "fr": "Synchronisation du portfolio et du blog, consolidation des tests de BuildBeacon et de la documentation Voltyn, en parallèle d'un sprint de R&D confidentielle.",
+        "es": "Sincronicé el portafolio y el blog, mejoré pruebas en BuildBeacon y la documentación de soporte y privacidad de Voltyn, junto con un sprint de I+D confidencial.",
+        "zh": "同步更新个人作品集与技术博客，完善 BuildBeacon 测试与 Voltyn 支持及隐私文档，并同步推进私密研发。"
+      }
+    },
+    {
       "date": "2026-12-26",
       "level": 4,
       "tier": "public",
       "tag": {
-        "en": "BuildBeacon · iphone-mirror-use · Stealth R&D",
-        "fr": "BuildBeacon · iphone-mirror-use · R&D confidentielle",
-        "es": "BuildBeacon · iphone-mirror-use · I+D confidencial",
-        "zh": "BuildBeacon · iphone-mirror-use · 私密研发"
+        "en": "BuildBeacon v0.6.5 · iphone-mirror-use · Stealth R&D",
+        "fr": "BuildBeacon v0.6.5 · iphone-mirror-use · R&D confidentielle",
+        "es": "BuildBeacon v0.6.5 · iphone-mirror-use · I+D confidencial",
+        "zh": "BuildBeacon v0.6.5 · iphone-mirror-use · 私密研发"
       },
       "summary": {
-        "en": "Adopted the MIT + No Capture License (MITNC-1.1) across BuildBeacon, iphone-mirror-use, and Portfolio, alongside a stealth R&D sprint.",
-        "fr": "Adoption de la licence MIT + No Capture (MITNC-1.1) sur BuildBeacon, iphone-mirror-use et Portfolio, en parallèle d'un sprint de R&D confidentielle.",
-        "es": "Adopté la licencia MIT + No Capture (MITNC-1.1) en BuildBeacon, iphone-mirror-use y Portfolio, junto con un sprint de I+D confidencial.",
-        "zh": "为 BuildBeacon、iphone-mirror-use 与个人作品集统一切换至 MIT + No Capture License（MITNC-1.1），并同步推进私密研发。"
+        "en": "Shipped BuildBeacon v0.6.5 with Sparkle updates, adopted the MIT + No Capture License (MITNC-1.1) across BuildBeacon, iphone-mirror-use, and Portfolio, synced the blog, and ran a stealth R&D sprint.",
+        "fr": "Sortie de BuildBeacon v0.6.5 avec mises à jour Sparkle, adoption de la licence MITNC-1.1 sur BuildBeacon, iphone-mirror-use et Portfolio, synchronisation du blog et sprint de R&D confidentielle.",
+        "es": "Publiqué BuildBeacon v0.6.5 con actualizaciones Sparkle, adopté la licencia MITNC-1.1 en BuildBeacon, iphone-mirror-use y Portfolio, sincronicé el blog y realicé un sprint de I+D confidencial.",
+        "zh": "发布 BuildBeacon v0.6.5 与 Sparkle 更新源，为 BuildBeacon、iphone-mirror-use 与作品集启用 MITNC-1.1 协议，同步博客并推进私密研发。"
+      },
+      "link": {
+        "href": "https://leizikang.github.io/BuildBeacon/",
+        "label": {
+          "en": "Visit BuildBeacon ↗",
+          "fr": "Voir BuildBeacon ↗",
+          "es": "Visitar BuildBeacon ↗",
+          "zh": "访问 BuildBeacon 官网 ↗"
+        }
       }
     },
     {
@@ -50,18 +76,18 @@
     {
       "date": "2026-12-24",
       "level": 4,
-      "tier": "stealth",
+      "tier": "public",
       "tag": {
-        "en": "Stealth R&D",
-        "fr": "R&D confidentielle",
-        "es": "I+D confidencial",
-        "zh": "私密研发"
+        "en": "Portfolio · Voltyn v2.2.0 · Stealth R&D",
+        "fr": "Portfolio · Voltyn v2.2.0 · R&D confidentielle",
+        "es": "Portafolio · Voltyn v2.2.0 · I+D confidencial",
+        "zh": "作品集 · Voltyn v2.2.0 · 私密研发"
       },
       "summary": {
-        "en": "Stealth R&D session — prototyping an unannounced Apple platform app under wraps.",
-        "fr": "Session de R&D confidentielle — prototypage d'une application Apple non annoncée.",
-        "es": "Sesión de I+D confidencial: prototipando una app aún no anunciada para plataformas Apple.",
-        "zh": "私密研发日 — 闭门打磨一款尚未公开的 Apple 平台原生新项目。"
+        "en": "Updated the portfolio showcase for Voltyn v2.2.0 on the Mac App Store alongside an intensive stealth R&D sprint.",
+        "fr": "Mise à jour de la vitrine portfolio pour Voltyn v2.2.0 sur le Mac App Store, en parallèle d'un sprint intensif de R&D confidentielle.",
+        "es": "Actualicé el catálogo del portafolio para Voltyn v2.2.0 en la Mac App Store, junto con un sprint intensivo de I+D confidencial.",
+        "zh": "同步更新个人作品集至 Voltyn v2.2.0（Mac App Store 上架版本），并高强度推进私密研发。"
       }
     },
     {
@@ -110,18 +136,18 @@
     {
       "date": "2026-12-21",
       "level": 4,
-      "tier": "stealth",
+      "tier": "public",
       "tag": {
-        "en": "Stealth R&D",
-        "fr": "R&D confidentielle",
-        "es": "I+D confidencial",
-        "zh": "私密研发"
+        "en": "iphone-mirror-use · Blog · Stealth R&D",
+        "fr": "iphone-mirror-use · Blog · R&D confidentielle",
+        "es": "iphone-mirror-use · Blog · I+D confidencial",
+        "zh": "iphone-mirror-use · 博客 · 私密研发"
       },
       "summary": {
-        "en": "Stealth R&D session — prototyping an unannounced Apple platform app under wraps.",
-        "fr": "Session de R&D confidentielle — prototypage d'une application Apple non annoncée.",
-        "es": "Sesión de I+D confidencial: prototipando una app aún no anunciada para plataformas Apple.",
-        "zh": "私密研发日 — 闭门打磨一款尚未公开的 Apple 平台原生新项目。"
+        "en": "Shipped iphone-mirror-use v0.3.0 and v0.3.1 with a floating pill orb and quick Settings access, synced the engineering blog, and ran an intensive stealth R&D sprint.",
+        "fr": "Sortie d'iphone-mirror-use v0.3.0 et v0.3.1 avec pilule flottante et accès rapide aux réglages, synchronisation du blog technique et sprint intensif de R&D confidentielle.",
+        "es": "Publiqué iphone-mirror-use v0.3.0 y v0.3.1 con píldora flotante y acceso rápido a ajustes, sincronicé el blog técnico e impulsé un sprint intensivo de I+D confidencial.",
+        "zh": "发布开源工具 iphone-mirror-use v0.3.0 与 v0.3.1（新增悬浮胶囊状态球与快捷打开设置入口），同步技术博客，并高强度推进私密研发。"
       },
       "link": {
         "href": "https://github.com/LeiZiKang/iphone-mirror-use",
